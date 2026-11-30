@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { RotateCw, Shield, Sparkles, Award } from 'lucide-react';
+import '../styles/card-studio.css';
 
 export default function CardStage3D({
   archetype = 'bateman',

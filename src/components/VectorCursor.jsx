@@ -10,6 +10,8 @@ export default function VectorCursor() {
 
   const posRef = useRef({ x: -100, y: -100 });
   const trailingPosRef = useRef({ x: -100, y: -100 });
+  const hoverTextRef = useRef('');
+  const wakeRef = useRef(null);
 
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -39,6 +41,7 @@ export default function VectorCursor() {
 
       if (!isVisible) {
         isVisible = true;
+        trailingPosRef.current = { x: e.clientX, y: e.clientY };
         setVisible(true);
       }
 
@@ -47,15 +50,19 @@ export default function VectorCursor() {
       }
 
       // Check if hovering over interactive element
-      const target = e.target.closest('button, a, input, [data-interactive="true"], .interactive-node');
+      const target = e.target?.closest?.('button, a, input, [data-interactive="true"], .interactive-node');
       if (target) {
         setIsHovered(true);
         const customText = target.getAttribute('data-cursor-text') || '';
+        hoverTextRef.current = customText;
         setHoverText(customText);
       } else {
         setIsHovered(false);
+        hoverTextRef.current = '';
         setHoverText('');
       }
+
+      wakeRef.current?.();
     };
 
     const handleMouseDown = () => setIsClicked(true);
@@ -78,33 +85,49 @@ export default function VectorCursor() {
     };
   }, [isPointerFine]);
 
-  // Smooth lerp for outer reticle without re-rendering React
+  // Smooth lerp for outer reticle: runs only while catching up to the pointer, then sleeps
   useEffect(() => {
     if (!isPointerFine) return;
 
-    let animationFrame;
+    let animationFrame = 0;
     const updateTrailing = () => {
+      animationFrame = 0;
       const target = posRef.current;
       const current = trailingPosRef.current;
 
-      const nextX = current.x + (target.x - current.x) * 0.22;
-      const nextY = current.y + (target.y - current.y) * 0.22;
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+      const settled = Math.abs(dx) < 0.25 && Math.abs(dy) < 0.25;
+
+      const nextX = settled ? target.x : current.x + dx * 0.22;
+      const nextY = settled ? target.y : current.y + dy * 0.22;
       trailingPosRef.current = { x: nextX, y: nextY };
 
       if (reticleWrapperRef.current) {
         reticleWrapperRef.current.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`;
       }
 
-      if (coordsRef.current && !hoverText) {
+      if (coordsRef.current && !hoverTextRef.current) {
         coordsRef.current.textContent = `X:${Math.round(target.x)} Y:${Math.round(target.y)}`;
       }
 
-      animationFrame = requestAnimationFrame(updateTrailing);
+      if (!settled) {
+        animationFrame = requestAnimationFrame(updateTrailing);
+      }
     };
 
-    animationFrame = requestAnimationFrame(updateTrailing);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [isPointerFine, hoverText]);
+    const wake = () => {
+      if (!animationFrame) {
+        animationFrame = requestAnimationFrame(updateTrailing);
+      }
+    };
+    wakeRef.current = wake;
+
+    return () => {
+      wakeRef.current = null;
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+    };
+  }, [isPointerFine]);
 
   useEffect(() => {
     if (dotRef.current) {

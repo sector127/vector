@@ -75,6 +75,7 @@ export default function SignStage3D({
   const ctxRef = useRef(null);
   const [fonts, setFonts] = useState(null);
   const [fontError, setFontError] = useState(false);
+  const [webglError, setWebglError] = useState(false);
   const [loadedLogo, setLoadedLogo] = useState(null); // { src, img }
 
   useEffect(() => {
@@ -99,7 +100,14 @@ export default function SignStage3D({
   // ---- one-time renderer / scene setup ----
   useEffect(() => {
     const host = hostRef.current;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch (err) {
+      console.error('SignStage3D WebGL init failed:', err);
+      setWebglError(true);
+      return undefined;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NeutralToneMapping; // Khronos PBR Neutral: keeps RAL hues true (AgX turns bright reds pastel)
@@ -246,10 +254,23 @@ export default function SignStage3D({
       ctx.orbitGoal = { yaw: 0, pitch: 0 };
       ctx.render();
     };
+    const onContextLost = (e) => {
+      e.preventDefault();
+      cancelAnimationFrame(ctx.raf);
+      ctx.raf = 0;
+      setWebglError(true);
+    };
+    const onContextRestored = () => {
+      setWebglError(false);
+      ctx.render();
+    };
+
     el.addEventListener('pointerdown', onDown);
     el.addEventListener('pointermove', onMove);
     el.addEventListener('pointerup', onUp);
     el.addEventListener('pointercancel', onUp);
+    el.addEventListener('webglcontextlost', onContextLost);
+    el.addEventListener('webglcontextrestored', onContextRestored);
 
     return () => {
       ro.disconnect();
@@ -258,6 +279,8 @@ export default function SignStage3D({
       el.removeEventListener('pointermove', onMove);
       el.removeEventListener('pointerup', onUp);
       el.removeEventListener('pointercancel', onUp);
+      el.removeEventListener('webglcontextlost', onContextLost);
+      el.removeEventListener('webglcontextrestored', onContextRestored);
       if (ctx.sign) disposeObject(ctx.sign);
       disposeObject(photoMesh);
       disposeObject(shadowWall);
@@ -396,13 +419,13 @@ export default function SignStage3D({
       hemi.color.set(0x8fa3c8); hemi.groundColor.set(0x1a1612); hemi.intensity = 0.14;
       key.color.set(0xffd6a0); key.intensity = 1.2;
       key.position.set(0.2, 2.2, 1.3);
-      scene.environment = ctx.envs.night;
+      scene.environment = ctx.envs.night.texture;
       renderer.toneMappingExposure = 1.1;
     } else {
       hemi.color.set(0xe6eeff); hemi.groundColor.set(0x6b5f55); hemi.intensity = 0.9;
       key.color.set(0xfff1df); key.intensity = 2.1;
       key.position.set(-1.6, 3.4, 3.2);
-      scene.environment = ctx.envs.day;
+      scene.environment = ctx.envs.day.texture;
       renderer.toneMappingExposure = 1.15;
     }
     scene.environmentIntensity = 1;
@@ -486,10 +509,11 @@ export default function SignStage3D({
   return (
     <div ref={hostRef} className={`sign3d-host ${zoomed ? 'is-close' : ''}`} aria-label={photo.alt} role="img">
       {/* WebGL canvas is inserted first */}
+      {webglError && <img src={photo.src} alt={photo.alt} className="mockup-city-photo" />}
       {night && <div className="photo-night-ambience-overlay" />}
-      {!fonts && !fontError && <div className="sign3d-status">{labels?.loading}</div>}
-      {fontError && <div className="sign3d-status">{labels?.error}</div>}
-      {fonts && (
+      {!webglError && !fonts && !fontError && <div className="sign3d-status">{labels?.loading}</div>}
+      {(fontError || webglError) && <div className="sign3d-status">{labels?.error}</div>}
+      {!webglError && fonts && (
         <div className="sign3d-hint" title={labels?.dragHint}>
           <Move size={12} />
           <span>{labels?.dragShort}</span>
@@ -637,9 +661,7 @@ function makeStreetEnv(pmrem, night) {
   street.lookAt(0, 0.6, 0);
   scene.add(street);
 
-  const tex = pmrem.fromScene(scene, 0.03).texture;
-  geo.dispose();
-  panel.geometry.dispose();
-  street.geometry.dispose();
-  return tex;
+  const rt = pmrem.fromScene(scene, 0.03);
+  disposeObject(scene);
+  return rt;
 }

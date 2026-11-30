@@ -2,27 +2,30 @@ import React, { useState, useEffect } from 'react';
 import { Sun, Moon, Grid, ArrowUpRight, Globe, Menu, X } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 
-export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lang, toggleLang }) {
-  const [tbilisiTime, setTbilisiTime] = useState('');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const t = getTranslation(lang);
+const TBILISI_TIME_FORMAT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Tbilisi',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false
+});
+
+function TbilisiClock() {
+  const [time, setTime] = useState(() => TBILISI_TIME_FORMAT.format(new Date()));
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const options = {
-        timeZone: 'Asia/Tbilisi',
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      };
-      setTbilisiTime(new Intl.DateTimeFormat('en-GB', options).format(now));
-    };
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
+    const interval = setInterval(() => {
+      setTime(TBILISI_TIME_FORMAT.format(new Date()));
+    }, 1000);
     return () => clearInterval(interval);
   }, []);
+
+  return <span className="time-badge-digits">{time}</span>;
+}
+
+export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lang, toggleLang }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const t = getTranslation(lang);
 
   const closeMenu = () => setMobileMenuOpen(false);
 
@@ -76,7 +79,7 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
           <div className="tbilisi-time-badge header-time-desktop" title="Tbilisi Local Production Time">
             <div className="pulse-dot"></div>
             <span className="time-badge-city">{t.tbsClock}</span>
-            <span className="time-badge-digits">{tbilisiTime || '19:55:00'}</span>
+            <TbilisiClock />
           </div>
 
           {/* Grid Toggle */}
@@ -110,9 +113,12 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
 
           {/* Mobile Menu Toggle Button */}
           <button 
+            type="button"
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
             data-cursor-text="MENU"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -121,7 +127,12 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
       </div>
 
       {/* Responsive Mobile Drawer Menu */}
-      <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}>
+      <div
+        id="mobile-nav-drawer"
+        className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
+        aria-hidden={!mobileMenuOpen}
+        inert={!mobileMenuOpen}
+      >
         <div className="mobile-nav-links">
           <a href="#disciplines" className="mobile-nav-link" onClick={closeMenu}>
             <span>01</span>
@@ -166,7 +177,7 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
           <div className="tbilisi-time-badge mobile-time-badge">
             <div className="pulse-dot"></div>
             <span className="time-badge-city">{t.tbsClock}</span>
-            <span className="time-badge-digits">{tbilisiTime || '19:55:00'}</span>
+            <TbilisiClock />
             <span>• GET: UTC+4</span>
           </div>
         </div>

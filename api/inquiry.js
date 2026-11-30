@@ -3,12 +3,22 @@
 
 // 3 MB raw file → ~4 MB base64, safely under Vercel's 4.5 MB request body limit
 const MAX_FILE_BASE64_LENGTH = Math.ceil((3 * 1024 * 1024 * 4) / 3) + 1024;
+const MAX_COMBINED_BASE64_LENGTH = 4_400_000;
 
 // The 3D visualizer render is a compressed JPEG (see SignStage3D exportPreview)
 const MAX_PREVIEW_BASE64_LENGTH = 700_000;
 const PREVIEW_DATA_URL = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/;
 
-const FIELD_LIMITS = { name: 120, company: 160, email: 160, phone: 40, city: 160, medium: 40, notes: 5000, fileName: 200, previewName: 200 };
+// Must stay aligned with SpecInquiry.jsx file input accept list
+const ALLOWED_FILE_EXTENSIONS = new Set([
+  '.ai', '.dxf', '.pdf', '.eps', '.dwg', '.png', '.jpg', '.jpeg', '.svg', '.zip'
+]);
+
+// Telegram sendMessage hard limit is 4096 characters (including markup)
+const TELEGRAM_MAX_TEXT = 4096;
+const TELEGRAM_FETCH_TIMEOUT_MS = 8000;
+
+const FIELD_LIMITS = { name: 120, company: 160, email: 160, phone: 40, city: 160, medium: 40, notes: 3000, fileName: 200, previewName: 200 };
 
 // Best-effort flood guard. Serverless instances are short-lived and not shared,
 // so this only stops bursts hitting one warm instance — not a substitute for a real limiter.
@@ -25,9 +35,37 @@ function isRateLimited(ip) {
   return hits.length > RATE_MAX;
 }
 
+function isAllowedOrigin(req) {
+  const origin = req.headers.origin;
+  const host = req.headers.host;
+  if (!origin || !host) return true;
+  try {
+    return new URL(origin).host === host;
+  } catch {
+    return false;
+  }
+}
+
+function getClientIp(req) {
+  // Vercel sets x-real-ip and x-vercel-forwarded-for at the edge (not spoofable by the client)
+  const trusted = req.headers['x-real-ip'] || req.headers['x-vercel-forwarded-for'];
+  if (trusted) return String(trusted).split(',')[0].trim();
+  return String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+}
+
+function hasAllowedExtension(fileName) {
+  const dot = fileName.lastIndexOf('.');
+  if (dot <= 0) return false;
+  return ALLOWED_FILE_EXTENSIONS.has(fileName.slice(dot).toLowerCase());
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method Not Allowed' });
+  }
+
+  if (!isAllowedOrigin(req)) {
+    return res.status(403).json({ success: false, error: 'forbidden_origin' });
   }
 
   try {
@@ -59,7 +97,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ success: false, error: 'invalid' });
     }
 
-    const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
+    const ip = getClientIp(req);
     if (isRateLimited(ip)) {
       return res.status(429).json({ success: false, error: 'rate_limited' });
     }
@@ -77,20 +115,30 @@ export default async function handler(req, res) {
       });
     }
 
-    // Base64 inflates files by ~33%; reject before Vercel's 4.5 MB body cap truncates the request
-    if (fileData && fileData.length > MAX_FILE_BASE64_LENGTH) {
-      return res.status(413).json({
-        success: false,
-        error: 'file_too_large'
-      });
+    // Validate attachment type and size before forwarding to Telegram
+    if (fileData) {
+      if (fileName && !hasAllowedExtension(fileName)) {
+        return res.status(400).json({
+          success: false,
+          error: 'invalid_file_type'
+        });
+      }
+      const combinedLength = fileData.length + (previewMatch ? data.previewData.length : 0);
+      if (fileData.length > MAX_FILE_BASE64_LENGTH || combinedLength > MAX_COMBINED_BASE64_LENGTH) {
+        return res.status(413).json({
+          success: false,
+          error: 'file_too_large'
+        });
+      }
     }
 
-    // Clean phone number for the WhatsApp direct link
-    const cleanPhone = phone.replace(/[^\d+]/g, '');
+    // Digits only for the WhatsApp direct link; require a plausible E.164 length (7-15 digits)
+    // so malformed inputs like "+" never cause Telegram to reject the whole inquiry.
+    const waDigits = phone.replace(/\D/g, '');
     const receivedAt = new Date().toLocaleString('ka-GE', { timeZone: 'Asia/Tbilisi' });
 
-    // Format Structured HTML Message for Telegram
-    const formattedMessage = `
+    // Format Structured HTML Message for Telegram while respecting its 4096-char hard cap
+    const buildMessage = (notesText) => `
 ⚡ <b>ახალი საინჟინრო შეკვეთა — VECTOR HUB</b>
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 👤 <b>დამკვეთი:</b> ${escapeHtml(name)}
@@ -101,18 +149,26 @@ export default async function handler(req, res) {
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
 📐 <b>პროდუქციის ტიპი:</b> <b>${escapeHtml((medium || '3D ასოები').toUpperCase())}</b>
 📝 <b>სპეციფიკაცია & შენიშვნები:</b>
-<pre>${escapeHtml(notes || 'დეტალები არ არის მითითებული')}</pre>
+<pre>${escapeHtml(notesText || 'დეტალები არ არის მითითებული')}</pre>
 ${previewMatch ? '🖼 <b>3D ვიზუალიზაცია:</b> მიმაგრებულია ქვემოთ\n' : ''}${fileName ? `📎 <b>მიმაგრებული ფაილი:</b> <code>${escapeHtml(fileName)}</code>\n` : ''}━━━━━━━━━━━━━━━━━━━━━━━━━━
 ⏰ <b>დრო:</b> ${escapeHtml(receivedAt)}
 `;
 
-    // Inline Keyboard Buttons for One-Click Response (Telegram requires http/https)
-    const inlineKeyboard = cleanPhone ? {
+    let safeNotes = notes;
+    let formattedMessage = buildMessage(safeNotes);
+    if (formattedMessage.length > TELEGRAM_MAX_TEXT) {
+      const overflow = formattedMessage.length - TELEGRAM_MAX_TEXT + 16;
+      safeNotes = `${notes.slice(0, Math.max(0, notes.length - overflow))}…`;
+      formattedMessage = buildMessage(safeNotes);
+    }
+
+    // Inline Keyboard Buttons for One-Click Response (Telegram requires valid http/https URLs)
+    const inlineKeyboard = waDigits.length >= 7 && waDigits.length <= 15 ? {
       inline_keyboard: [
         [
           {
             text: '💬 WhatsApp-ში მიწერა',
-            url: `https://wa.me/${cleanPhone.replace('+', '')}?text=${encodeURIComponent('გამარჯობა ' + name + ', გიკავშირდებით Vector Hub Georgia-დან თქვენს შეკვეთასთან დაკავშირებით.')}`
+            url: `https://wa.me/${waDigits}?text=${encodeURIComponent('გამარჯობა ' + name + ', გიკავშირდებით Vector Hub Georgia-დან თქვენს შეკვეთასთან დაკავშირებით.')}`
           }
         ]
       ]
@@ -122,6 +178,7 @@ ${previewMatch ? '🖼 <b>3D ვიზუალიზაცია:</b> მიმ
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(TELEGRAM_FETCH_TIMEOUT_MS),
       body: JSON.stringify({
         chat_id: chatId,
         text: formattedMessage,
@@ -157,6 +214,7 @@ ${previewMatch ? '🖼 <b>3D ვიზუალიზაცია:</b> მიმ
 
         const photoRes = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
           method: 'POST',
+          signal: AbortSignal.timeout(TELEGRAM_FETCH_TIMEOUT_MS),
           body: photoForm
         });
         const photoResult = await photoRes.json();
@@ -187,6 +245,7 @@ ${previewMatch ? '🖼 <b>3D ვიზუალიზაცია:</b> მიმ
 
         const docRes = await fetch(`https://api.telegram.org/bot${token}/sendDocument`, {
           method: 'POST',
+          signal: AbortSignal.timeout(TELEGRAM_FETCH_TIMEOUT_MS),
           body: docFormData
         });
         const docResult = await docRes.json();

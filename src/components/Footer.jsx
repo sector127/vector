@@ -2,6 +2,8 @@ import React from 'react';
 import { getTranslation } from '../i18n/translations';
 import { PHONE_DISPLAY, PHONE_TEL, EMAIL } from '../config/contact';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer({ lang }) {
   const t = getTranslation(lang);
 
@@ -67,7 +69,7 @@ export default function Footer({ lang }) {
         {/* Bottom Line */}
         <div className="footer-bottom-line">
           <div>
-            © {new Date().getFullYear()} {t.companyLegal} — {t.companyCity}. {t.rights}
+            © {CURRENT_YEAR} {t.companyLegal} — {t.companyCity}. {t.rights}
           </div>
         </div>
       </div>

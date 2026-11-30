@@ -598,6 +598,7 @@ export default {
   fileAttachedBadge: '✓ მიმაგრებულია:',
   toastFileAttached: '✓ ფაილი მიმაგრებულია: {name}',
   fileTooLarge: 'ფაილი 3MB-ზე დიდია. დიდი ნახაზები გამოგვიგზავნეთ desk@vectorhub.ge-ზე ან WhatsApp-ით.',
+  fileReadError: 'ფაილის წაკითხვა ვერ მოხერხდა.',
   removeFileBtn: 'ფაილის წაშლა',
   formVisualPreview: '3D ვიზუალიზაცია',
   visualPreviewHint: 'ვიზუალიზაციის სურათი შეკვეთასთან ერთად გაიგზავნება',

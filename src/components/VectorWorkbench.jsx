@@ -1,6 +1,13 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight, Download, Upload, FileCode, RefreshCw, Share2, ChevronDown, ChevronUp, Cpu, Zap, ShieldCheck, Scale, Layers } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
+import {
+  escapeXml,
+  toAsciiSafe,
+  calculateBomMetrics,
+  generateCadDocNumber,
+  getTodayIsoDateString,
+} from '../utils/workbench';
 
 // Sample Built-in Vector Presets
 const SAMPLE_PRESETS = {
@@ -213,41 +220,30 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
   });
   const fileInputRef = useRef(null);
 
-  // Calculations
-  const areaSqM = (width * height).toFixed(2);
-
-  // Precise toolpath calculation in mm
-  let toolpathMm = 0;
-  let contourCount = 1;
-  let piercingPoints = 1;
-
-  if (inputMode === 'svg' && customSvg) {
-    const scaleFactor = (width * 1000) / customSvg.vbWidth;
-    toolpathMm = Math.round(customSvg.totalLengthPx * scaleFactor);
-    contourCount = customSvg.contourCount;
-    piercingPoints = customSvg.contourCount;
-  } else {
-    toolpathMm = Math.round(width * height * 1420 + (brandText.length * 380));
-    contourCount = Math.max(1, brandText.length);
-    piercingPoints = Math.max(1, Math.round(brandText.length * 1.3));
-  }
+  // Engineering BOM & toolpath calculations
+  const {
+    areaSqM,
+    toolpathMm,
+    contourCount,
+    piercingPoints,
+    returnAreaSqM,
+    estWeightKg,
+    cutDurationMin,
+    totalWatts,
+    psuDriver,
+    depthOffset,
+  } = calculateBomMetrics({
+    width,
+    height,
+    depthMm,
+    material,
+    productType,
+    inputMode,
+    customSvg,
+    brandText,
+  });
 
   const estDays = productType === 'billboard' ? t.estDaysBillboard : (productType === 'letters' ? t.estDaysLetters : (productType === 'print' ? t.estDaysPrint : t.estDaysLightbox));
-
-  // Technical BOM Engineering Metrics
-  const materialDensities = { brass: 8.5, stainless: 7.9, acrylic: 1.19, carbon: 1.6 }; // g/cm³
-  const sheetThicknessM = 0.002; // 2mm sheet standard
-  // Channel letter return wall area: (toolpathMm * depthMm) / 1,000,000 m²
-  const returnAreaSqM = ((toolpathMm * depthMm) / 1000000);
-  const totalMaterialAreaSqM = (parseFloat(areaSqM) + (productType === 'letters' ? returnAreaSqM : 0)).toFixed(2);
-  const estWeightKg = (parseFloat(totalMaterialAreaSqM) * sheetThicknessM * (materialDensities[material] || 8.0) * 1000).toFixed(1);
-  const cutDurationMin = ((toolpathMm / 1400) + ((piercingPoints || 1) * 0.8 / 60)).toFixed(1);
-  const totalWatts = Math.round(parseFloat(areaSqM) * 35 + (toolpathMm / 1000) * 8);
-  const psuDriver = totalWatts <= 60 ? 'Mean Well LPV-60-24' 
-    : (totalWatts <= 100 ? 'Mean Well LPV-100-24' 
-    : (totalWatts <= 150 ? 'Mean Well HLG-150H-24' : 'Mean Well HLG-240H-24'));
-  // Dynamic 2D blueprint isometric extrusion offset based on depth (30-150mm)
-  const depthOffset = (depthMm / 12).toFixed(1);
 
   // Share CAD deep-link handler
   const handleShareSpec = () => {
@@ -298,8 +294,8 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
   // Handle File Upload
   const handleFileProcess = (file) => {
     if (!file) return;
-    if (!file.name.endsWith('.svg') && file.type !== 'image/svg+xml') {
-      alert(t.alertInvalidSvg);
+    if (!file.name.toLowerCase().endsWith('.svg') && file.type !== 'image/svg+xml') {
+      onShowToast?.(`⚠️ ${t.alertInvalidSvg}`);
       return;
     }
 
@@ -313,7 +309,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
         setActivePresetKey(null);
         setInputMode('svg');
       } else {
-        alert(t.alertSvgParseError);
+        onShowToast?.(`⚠️ ${t.alertSvgParseError}`);
       }
     };
     reader.readAsText(file);
@@ -354,12 +350,13 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
       innerSvgContent = `
     <!-- Custom Vector Geometry -->
     <g transform="translate(180, 150) scale(${380 / customSvg.vbWidth}) translate(${-customSvg.vbMinX}, ${-customSvg.vbMinY})" fill="none" stroke="#000000" stroke-width="2">
-      ${customSvg.paths.map(p => `<path d="${p}" />`).join('\n      ')}
+      ${customSvg.paths.map(p => `<path d="${escapeXml(p)}" />`).join('\n      ')}
     </g>`;
     } else {
+      const safeBrand = escapeXml(brandText || 'VECTOR');
       innerSvgContent = `
-    <text x="408" y="338" class="contour-extrusion">${brandText || 'VECTOR'}</text>
-    <text x="400" y="344" class="contour-front">${brandText || 'VECTOR'}</text>`;
+    <text x="408" y="338" class="contour-extrusion">${safeBrand}</text>
+    <text x="400" y="344" class="contour-front">${safeBrand}</text>`;
     }
 
     const svgContent = `<?xml version="1.0" encoding="UTF-8"?>
@@ -400,7 +397,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
   <rect x="20" y="510" width="760" height="70" class="title-box"/>
   <text x="40" y="534" class="spec-text">MEDIUM: ${productType.toUpperCase()} | MATERIAL: ${material.toUpperCase()} | LIGHTING: ${lighting.toUpperCase()}</text>
   <text x="40" y="552" class="spec-text">SURFACE AREA: ${areaSqM} m² | TOOLPATH LENGTH: ${toolpathMm} mm | CONTOURS: ${contourCount} | PIERCINGS: ${piercingPoints}</text>
-  <text x="40" y="569" class="spec-text">PRICE: QUOTED AFTER ENGINEERING REVIEW | FABRICATION FACILITY: 15 KINDZMARAULI ST, TBILISI, GEORGIA • DATE: ${new Date().toISOString().split('T')[0]}</text>
+  <text x="40" y="569" class="spec-text">PRICE: QUOTED AFTER ENGINEERING REVIEW | FABRICATION FACILITY: 15 KINDZMARAULI ST, TBILISI, GEORGIA • DATE: ${getTodayIsoDateString()}</text>
 </svg>`;
 
     const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -412,20 +409,6 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-  };
-
-  // Helper to ensure ASCII compatibility for standard ISO/DIN PDF Helvetica
-  const toAsciiSafe = (str) => {
-    if (!str) return '';
-    const kaMap = {
-      'ა': 'a', 'ბ': 'b', 'გ': 'g', 'დ': 'd', 'ე': 'e', 'ვ': 'v', 'ზ': 'z', 'თ': 't', 'ი': 'i', 'კ': 'k', 'ლ': 'l', 'მ': 'm',
-      'ნ': 'n', 'ო': 'o', 'პ': 'p', 'ჟ': 'zh', 'რ': 'r', 'ს': 's', 'ტ': 't', 'უ': 'u', 'ფ': 'p', 'ქ': 'k', 'ღ': 'gh', 'ყ': 'q',
-      'შ': 'sh', 'ჩ': 'ch', 'ც': 'ts', 'ძ': 'dz', 'წ': 'ts', 'ჭ': 'ch', 'ხ': 'kh', 'ჯ': 'j', 'ჰ': 'h',
-      'Ა': 'A', 'Ბ': 'B', 'Გ': 'G', 'Დ': 'D', 'Ე': 'E', 'Ვ': 'V', 'Ზ': 'Z', 'Თ': 'T', 'Ი': 'I', 'Კ': 'K', 'Ლ': 'L', 'Მ': 'M',
-      'Ნ': 'N', 'Ო': 'O', 'Პ': 'P', 'Ჟ': 'ZH', 'Რ': 'R', 'Ს': 'S', 'Ტ': 'T', 'Უ': 'U', 'Ფ': 'P', 'Ქ': 'K', 'Ღ': 'GH', 'Ყ': 'Q',
-      'Შ': 'SH', 'Ჩ': 'CH', 'Ც': 'TS', 'Ძ': 'DZ', 'Წ': 'TS', 'Ჭ': 'CH', 'Ხ': 'KH', 'Ჯ': 'J', 'Ჰ': 'H'
-    };
-    return str.split('').map(c => kaMap[c] || c).join('');
   };
 
   // Export High-Precision Official A4 Engineering Blueprint PDF
@@ -637,7 +620,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
       doc.setTextColor(100, 115, 130);
       doc.text('Automatically generated from the Vector Studio configurator. Dimensions and materials are indicative only.', 90, 184);
       doc.text('Final pricing, structural calculations and municipal permits are confirmed by Vector Hub engineers after a site survey.', 90, 188);
-      doc.text(`© ${new Date().getFullYear()} Vector Hub LLC. 15 Kindzmarauli Street, Tbilisi, Georgia.`, 90, 192);
+      doc.text(`© ${dateStr.slice(0, 4)} Vector Hub LLC. 15 Kindzmarauli Street, Tbilisi, Georgia.`, 90, 192);
 
       // Right: Signature Block
       doc.setDrawColor(20, 24, 33);
@@ -1222,12 +1205,4 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
       </div>
     </section>
   );
-}
-
-function generateCadDocNumber() {
-  return `VH-EST-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
-}
-
-function getTodayIsoDateString() {
-  return new Date().toISOString().split('T')[0];
 }

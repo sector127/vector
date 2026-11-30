@@ -34,13 +34,18 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
   });
   const fileInputRef = useRef(null);
   const notesRef = useRef(null);
+  const langRef = useRef(lang);
+  useEffect(() => {
+    langRef.current = lang;
+  }, [lang]);
   const localizedForm = DEFAULT_CITIES.includes(formData.city) ? { ...formData, city: t.defaultCity } : formData;
   const [attachedFile, setAttachedFile] = useState(null);
+  const [isDragOver, setIsDragOver] = useState(false);
   // Render of the 3D visualizer that came with the spec (kept in memory only — too big for the draft)
   const [visualPreview, setVisualPreview] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Sync state cleanly when transferredSpec changes
+  // Sync state only when a new transferredSpec arrives — switching language must not overwrite user edits
   useEffect(() => {
     if (!transferredSpec) return;
 
@@ -50,7 +55,7 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
         const updated = {
           ...prev,
           medium: transferredSpec.productType || prev.medium,
-          notes: formatTransferredNotes(lang, transferredSpec)
+          notes: formatTransferredNotes(langRef.current, transferredSpec)
         };
         try {
           localStorage.setItem('vector_hub_inquiry_draft', JSON.stringify(updated));
@@ -62,7 +67,7 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
     }, 0);
 
     return () => clearTimeout(timer);
-  }, [transferredSpec, lang]);
+  }, [transferredSpec]);
 
   // Grow the notes field to fit its text (the transferred 3D spec runs to a dozen lines); rows=4 stays the minimum
   useLayoutEffect(() => {
@@ -82,8 +87,7 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
     }
   };
 
-  const handleFileUpload = (e) => {
-    const file = e.target.files && e.target.files[0];
+  const processFile = (file) => {
     if (!file) return;
 
     // Must match MAX_FILE_BASE64_LENGTH in api/inquiry.js (Vercel 4.5 MB body cap)
@@ -106,9 +110,21 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
       onShowToast(t('toastFileAttached', { name: file.name }));
     };
     reader.onerror = () => {
-      onShowToast('⚠️ ფაილის წაკითხვა ვერ მოხერხდა.');
+      onShowToast(`⚠️ ${t.fileReadError}`);
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files && e.target.files[0];
+    processFile(file);
+  };
+
+  const handleFileDrop = (e) => {
+    e.preventDefault();
+    setIsDragOver(false);
+    const file = e.dataTransfer?.files?.[0];
+    processFile(file);
   };
 
   const handleClearFile = (e) => {
@@ -182,7 +198,7 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
   const handleWhatsAppSend = () => {
     const message = formatWaMessage(lang, localizedForm);
 
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     onShowToast(t.toastWaOpened);
   };
 
@@ -310,8 +326,15 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
 
             {/* Vector Blueprint File Attachment */}
             <div className="form-group-block">
-              <label className="form-label-mono" htmlFor="inquiry-file-upload">{t.formFiles}</label>
-              <label className="file-dropzone-minimal" data-cursor-text="UPLOAD FILE" htmlFor="inquiry-file-upload">
+              <span className="form-label-mono">{t.formFiles}</span>
+              <label
+                className={`file-dropzone-minimal ${isDragOver ? 'drag-over' : ''}`}
+                data-cursor-text="UPLOAD FILE"
+                htmlFor="inquiry-file-upload"
+                onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
+                onDragLeave={() => setIsDragOver(false)}
+                onDrop={handleFileDrop}
+              >
                 <input
                   id="inquiry-file-upload"
                   ref={fileInputRef}

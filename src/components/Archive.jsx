@@ -64,17 +64,17 @@ const SCHEMATICS = {
 export default function Archive({ lang }) {
   const t = getTranslation(lang);
   const [filter, setFilter] = useState('all');
-  const [activeProject, setActiveProject] = useState(null);
+  const [activeProjectId, setActiveProjectId] = useState(null);
 
   // Handle ESC key and body scroll-locking for blueprint modal
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && activeProject) {
-        setActiveProject(null);
+      if (e.key === 'Escape' && activeProjectId !== null) {
+        setActiveProjectId(null);
       }
     };
 
-    if (activeProject) {
+    if (activeProjectId !== null) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
     } else {
@@ -85,7 +85,7 @@ export default function Archive({ lang }) {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [activeProject]);
+  }, [activeProjectId]);
 
   const rawProjects = t.archiveProjects || [];
   const projects = rawProjects.map((p, idx) => ({
@@ -106,6 +106,10 @@ export default function Archive({ lang }) {
     },
     schematic: SCHEMATICS[idx] || SCHEMATICS[0]
   }));
+
+  const activeProject = activeProjectId !== null
+    ? projects.find(p => p.id === activeProjectId) || null
+    : null;
 
   const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
 
@@ -170,7 +174,15 @@ export default function Archive({ lang }) {
             <div 
               key={proj.id} 
               className="archive-card"
-              onClick={() => setActiveProject(proj)}
+              role="button"
+              tabIndex={0}
+              onClick={() => setActiveProjectId(proj.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setActiveProjectId(proj.id);
+                }
+              }}
               data-cursor-text="VIEW"
             >
               <div className="archive-schematic-box">
@@ -195,11 +207,18 @@ export default function Archive({ lang }) {
         {/* Modal Drawer for Detailed Project Blueprint */}
         {/* Portalled to <body>: .container creates a z-index:1 stacking context that let later sections paint over the modal */}
         {activeProject && createPortal(
-          <div className="blueprint-modal-backdrop" onClick={() => setActiveProject(null)}>
-            <div className="blueprint-modal-box" onClick={(e) => e.stopPropagation()}>
+          <div className="blueprint-modal-backdrop" onClick={() => setActiveProjectId(null)}>
+            <div
+              className="blueprint-modal-box"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="archive-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
               <button 
+                type="button"
                 className="modal-close-cross" 
-                onClick={() => setActiveProject(null)} 
+                onClick={() => setActiveProjectId(null)} 
                 aria-label="Close Blueprint Modal"
                 data-cursor-text="CLOSE"
               >
@@ -209,7 +228,7 @@ export default function Archive({ lang }) {
               <div className="bp-eyebrow">
                 {t.blueprintModalTitle} • {activeProject.year}
               </div>
-              <h2 className="bp-title">
+              <h2 id="archive-modal-title" className="bp-title">
                 {activeProject.title}
               </h2>
               <div className="bp-meta">
@@ -242,7 +261,7 @@ export default function Archive({ lang }) {
                 </span>
                 <a 
                   href="#inquiry" 
-                  onClick={() => setActiveProject(null)} 
+                  onClick={() => setActiveProjectId(null)} 
                   className="btn-swiss btn-swiss-solid"
                   data-cursor-text="INQUIRE"
                 >

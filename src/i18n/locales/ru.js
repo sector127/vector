@@ -598,6 +598,7 @@ export default {
   fileAttachedBadge: '✓ Прикрепленный файл:',
   toastFileAttached: '✓ Файл прикреплен: {name}',
   fileTooLarge: 'Файл больше 3 МБ. Крупные чертежи отправьте на desk@vectorhub.ge или в WhatsApp.',
+  fileReadError: 'Не удалось прочитать выбранный файл.',
   removeFileBtn: 'Удалить файл',
   formVisualPreview: '3D-визуализация',
   visualPreviewHint: 'Изображение визуализации будет отправлено вместе с заявкой',

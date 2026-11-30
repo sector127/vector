@@ -9,6 +9,7 @@ import MobileDock from './components/MobileDock';
 import Footer from './components/Footer';
 import VectorCursor from './components/VectorCursor';
 import VectorFieldCanvas from './components/VectorFieldCanvas';
+import ErrorBoundary from './components/ErrorBoundary';
 import { getTranslation } from './i18n/translations';
 
 // The two interactive studios are the heaviest components and sit below the fold;
@@ -179,21 +180,25 @@ export default function App() {
 
         <Disciplines lang={lang} />
 
-        <Suspense fallback={<SectionPlaceholder id="workbench" />}>
-          <VectorWorkbench
-            lang={lang}
-            onTransferSpec={handleTransferSpec}
-            onShowToast={showToast}
-          />
-        </Suspense>
+        <ErrorBoundary id="workbench" lang={lang}>
+          <Suspense fallback={<SectionPlaceholder id="workbench" />}>
+            <VectorWorkbench
+              lang={lang}
+              onTransferSpec={handleTransferSpec}
+              onShowToast={showToast}
+            />
+          </Suspense>
+        </ErrorBoundary>
 
-        <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
-          <BillboardMockup
-            lang={lang}
-            onBookBillboard={handleTransferSpec}
-            onShowToast={showToast}
-          />
-        </Suspense>
+        <ErrorBoundary id="mockup-studio" lang={lang}>
+          <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
+            <BillboardMockup
+              lang={lang}
+              onBookBillboard={handleTransferSpec}
+              onShowToast={showToast}
+            />
+          </Suspense>
+        </ErrorBoundary>
 
         <Archive lang={lang} />
 
