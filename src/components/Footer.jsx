@@ -54,11 +54,17 @@ export default function Footer({ lang }) {
             <div className="footer-list">
               <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <span>{t.addressValShort}</span>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=15+Kindzmarauli+Street,+Tbilisi,+Georgia"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t.addressValShort}
+              </a>
               <button 
+                type="button"
                 onClick={scrollToTop} 
                 className="footer-top-btn"
-                data-cursor-text="TOP"
               >
                 {t.backToTop}
               </button>

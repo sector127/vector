@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { getTranslation } from '../i18n/translations';
 
@@ -65,18 +65,31 @@ export default function Archive({ lang }) {
   const t = getTranslation(lang);
   const [filter, setFilter] = useState('all');
   const [activeProjectId, setActiveProjectId] = useState(null);
+  const closeBtnRef = useRef(null);
+  const triggerElRef = useRef(null);
 
-  // Handle ESC key and body scroll-locking for blueprint modal
+  const openProject = (id, triggerEl) => {
+    triggerElRef.current = triggerEl || document.activeElement;
+    setActiveProjectId(id);
+  };
+
+  const closeProject = () => {
+    setActiveProjectId(null);
+    requestAnimationFrame(() => triggerElRef.current?.focus?.());
+  };
+
+  // Handle ESC key, body scroll-locking, and initial focus for blueprint modal
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && activeProjectId !== null) {
-        setActiveProjectId(null);
+        closeProject();
       }
     };
 
     if (activeProjectId !== null) {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
+      requestAnimationFrame(() => closeBtnRef.current?.focus?.());
     } else {
       document.body.style.overflow = '';
     }
@@ -176,11 +189,11 @@ export default function Archive({ lang }) {
               className="archive-card"
               role="button"
               tabIndex={0}
-              onClick={() => setActiveProjectId(proj.id)}
+              onClick={(e) => openProject(proj.id, e.currentTarget)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault();
-                  setActiveProjectId(proj.id);
+                  openProject(proj.id, e.currentTarget);
                 }
               }}
               data-cursor-text="VIEW"
@@ -207,7 +220,7 @@ export default function Archive({ lang }) {
         {/* Modal Drawer for Detailed Project Blueprint */}
         {/* Portalled to <body>: .container creates a z-index:1 stacking context that let later sections paint over the modal */}
         {activeProject && createPortal(
-          <div className="blueprint-modal-backdrop" onClick={() => setActiveProjectId(null)}>
+          <div className="blueprint-modal-backdrop" onClick={closeProject}>
             <div
               className="blueprint-modal-box"
               role="dialog"
@@ -216,11 +229,11 @@ export default function Archive({ lang }) {
               onClick={(e) => e.stopPropagation()}
             >
               <button 
+                ref={closeBtnRef}
                 type="button"
                 className="modal-close-cross" 
-                onClick={() => setActiveProjectId(null)} 
+                onClick={closeProject} 
                 aria-label="Close Blueprint Modal"
-                data-cursor-text="CLOSE"
               >
                 ✕
               </button>

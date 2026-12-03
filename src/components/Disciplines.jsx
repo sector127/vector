@@ -1,12 +1,15 @@
 import React from 'react';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 
-export default function Disciplines({ lang }) {
+export default function Disciplines({ lang, onTryVisualizer, onRequestQuote }) {
   const t = getTranslation(lang);
 
   const disciplines = [
     {
       num: '01',
+      medium: 'letters',
+      visualizerLoc: 'letters',
       title: t.d1Title,
       category: t.d1Cat,
       desc: t.d1Desc,
@@ -29,6 +32,8 @@ export default function Disciplines({ lang }) {
     },
     {
       num: '02',
+      medium: 'lightbox',
+      visualizerLoc: 'rustaveli',
       title: t.d2Title,
       category: t.d2Cat,
       desc: t.d2Desc,
@@ -49,6 +54,8 @@ export default function Disciplines({ lang }) {
     },
     {
       num: '03',
+      medium: 'print',
+      visualizerLoc: null,
       title: t.d3Title,
       category: t.d3Cat,
       desc: t.d3Desc,
@@ -71,6 +78,8 @@ export default function Disciplines({ lang }) {
     },
     {
       num: '04',
+      medium: 'billboard',
+      visualizerLoc: 'kakheti',
       title: t.d4Title,
       category: t.d4Cat,
       desc: t.d4Desc,
@@ -90,6 +99,8 @@ export default function Disciplines({ lang }) {
     },
     {
       num: '05',
+      medium: 'turnkey',
+      visualizerLoc: null,
       title: t.d5Title,
       category: t.d5Cat,
       desc: t.d5Desc,
@@ -153,6 +164,27 @@ export default function Disciplines({ lang }) {
                       <span className="v">{s.v}</span>
                     </div>
                   ))}
+                </div>
+
+                <div className="d-card-actions">
+                  {disc.visualizerLoc && (
+                    <button
+                      type="button"
+                      className="btn-swiss btn-swiss-sm btn-swiss-solid"
+                      onClick={() => onTryVisualizer?.(disc.visualizerLoc)}
+                    >
+                      <Sparkles size={13} />
+                      <span>{t.disciplineTry3d}</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn-swiss btn-swiss-sm"
+                    onClick={() => onRequestQuote?.(disc.medium)}
+                  >
+                    <span>{t.disciplineRequestQuote}</span>
+                    <ArrowUpRight size={13} />
+                  </button>
                 </div>
               </div>
             </div>

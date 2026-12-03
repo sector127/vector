@@ -55,17 +55,15 @@
     }
     </script>
 
-    <!-- Primary Georgian Font: TG Square Regular -->
-    <link rel="preload" href="/fonts/TG-Square-Regular.ttf" as="font" type="font/ttf" crossorigin>
-    
-    <!-- Latin & text pairings: Oxanium + Exo 2 for Cyrillic (display), Inter + Noto Sans Georgian (body), JetBrains Mono (data).
+    <!-- Latin, Cyrillic & Mono pairings: Oxanium + Exo 2 (display), Inter (body), JetBrains Mono (data).
+         Georgian UI font (FiraGO) is bundled locally via @fontsource/firago.
          Card-studio serif fonts are loaded on demand from BillboardMockup.jsx. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Loaded without blocking first paint: text renders in the system fallback, then swaps (display=swap) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
   </head>
   <body>
     <div id="root"></div>

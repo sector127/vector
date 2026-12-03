@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { Phone, MessageSquare, Mail, MapPin, Send, X } from 'lucide-react';
+import { Phone, MessageSquare, Mail, MapPin, Send, X, CheckCircle2, ExternalLink } from 'lucide-react';
 import { translations, getTranslation, formatTransferredNotes, formatWaMessage } from '../i18n/translations';
 import { sendInquiryNotification } from '../services/telegram';
 import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, EMAIL } from '../config/contact';
+
+const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=15+Kindzmarauli+Street,+Tbilisi,+Georgia';
 
 // An untouched city field holds some language's default — show it in the current language instead
 const DEFAULT_CITIES = Object.values(translations).map(l => l.defaultCity);
@@ -10,7 +12,7 @@ const DEFAULT_CITIES = Object.values(translations).map(l => l.defaultCity);
 // File + visualizer preview together must stay under Vercel's 4.5 MB request body cap
 const MAX_ATTACHMENTS_BASE64_LENGTH = 4_400_000;
 
-export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
+export default function SpecInquiry({ lang, transferredSpec, requestedMedium, onShowToast }) {
   const t = getTranslation(lang);
 
   const [formData, setFormData] = useState(() => {
@@ -44,12 +46,32 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
   // Render of the 3D visualizer that came with the spec (kept in memory only — too big for the draft)
   const [visualPreview, setVisualPreview] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  // Sync state when a Discipline card requests a quote for a specific medium
+  useEffect(() => {
+    if (!requestedMedium?.medium) return;
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+      setFormData((prev) => {
+        const updated = { ...prev, medium: requestedMedium.medium };
+        try {
+          localStorage.setItem('vector_hub_inquiry_draft', JSON.stringify(updated));
+        } catch {
+          // ignore storage error
+        }
+        return updated;
+      });
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [requestedMedium]);
 
   // Sync state only when a new transferredSpec arrives — switching language must not overwrite user edits
   useEffect(() => {
     if (!transferredSpec) return;
 
     const timer = setTimeout(() => {
+      setSubmitted(false);
       setVisualPreview(transferredSpec.previewImage || null);
       setFormData(prev => {
         const updated = {
@@ -177,6 +199,7 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
         setFormData(resetForm);
         setAttachedFile(null);
         setVisualPreview(null);
+        setSubmitted(true);
         if (fileInputRef.current) fileInputRef.current.value = '';
         try {
           localStorage.removeItem('vector_hub_inquiry_draft');
@@ -220,7 +243,21 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
 
         {/* Layout */}
         <div className="inquiry-grid">
-          {/* Left: Swiss Inquiry Form */}
+          {/* Left: Swiss Inquiry Form or Confirmation */}
+          {submitted ? (
+            <div className="hairline-box inquiry-success-card" role="status" aria-live="polite">
+              <CheckCircle2 size={32} className="inquiry-success-icon" />
+              <h3 className="inquiry-success-title">{t.inquirySuccessTitle}</h3>
+              <p className="inquiry-success-desc">{t.inquirySuccessDesc}</p>
+              <button
+                type="button"
+                className="btn-swiss btn-swiss-solid"
+                onClick={() => setSubmitted(false)}
+              >
+                {t.inquiryNewBtn}
+              </button>
+            </div>
+          ) : (
           <form className="inquiry-form" onSubmit={handleSubmit}>
             {/* Honeypot — invisible to people, bots fill it and the API discards the request */}
             <input
@@ -248,13 +285,14 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
                 />
               </div>
               <div className="form-group-block">
-                <label className="form-label-mono" htmlFor="inquiry-company">{t.formCompany}</label>
+                <label className="form-label-mono" htmlFor="inquiry-company">
+                  {t.formCompany} <span className="form-optional-tag">({t.optionalTag})</span>
+                </label>
                 <input
                   id="inquiry-company"
                   type="text"
                   name="company"
                   className="swiss-input"
-                  required
                   placeholder={t.placeholderCompany}
                   value={formData.company}
                   onChange={handleChange}
@@ -264,13 +302,14 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
 
             <div className="form-row-2">
               <div className="form-group-block">
-                <label className="form-label-mono" htmlFor="inquiry-email">{t.formEmail}</label>
+                <label className="form-label-mono" htmlFor="inquiry-email">
+                  {t.formEmail} <span className="form-optional-tag">({t.optionalTag})</span>
+                </label>
                 <input
                   id="inquiry-email"
                   type="email"
                   name="email"
                   className="swiss-input"
-                  required
                   placeholder="info@company.ge"
                   value={formData.email}
                   onChange={handleChange}
@@ -414,13 +453,13 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
                 type="button"
                 className="btn-swiss whatsapp-cta-btn"
                 onClick={handleWhatsAppSend}
-                data-cursor-text="WHATSAPP"
               >
                 <MessageSquare size={15} />
                 <span>{t.whatsappBtn}</span>
               </button>
             </div>
           </form>
+          )}
 
           {/* Right: Direct Studio Desk & Tbilisi Hub */}
           <div className="desk-column">
@@ -459,7 +498,16 @@ export default function SpecInquiry({ lang, transferredSpec, onShowToast }) {
                 <MapPin size={18} className="desk-address-icon" />
                 <span>
                   <strong>VECTOR HUB GEORGIA</strong><br />
-                  {t.addressVal}
+                  {t.addressVal}<br />
+                  <a
+                    href={MAPS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="desk-map-link"
+                  >
+                    <span>{t.openInMaps}</span>
+                    <ExternalLink size={12} />
+                  </a>
                 </span>
               </div>
               <div className="desk-hours">

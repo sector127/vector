@@ -1,39 +1,69 @@
 import React, { useState, useEffect } from 'react';
-import { Sun, Moon, Grid, ArrowUpRight, Globe, Menu, X } from 'lucide-react';
+import { Sun, Moon, ArrowUpRight, Menu, X, Phone } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
+import { PHONE_DISPLAY, PHONE_TEL } from '../config/contact';
 
-const TBILISI_TIME_FORMAT = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Asia/Tbilisi',
-  hour: '2-digit',
-  minute: '2-digit',
-  second: '2-digit',
-  hour12: false
-});
+const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'workbench', 'archive', 'machinery'];
 
-function TbilisiClock() {
-  const [time, setTime] = useState(() => TBILISI_TIME_FORMAT.format(new Date()));
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTime(TBILISI_TIME_FORMAT.format(new Date()));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return <span className="time-badge-digits">{time}</span>;
-}
-
-export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lang, toggleLang }) {
+export default function Header({ theme, toggleTheme, lang, toggleLang }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
   const t = getTranslation(lang);
 
   const closeMenu = () => setMobileMenuOpen(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return undefined;
+
+    const observed = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          observed.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestId = '';
+        let bestRatio = 0;
+        for (const id of NAV_SECTIONS) {
+          const ratio = observed.get(id) || 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        }
+        if (bestId) setActiveSection(bestId);
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] }
+    );
+
+    const attach = () => {
+      NAV_SECTIONS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    };
+
+    attach();
+    // Re-attach once lazy-loaded sections replace their placeholders
+    const retry = setTimeout(attach, 1200);
+    return () => {
+      clearTimeout(retry);
+      observer.disconnect();
+    };
+  }, []);
+
+  const navItems = [
+    { id: 'disciplines', num: '01', label: t.navDisciplines },
+    { id: 'mockup-studio', num: '02', label: t.navMockup },
+    { id: 'workbench', num: '03', label: t.navStudio },
+    { id: 'archive', num: '04', label: t.navArchive },
+    { id: 'machinery', num: '05', label: t.navFacility },
+  ];
 
   return (
     <header className="swiss-header">
       <div className="container header-inner">
         {/* Brand Name & Studio */}
-        <a href="#hero" className="brand-vector" onClick={closeMenu} data-cursor-text="VECTOR HUB">
+        <a href="#hero" className="brand-vector" onClick={closeMenu}>
           <div className="brand-glyph-box">
             <span>V</span>
           </div>
@@ -44,82 +74,67 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
         </a>
 
         {/* Desktop Nav - One Single Clean Line */}
-        <nav className="header-nav-single-line">
-          <a href="#disciplines" className="header-nav-item" data-cursor-text={t.navDisciplines.toUpperCase()}>
-            {t.navDisciplines}
-          </a>
-          <a href="#workbench" className="header-nav-item" data-cursor-text={t.navStudio.toUpperCase()}>
-            {t.navStudio}
-          </a>
-          <a href="#mockup-studio" className="header-nav-item" data-cursor-text={t.navMockup.toUpperCase()}>
-            {t.navMockup}
-          </a>
-          <a href="#archive" className="header-nav-item" data-cursor-text={t.navArchive.toUpperCase()}>
-            {t.navArchive}
-          </a>
-          <a href="#machinery" className="header-nav-item" data-cursor-text={t.navFacility.toUpperCase()}>
-            {t.navFacility}
-          </a>
+        <nav className="header-nav-single-line" aria-label="Primary">
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`header-nav-item ${activeSection === item.id ? 'active' : ''}`}
+              aria-current={activeSection === item.id ? 'location' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
 
         {/* Right HUD Controls */}
         <div className="header-hud">
-          {/* Language Switcher (Georgian / English / Russian) */}
-          <button 
-            className="lang-toggle-btn"
-            onClick={() => toggleLang()}
-            title={t.switchLangTooltip}
-            data-cursor-text={t.switchLangCursor}
-          >
-            <Globe size={14} />
-            <span>{lang.toUpperCase()}</span>
-          </button>
+          {/* Direct Contact Phone */}
+          <a href={`tel:${PHONE_TEL}`} className="header-phone-link">
+            <Phone size={13} />
+            <span>{PHONE_DISPLAY}</span>
+          </a>
 
-          {/* Live Tbilisi Time (Hidden on small mobile) */}
-          <div className="tbilisi-time-badge header-time-desktop" title="Tbilisi Local Production Time">
-            <div className="pulse-dot"></div>
-            <span className="time-badge-city">{t.tbsClock}</span>
-            <TbilisiClock />
+          {/* Direct Language Switcher (KA / EN / RU) */}
+          <div className="lang-segment" role="group" aria-label="Language">
+            {['ka', 'en', 'ru'].map((l) => (
+              <button
+                key={l}
+                type="button"
+                className={`lang-segment-btn ${lang === l ? 'active' : ''}`}
+                onClick={() => lang !== l && toggleLang(l)}
+                aria-pressed={lang === l}
+              >
+                {l.toUpperCase()}
+              </button>
+            ))}
           </div>
 
-          {/* Grid Toggle */}
-          <button 
-            className="theme-toggle-btn header-grid-toggle" 
-            onClick={toggleGrid} 
-            title="Toggle Vector Grid"
-            aria-label="Toggle Vector Grid"
-            aria-pressed={gridActive}
-            data-cursor-text="GRID"
-          >
-            <Grid size={15} strokeWidth={gridActive ? 2.5 : 1.5} />
-          </button>
-
           {/* Theme Inversion */}
-          <button 
-            className="theme-toggle-btn" 
-            onClick={toggleTheme} 
-            title="Toggle Theme Inversion"
-            aria-label="Toggle Theme Inversion"
-            data-cursor-text="THEME"
+          <button
+            type="button"
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? t.toastThemeLight : t.toastThemeDark}
+            aria-label={theme === 'dark' ? t.toastThemeLight : t.toastThemeDark}
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
           {/* Direct CTA (Desktop only) */}
-          <a href="#inquiry" className="btn-swiss btn-swiss-sm header-cta-desktop" data-cursor-text={t.inquireBtn.toUpperCase()}>
+          <a href="#inquiry" className="btn-swiss btn-swiss-sm header-cta-desktop">
             <span>{t.inquireBtn}</span>
             <ArrowUpRight size={13} />
           </a>
 
           {/* Mobile Menu Toggle Button */}
-          <button 
+          <button
             type="button"
             className="mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle navigation menu"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            data-cursor-text="MENU"
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -134,26 +149,17 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
         inert={!mobileMenuOpen}
       >
         <div className="mobile-nav-links">
-          <a href="#disciplines" className="mobile-nav-link" onClick={closeMenu}>
-            <span>01</span>
-            <span>{t.navDisciplines}</span>
-          </a>
-          <a href="#workbench" className="mobile-nav-link" onClick={closeMenu}>
-            <span>02</span>
-            <span>{t.navStudio}</span>
-          </a>
-          <a href="#mockup-studio" className="mobile-nav-link" onClick={closeMenu}>
-            <span>03</span>
-            <span>{t.navMockup}</span>
-          </a>
-          <a href="#archive" className="mobile-nav-link" onClick={closeMenu}>
-            <span>04</span>
-            <span>{t.navArchive}</span>
-          </a>
-          <a href="#machinery" className="mobile-nav-link" onClick={closeMenu}>
-            <span>05</span>
-            <span>{t.navFacility}</span>
-          </a>
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+              onClick={closeMenu}
+            >
+              <span>{item.num}</span>
+              <span>{item.label}</span>
+            </a>
+          ))}
           <a href="#inquiry" className="mobile-nav-link cta" onClick={closeMenu}>
             <span>06</span>
             <span>{t.inquireBtn} →</span>
@@ -161,24 +167,24 @@ export default function Header({ theme, toggleTheme, gridActive, toggleGrid, lan
         </div>
 
         <div className="mobile-drawer-footer">
+          <a href={`tel:${PHONE_TEL}`} className="btn-swiss btn-swiss-sm mobile-phone-btn" onClick={closeMenu}>
+            <Phone size={14} />
+            <span>{PHONE_DISPLAY}</span>
+          </a>
+
           {/* Mobile Direct Language Selector */}
           <div className="mobile-lang-row">
             {['ka', 'en', 'ru'].map((l) => (
               <button
                 key={l}
+                type="button"
                 onClick={() => { toggleLang(l); closeMenu(); }}
                 className={`btn-swiss btn-swiss-sm mobile-lang-btn ${lang === l ? 'btn-swiss-solid' : ''}`}
+                aria-pressed={lang === l}
               >
                 {l.toUpperCase()}
               </button>
             ))}
-          </div>
-
-          <div className="tbilisi-time-badge mobile-time-badge">
-            <div className="pulse-dot"></div>
-            <span className="time-badge-city">{t.tbsClock}</span>
-            <TbilisiClock />
-            <span>• GET: UTC+4</span>
           </div>
         </div>
       </div>

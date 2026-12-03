@@ -28,7 +28,7 @@ export default {
   heroTitleLine3: 'ФИЗИЧЕСКИЙ',
   heroTitleLine4: 'МАСШТАБ.',
   heroDesc: 'Vector Hub — агентство по производству наружной рекламы и архитектурных вывесок в Тбилиси. Мы изготавливаем монументальные цифровые билборды, бесшовные LED-лайтбоксы, объемные 3D-буквы и крупные тиражи полиграфии.',
-  heroBtnStudio: 'Вектор Студия (CAD калькулятор)',
+  heroBtnStudio: 'CAD-спецификация (PDF / BOM)',
   heroBtnVisualizer: '3D Визуализатор',
   metric1Val: '2 500 м²',
   metric1Lbl: 'Собственный завод в Тбилиси',
@@ -116,8 +116,8 @@ export default {
   ],
 
   // Vector Studio Workbench
-  workbenchTag: '02 / Вектор Студия',
-  workbenchTitle: 'Интерактивный CAD-калькулятор',
+  workbenchTag: '03 / CAD Спецификация',
+  workbenchTitle: 'Технический генератор CAD и BOM',
   workbenchSub: 'Рассчитайте длину реза, площадь и вес материала. Точную стоимость рассчитает инженер и сообщит вам.',
   step2Title: '01. Тип продукции',
   step3Title: '02. Название бренда / Текст',
@@ -235,7 +235,7 @@ export default {
   loc6Specs: 'Виниловый баннер с LED-подсветкой • Солнечные панели',
 
   // Outdoor & Signage Fabrication Visualizer
-  mockupTag: '03 / Производство и монтаж',
+  mockupTag: '02 / 3D Визуализатор',
   mockupTitle: 'Визуализатор архитектурных вывесок и конструкций',
   mockupSub: 'Оцените внешний вид вашей фасадной вывески, логотипа или металлоконструкции в реальной городской среде до запуска в производство. Полный цикл: расчет, изготовление и монтаж под ключ.',
   mockupLocLetters: 'Объёмные буквы и световые короба',
@@ -629,5 +629,15 @@ export default {
   backToTop: '↑ В начало страницы',
   companyLegal: 'ООО «ВЕКТОР ХАБ»',
   companyCity: 'ТБИЛИСИ, ГРУЗИЯ',
-  rights: 'ВСЕ ПРАВА ЗАЩИЩЕНЫ.'
+  rights: 'ВСЕ ПРАВА ЗАЩИЩЕНЫ.',
+
+  // UI/UX Enhancements
+  skipToContent: 'Перейти к основному контенту',
+  disciplineTry3d: 'Попробовать в 3D',
+  disciplineRequestQuote: 'Запросить расчёт',
+  optionalTag: 'необязательно',
+  inquirySuccessTitle: 'Заявка получена',
+  inquirySuccessDesc: 'Спасибо! Наш инженерный отдел изучит параметры и свяжется с вами в рабочее время.',
+  inquiryNewBtn: 'Отправить ещё заявку',
+  openInMaps: 'Открыть на Google Картах'
 };

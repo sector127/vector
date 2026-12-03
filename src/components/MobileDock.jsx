@@ -31,11 +31,10 @@ export default function MobileDock({ lang }) {
           <span>{t.dockWhatsApp}</span>
         </a>
 
-        {/* Jump to CAD Workbench */}
+        {/* Jump to 3D Visualizer */}
         <a 
-          href="#workbench" 
+          href="#mockup-studio" 
           className="mobile-dock-item"
-          data-cursor-text="STUDIO"
         >
           <Cpu size={15} />
           <span>{t.dockStudio}</span>

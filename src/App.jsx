@@ -7,10 +7,9 @@ import Machinery from './components/Machinery';
 import SpecInquiry from './components/SpecInquiry';
 import MobileDock from './components/MobileDock';
 import Footer from './components/Footer';
-import VectorCursor from './components/VectorCursor';
-import VectorFieldCanvas from './components/VectorFieldCanvas';
 import ErrorBoundary from './components/ErrorBoundary';
 import { getTranslation } from './i18n/translations';
+import { useSectionWheelScroll } from './hooks/useSectionWheelScroll';
 
 // The two interactive studios are the heaviest components and sit below the fold;
 // splitting them out lets the hero paint before their code has downloaded.
@@ -25,6 +24,8 @@ function SectionPlaceholder({ id }) {
 }
 
 export default function App() {
+  useSectionWheelScroll();
+
   // A deep link (#mockup-studio, #archive, …) is resolved by the browser before the lazy
   // studios exist, so re-apply it once their real heights are in the layout
   useEffect(() => {
@@ -60,15 +61,9 @@ export default function App() {
     return 'ka';
   });
 
-  const [gridActive, setGridActive] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('vector_hub_grid');
-      if (saved !== null) return saved !== 'false';
-    }
-    return true;
-  });
-
   const [transferredSpec, setTransferredSpec] = useState(null);
+  const [requestedLoc, setRequestedLoc] = useState(null);
+  const [requestedMedium, setRequestedMedium] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimeoutRef = useRef(null);
 
@@ -95,12 +90,6 @@ export default function App() {
       localStorage.setItem('vector_hub_lang', lang);
     } catch { }
   }, [lang]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('vector_hub_grid', String(gridActive));
-    } catch { }
-  }, [gridActive]);
 
   useEffect(() => {
     return () => {
@@ -130,12 +119,6 @@ export default function App() {
     showToast(nextT.toastLangSwitched);
   };
 
-  const toggleGrid = () => {
-    const nextGrid = !gridActive;
-    setGridActive(nextGrid);
-    showToast(nextGrid ? t.toastGridEnabled : t.toastGridDisabled);
-  };
-
   const showToast = (msg) => {
     if (toastTimeoutRef.current) {
       clearTimeout(toastTimeoutRef.current);
@@ -156,45 +139,56 @@ export default function App() {
     }
   };
 
+  const handleTryVisualizer = (locId) => {
+    setRequestedLoc({ id: locId, seq: Date.now() });
+    document.getElementById('mockup-studio')?.scrollIntoView();
+  };
+
+  const handleRequestQuote = (medium) => {
+    setRequestedMedium({ medium, seq: Date.now() });
+    document.getElementById('inquiry')?.scrollIntoView();
+  };
+
   return (
     <div className="app-root">
-      {/* Interactive Vector Precision Cursor */}
-      <VectorCursor />
-
-      {/* Interactive Mathematical Vector Field Background */}
-      {gridActive && <VectorFieldCanvas theme={theme} />}
+      <a href="#main-content" className="skip-link">
+        {t.skipToContent}
+      </a>
 
       {/* Global Header */}
       <Header
         theme={theme}
         toggleTheme={toggleTheme}
-        gridActive={gridActive}
-        toggleGrid={toggleGrid}
         lang={lang}
         toggleLang={toggleLang}
       />
 
       {/* Main Content Sections */}
-      <main>
+      <main id="main-content">
         <Hero lang={lang} />
 
-        <Disciplines lang={lang} />
+        <Disciplines
+          lang={lang}
+          onTryVisualizer={handleTryVisualizer}
+          onRequestQuote={handleRequestQuote}
+        />
+
+        <ErrorBoundary id="mockup-studio" lang={lang}>
+          <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
+            <BillboardMockup
+              lang={lang}
+              requestedLoc={requestedLoc}
+              onBookBillboard={handleTransferSpec}
+              onShowToast={showToast}
+            />
+          </Suspense>
+        </ErrorBoundary>
 
         <ErrorBoundary id="workbench" lang={lang}>
           <Suspense fallback={<SectionPlaceholder id="workbench" />}>
             <VectorWorkbench
               lang={lang}
               onTransferSpec={handleTransferSpec}
-              onShowToast={showToast}
-            />
-          </Suspense>
-        </ErrorBoundary>
-
-        <ErrorBoundary id="mockup-studio" lang={lang}>
-          <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
-            <BillboardMockup
-              lang={lang}
-              onBookBillboard={handleTransferSpec}
               onShowToast={showToast}
             />
           </Suspense>
@@ -207,6 +201,7 @@ export default function App() {
         <SpecInquiry
           lang={lang}
           transferredSpec={transferredSpec}
+          requestedMedium={requestedMedium}
           onShowToast={showToast}
         />
       </main>
@@ -219,7 +214,7 @@ export default function App() {
 
       {/* Minimalist Toast */}
       {toastMessage && (
-        <div className="minimal-toast">
+        <div className="minimal-toast" role="status" aria-live="polite">
           {toastMessage}
         </div>
       )}

@@ -726,14 +726,14 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                   <line x1="60" y1="35" x2="400" y2="35" stroke="var(--ink-primary)" strokeWidth="1" />
                   <line x1="60" y1="30" x2="60" y2="40" stroke="var(--ink-primary)" strokeWidth="1" />
                   <line x1="400" y1="30" x2="400" y2="40" stroke="var(--ink-primary)" strokeWidth="1" />
-                  <text x="230" y="28" fill="var(--ink-primary)" fontSize="10" fontFamily="JetBrains Mono, TG Square" textAnchor="middle" fontWeight="700">
+                  <text x="230" y="28" fill="var(--ink-primary)" fontSize="10" fontFamily="JetBrains Mono, FiraGO Georgian" textAnchor="middle" fontWeight="700">
                     {t.widthLabelUpper}: {width} m
                   </text>
 
                   <line x1="420" y1="55" x2="420" y2="245" stroke="var(--ink-primary)" strokeWidth="1" />
                   <line x1="415" y1="55" x2="425" y2="55" stroke="var(--ink-primary)" strokeWidth="1" />
                   <line x1="415" y1="245" x2="425" y2="245" stroke="var(--ink-primary)" strokeWidth="1" />
-                  <text x="440" y="150" fill="var(--ink-primary)" fontSize="10" fontFamily="JetBrains Mono, TG Square" transform="rotate(90 440,150)" textAnchor="middle" fontWeight="700">
+                  <text x="440" y="150" fill="var(--ink-primary)" fontSize="10" fontFamily="JetBrains Mono, FiraGO Georgian" transform="rotate(90 440,150)" textAnchor="middle" fontWeight="700">
                     {t.heightLabelUpper}: {height} m
                   </text>
 
@@ -777,7 +777,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                         stroke="var(--ink-muted)"
                         strokeWidth="3"
                         fontSize={brandText.length > 8 ? "28" : "38"}
-                        fontFamily="TG Square, Oxanium"
+                        fontFamily="FiraGO Georgian, Oxanium"
                         fontWeight="900"
                         textAnchor="middle"
                         letterSpacing="0.04em"
@@ -795,7 +795,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                         stroke="var(--ink-primary)"
                         strokeWidth="2.5"
                         fontSize={brandText.length > 8 ? "28" : "38"}
-                        fontFamily="TG Square, Oxanium"
+                        fontFamily="FiraGO Georgian, Oxanium"
                         fontWeight="900"
                         textAnchor="middle"
                         letterSpacing="0.04em"
@@ -817,7 +817,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                         strokeWidth="2.5"
                       />
                       <rect x="80" y="70" width="300" height="150" fill="none" stroke="var(--ink-muted)" strokeWidth="1" strokeDasharray="4 4" />
-                      <text x="230" y="155" fill="var(--ink-primary)" fontSize="26" fontFamily="TG Square, Oxanium" fontWeight="800" textAnchor="middle">
+                      <text x="230" y="155" fill="var(--ink-primary)" fontSize="26" fontFamily="FiraGO Georgian, Oxanium" fontWeight="800" textAnchor="middle">
                         {brandText || t.fallbackLightbox}
                       </text>
                     </g>
@@ -841,7 +841,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                         y="130"
                         fill="var(--ink-primary)"
                         fontSize="22"
-                        fontFamily="TG Square, Oxanium"
+                        fontFamily="FiraGO Georgian, Oxanium"
                         fontWeight="900"
                         textAnchor="middle"
                       >
@@ -854,7 +854,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
                     <g>
                       <rect x="110" y="60" width="240" height="170" fill="var(--bg-main)" stroke="var(--ink-primary)" strokeWidth="1.5" />
                       <rect x="100" y="50" width="260" height="190" fill="none" stroke="var(--ink-hairline)" strokeWidth="1" strokeDasharray="2 2" />
-                      <text x="230" y="150" fill="var(--ink-primary)" fontSize="20" fontFamily="TG Square, Oxanium" fontWeight="700" textAnchor="middle">
+                      <text x="230" y="150" fill="var(--ink-primary)" fontSize="20" fontFamily="FiraGO Georgian, Oxanium" fontWeight="700" textAnchor="middle">
                         {t('flyerUnitsCount', { count: printUnits.toLocaleString() })}
                       </text>
                     </g>

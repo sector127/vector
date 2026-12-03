@@ -3,18 +3,53 @@
    ========================================================================== */
 
 /* ==========================================================================
-   DISPLAY GEORGIAN FONT: TG SQUARE REGULAR
-   (https://typeface.ge/ka/font/TG+Square+Regular)
-   Georgian glyphs only — Latin letters, digits and punctuation fall through
-   to the paired Latin face so a single word never mixes two typefaces.
+   GEORGIAN FONT: FIRAGO (400–800)
+   Scoped to Georgian unicode-range so Latin, Cyrillic & digits stay on their
+   paired faces (Oxanium / Exo 2 / Inter / JetBrains Mono).
    ========================================================================== */
 @font-face {
-  font-family: 'TG Square';
-  src: url('/fonts/TG-Square-Regular.ttf') format('truetype');
+  font-family: 'FiraGO Georgian';
+  src: url('@fontsource/firago/files/firago-latin-400-normal.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
+}
+
+@font-face {
+  font-family: 'FiraGO Georgian';
+  src: url('@fontsource/firago/files/firago-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
+}
+
+@font-face {
+  font-family: 'FiraGO Georgian';
+  src: url('@fontsource/firago/files/firago-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
+}
+
+@font-face {
+  font-family: 'FiraGO Georgian';
+  src: url('@fontsource/firago/files/firago-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
+}
+
+@font-face {
+  font-family: 'FiraGO Georgian';
+  src: url('@fontsource/firago/files/firago-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+10A0-10FF, U+2D00-2D2F;
 }
 
 :root {
@@ -22,6 +57,8 @@
   --bg-main: #ffffff;
   --bg-subtle: #f8f9fa;
   --bg-elevated: #f1f3f5;
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.9);
   --bg-contrast: #000000;
 
   --ink-primary: #000000;
@@ -37,13 +74,13 @@
   --vector-active: #000000;
 
   /* Typography
-     display / heading — TG Square (Georgian) + Oxanium (Latin, same rounded-square geometry) + Exo 2 (Cyrillic)
-     body             — Noto Sans Georgian + Inter: readable text faces with real weights
-     mono             — JetBrains Mono (Latin, digits) + TG Square (Georgian labels) */
-  --font-display: 'TG Square', 'Oxanium', 'Exo 2', sans-serif;
+     display / heading — FiraGO (Georgian) + Oxanium (Latin) + Exo 2 (Cyrillic)
+     body             — FiraGO (Georgian) + Inter (Latin)
+     mono             — JetBrains Mono (Latin, digits) + FiraGO (Georgian labels) */
+  --font-display: 'FiraGO Georgian', 'Oxanium', 'Exo 2', sans-serif;
   --font-heading: var(--font-display);
-  --font-body: 'Inter', 'Noto Sans Georgian', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'TG Square', ui-monospace, monospace;
+  --font-body: 'FiraGO Georgian', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'FiraGO Georgian', ui-monospace, monospace;
 
   /* Layout Spacing */
   --container-width: 1400px;
@@ -55,7 +92,36 @@
   --trans-medium: 0.3s var(--ease-snappy);
 }
 
-/* Georgian Mtavruli & Mkhedruli Typography Enhancements */
+/* Georgian Mtavruli & Mkhedruli Typography Enhancements
+   FiraGO renders authentic Mtavruli via the OpenType "case" feature rather than
+   Unicode U+1C90..U+1CBF, so uppercase Georgian elements use case=1 without
+   CSS text-transform: uppercase (which would otherwise map to missing U+1C90). */
+:lang(ka) .hero-headline-title,
+:lang(ka) .editorial-headline,
+:lang(ka) .editorial-tag,
+:lang(ka) .d-title,
+:lang(ka) .footer-huge-title,
+:lang(ka) .header-nav-item,
+:lang(ka) .brand-location,
+:lang(ka) .btn-swiss,
+:lang(ka) .control-title,
+:lang(ka) .segment-btn,
+:lang(ka) .form-label-mono,
+:lang(ka) .tag-swiss,
+:lang(ka) .footer-col-head,
+:lang(ka) .pillar-lbl,
+:lang(ka) .telemetry-badge,
+:lang(ka) .mobile-nav-link,
+:lang(ka) .desk-title,
+:lang(ka) .inquiry-success-title,
+:lang(ka) .machine-name,
+:lang(ka) .mobile-dock-item,
+:lang(ka) .visualizer-tab-btn,
+:lang(ka) .cad-toolbar-btn {
+  text-transform: none;
+  font-feature-settings: "case" 1;
+}
+
 :lang(ka) .editorial-headline,
 :lang(ka) .d-title,
 :lang(ka) .footer-huge-title {
@@ -78,6 +144,8 @@
   --bg-main: #0a0a0c;
   --bg-subtle: #121316;
   --bg-elevated: #1a1c21;
+  --bg-card: #16181d;
+  --bg-glass: rgba(14, 15, 19, 0.9);
   --bg-contrast: #ffffff;
 
   --ink-primary: #ffffff;

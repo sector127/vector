@@ -1,10 +1,9 @@
 import React from 'react';
-import { ArrowDownRight, Compass, Cpu, Sparkles, CheckCircle2 } from 'lucide-react';
+import { ArrowDownRight, Sparkles } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 
 export default function Hero({ lang }) {
   const t = getTranslation(lang);
-  const capabilities = t.heroCapabilities || [];
 
   return (
     <section className="hero-monolithic-section" id="hero">
@@ -13,16 +12,11 @@ export default function Hero({ lang }) {
       <div className="hero-architectural-grid"></div>
 
       <div className="container hero-monolithic-container">
-        {/* Top Architectural Telemetry Bar */}
+        {/* Top Studio Badge */}
         <div className="hero-telemetry-header">
           <div className="telemetry-badge">
             <span className="live-pulse-dot"></span>
             <span>{t.heroBadge || 'მასშტაბური წარმოება • თბილისი, საქართველო'}</span>
-          </div>
-
-          <div className="telemetry-coordinates">
-            <Compass size={12} className="icon-inline" />
-            <span>TBS [41.7151° N, 44.8271° E] • ELEV: 480m • CNC TOLERANCE: ±0.02mm</span>
           </div>
         </div>
 
@@ -38,41 +32,23 @@ export default function Hero({ lang }) {
           </p>
         </div>
 
-        {/* Primary Action Buttons & Capabilities Strip */}
+        {/* Primary Action Buttons */}
         <div className="hero-action-ecosystem">
           <div className="hero-buttons-row">
             <a
-              href="#workbench"
-              className="btn-swiss btn-swiss-solid hero-primary-btn"
-              data-cursor-text="CAD STUDIO"
-            >
-              <span>{t.heroBtnStudio}</span>
-              <ArrowDownRight size={18} />
-            </a>
-            <a
               href="#mockup-studio"
-              className="btn-swiss hero-secondary-btn"
-              data-cursor-text="3D VISUALIZER"
+              className="btn-swiss btn-swiss-solid hero-primary-btn"
             >
               <Sparkles size={15} className="icon-inline" />
               <span>{t.heroBtnVisualizer}</span>
             </a>
-          </div>
-
-          {/* Capabilities Ribbon */}
-          <div className="hero-capabilities-ribbon">
-            <span className="capabilities-label">
-              <Cpu size={12} className="icon-inline" />
-              {t.heroCapabilitiesLabel}
-            </span>
-            <div className="capabilities-chips">
-              {capabilities.map((cap, i) => (
-                <span key={i} className="cap-chip">
-                  <CheckCircle2 size={11} className="chip-icon" />
-                  <span>{cap}</span>
-                </span>
-              ))}
-            </div>
+            <a
+              href="#workbench"
+              className="btn-swiss hero-secondary-btn"
+            >
+              <span>{t.heroBtnStudio}</span>
+              <ArrowDownRight size={18} />
+            </a>
           </div>
         </div>
 

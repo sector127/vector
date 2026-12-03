@@ -12,11 +12,16 @@ const CardStage3D = lazy(() => import('./CardStage3D'));
 const SignStage3D = lazy(() => import('./SignStage3D'));
 const CARD_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap';
 
-export default function BillboardMockup({ lang, onBookBillboard, onShowToast }) {
+export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, onShowToast }) {
   const t = getTranslation(lang);
 
   // Selected Location: 'letters', 'rustaveli', 'vake', 'kakheti', 'card'
   const [selectedLoc, setSelectedLoc] = useState(CARD_STUDIO_ENABLED ? 'card' : 'letters');
+  const [prevRequestedLoc, setPrevRequestedLoc] = useState(requestedLoc);
+  if (requestedLoc !== prevRequestedLoc) {
+    setPrevRequestedLoc(requestedLoc);
+    if (requestedLoc?.id) setSelectedLoc(requestedLoc.id);
+  }
   const [nightMode, setNightMode] = useState(false);
   const [inputMode, setInputMode] = useState('designer'); // 'designer' or 'upload'
   const [isExporting, setIsExporting] = useState(false);

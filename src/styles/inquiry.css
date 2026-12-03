@@ -236,3 +236,48 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
+
+.form-optional-tag {
+  font-weight: 400;
+  color: var(--ink-muted);
+  text-transform: lowercase;
+}
+
+.desk-map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.inquiry-success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  min-height: 320px;
+}
+
+.inquiry-success-icon {
+  color: var(--ink-primary);
+}
+
+.inquiry-success-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.inquiry-success-desc {
+  color: var(--ink-secondary);
+  max-width: 480px;
+  line-height: 1.6;
+}

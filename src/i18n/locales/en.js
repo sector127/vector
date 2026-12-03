@@ -28,7 +28,7 @@ export default {
   heroTitleLine3: 'PHYSICAL',
   heroTitleLine4: 'SCALE.',
   heroDesc: 'Vector Hub is a high-precision ad production and architectural signage agency based in Tbilisi. We fabricate monumental digital billboards, frameless LED lightboxes, halo-lit 3D channel letters, and high-volume offset print collateral.',
-  heroBtnStudio: 'Vector Studio (CAD Engine)',
+  heroBtnStudio: 'CAD Spec & BOM (PDF)',
   heroBtnVisualizer: '3D Visualizer',
   metric1Val: '2,500 m²',
   metric1Lbl: 'Heavy Fabrication Plant in Tbilisi',
@@ -116,8 +116,8 @@ export default {
   ],
 
   // Vector Studio Workbench
-  workbenchTag: '02 / Vector Studio',
-  workbenchTitle: 'Interactive CAD & Spec Estimator',
+  workbenchTag: '03 / CAD Specification',
+  workbenchTitle: 'Technical CAD & BOM Generator',
   workbenchSub: 'Calculate toolpath lengths, material area and weight. An engineer prices the final build and gets back to you.',
   step2Title: '01. Production Medium',
   step3Title: '02. Custom Text / Brand Identity',
@@ -235,7 +235,7 @@ export default {
   loc6Specs: 'High-Tension Vinyl Face • Solar Powered LED Backlit',
 
   // Outdoor & Signage Fabrication Visualizer
-  mockupTag: '03 / Fabrication & Rigging',
+  mockupTag: '02 / 3D Visualizer',
   mockupTitle: 'Architectural Signage & Billboard Visualizer',
   mockupSub: 'Simulate your brand identity, dimensional letters, or large-scale billboard in photorealistic Tbilisi urban environments before fabrication. Full in-house CAD, steel fabrication, LED rigging, and permit clearance.',
   mockupLocLetters: 'Channel Letters & Lightbox',
@@ -635,5 +635,15 @@ export default {
   backToTop: '↑ Top of Page',
   companyLegal: 'VECTOR HUB LLC',
   companyCity: 'TBILISI, GEORGIA',
-  rights: 'ALL RIGHTS RESERVED.'
+  rights: 'ALL RIGHTS RESERVED.',
+
+  // UI/UX Enhancements
+  skipToContent: 'Skip to main content',
+  disciplineTry3d: 'Try in 3D',
+  disciplineRequestQuote: 'Request Quote',
+  optionalTag: 'optional',
+  inquirySuccessTitle: 'Specification Received',
+  inquirySuccessDesc: 'Thank you! Our engineering team will review your parameters and get back to you during business hours.',
+  inquiryNewBtn: 'Send Another Inquiry',
+  openInMaps: 'Open in Google Maps'
 };

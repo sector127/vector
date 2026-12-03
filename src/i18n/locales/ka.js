@@ -28,7 +28,7 @@ export default {
   heroTitleLine3: 'ფიზიკური',
   heroTitleLine4: 'მასშტაბი.',
   heroDesc: 'Vector Hub — გარე რეკლამისა და არქიტექტურული აბრების მწარმოებელი სააგენტო თბილისში. ჩვენ ვამზადებთ მონუმენტურ ციფრულ ბილბორდებს, ულტრათხელ LED ლაითბოქსებს, მოცულობით 3D ასოებსა და დიდი ტირაჟის პოლიგრაფიას.',
-  heroBtnStudio: 'ვექტორ სტუდია (CAD კალკულატორი)',
+  heroBtnStudio: 'CAD სპეციფიკაცია (PDF / BOM)',
   heroBtnVisualizer: '3D ვიზუალიზატორი',
   metric1Val: '2,500 მ²',
   metric1Lbl: 'საკუთარი საწარმო თბილისში',
@@ -116,8 +116,8 @@ export default {
   ],
 
   // Vector Studio Workbench
-  workbenchTag: '02 / ვექტორ სტუდია',
-  workbenchTitle: 'ინტერაქტიული CAD კალკულატორი',
+  workbenchTag: '03 / CAD სპეციფიკაცია',
+  workbenchTitle: 'ტექნიკური CAD და BOM გენერატორი',
   workbenchSub: 'გამოთვალეთ ჭრის ვექტორული ხაზების სიგრძე, მასალის ფართობი და წონა. ზუსტ ღირებულებას ინჟინერი დაიანგარიშებს და გაცნობებთ.',
   step2Title: '01. პროდუქციის ტიპი',
   step3Title: '02. ბრენდის სახელი / წარწერა',
@@ -235,7 +235,7 @@ export default {
   loc6Specs: 'ვინილის ბანერი LED განათებით • მზის პანელები',
 
   // Outdoor & Signage Fabrication Visualizer
-  mockupTag: '03 / წარმოება & მონტაჟი',
+  mockupTag: '02 / 3D ვიზუალიზატორი',
   mockupTitle: 'არქიტექტურული აბრებისა და კონსტრუქციების ვიზუალიზატორი',
   mockupSub: 'იხილეთ თქვენი ლოგო, ფასადის აბრა ან სარეკლამო ობიექტი რეალურ გარემოში დამზადებამდე. ჩვენი საწარმო უზრუნველყოფს სრულ საინჟინრო ციკლს: CAD დაპროექტებას, ლითონკონსტრუქციის წარმოებას, LED ინტეგრაციასა და მონტაჟს.',
   mockupLocLetters: 'მოცულობითი ასოები და ლაითბოქსი',
@@ -629,5 +629,15 @@ export default {
   backToTop: '↑ გვერდის დასაწყისი',
   companyLegal: 'შ.პ.ს „ვექტორ ჰაბი“',
   companyCity: 'თბილისი, საქართველო',
-  rights: 'ყველა უფლება დაცულია.'
+  rights: 'ყველა უფლება დაცულია.',
+
+  // UI/UX Enhancements
+  skipToContent: 'მთავარ კონტენტზე გადასვლა',
+  disciplineTry3d: 'სცადე 3D-ში',
+  disciplineRequestQuote: 'მოითხოვე ფასი',
+  optionalTag: 'არასავალდებულო',
+  inquirySuccessTitle: 'მოთხოვნა მიღებულია',
+  inquirySuccessDesc: 'მადლობა! ჩვენი საინჟინრო გუნდი გაეცნობა თქვენს პარამეტრებს და დაგიკავშირდებათ სამუშაო საათებში.',
+  inquiryNewBtn: 'ახალი მოთხოვნის გაგზავნა',
+  openInMaps: 'Google Maps-ზე ნახვა'
 };
