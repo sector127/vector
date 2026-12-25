@@ -236,7 +236,6 @@
 
 /* Grid items default to min-width:auto, so wide content (SVGs, nowrap labels)
    pushes single-column mobile layouts past the viewport */
-.disciplines-grid > *,
 .workbench-layout > *,
 .mockup-studio-layout > * {
   min-width: 0;

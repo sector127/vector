@@ -47,14 +47,35 @@ export default {
   blueprintHudStatus: 'Active CAD Model',
 
   // Disciplines
-  disciplinesTag: '01 / Disciplines',
-  disciplinesTitle: 'Production Capabilities & Physical Scale',
-  disciplinesSub: 'Every medium is engineered in-house with millimetre precision, structural calculations and calibrated optics.',
-  disciplineProductionLabel: 'PRODUCTION',
+  servicesTitle: 'What we make',
+  servicesNote: 'Images are 3D visualizations',
+  serviceTime: 'Production',
+  serviceTry: 'Try it with your text',
+  serviceDetails: 'Technical details',
+  services: {
+    letters: {
+      name: '3D letters',
+      desc: 'For shop, cafe and office facades. Metal or acrylic letters, lit or unlit.'
+    },
+    lightbox: {
+      name: 'Lightboxes',
+      desc: 'For shop windows, interiors and the street. Evenly lit, and the image is easy to swap.'
+    },
+    billboard: {
+      name: 'Billboards and LED screens',
+      desc: 'Roadside structures, facade screens and banners. We calculate wind load for every site.'
+    },
+    print: {
+      name: 'Printing',
+      desc: 'Flyers and promotional material from 500 copies. Foil, varnish and custom die-cutting.'
+    },
+    install: {
+      name: 'Permits and installation',
+      desc: 'We prepare the City Hall permit, calculate the structure and install at heights up to 60 metres.'
+    },
+  },
 
   d1Title: '3D Channel Letters & Halo Neon',
-  d1Cat: 'Dimensional Signage',
-  d1Desc: 'Precision CNC-milled 3D dimensional lettering engineered in brushed brass, Grade 316 stainless steel, acrylic front-lit faces, and warm 3000K–6500K halo LED arrays.',
   d1Specs: [
     { k: 'Metals', v: 'Brass, Titanium Steel, Anodized Aluminum' },
     { k: 'LED Module', v: 'Samsung IP67 Waterproof • 50,000 Hours' },
@@ -63,8 +84,6 @@ export default {
   ],
 
   d2Title: 'Frameless LED Lightboxes',
-  d2Cat: 'Commercial Display',
-  d2Desc: 'Ultra-slim architectural lightboxes with tool-free silicone edge graphics (SEG), edge-lit optical diffusers, and uniform high-CRI 95+ daylight backlighting.',
   d2Specs: [
     { k: 'Profile Depth', v: 'Ultra-Slim 18mm to 80mm' },
     { k: 'Graphic Substrate', v: 'UV Sublimated Stretch Fabric' },
@@ -73,8 +92,6 @@ export default {
   ],
 
   d3Title: 'High-Volume Flyers & Brand Print',
-  d3Cat: 'Print & Collateral',
-  d3Desc: 'Industrial Heidelberg offset and precision digital print runs. Metallic gold/silver hot foil stamping, soft-touch matte lamination, spot UV, and custom vector die-cutting.',
   d3Specs: [
     { k: 'Paper Grammage', v: '150 gsm to 450 gsm Heavy Silk' },
     { k: 'Finishing', v: 'Gold Foil, Embossing, Precision Die-Cut' },
@@ -83,8 +100,6 @@ export default {
   ],
 
   d4Title: 'Digital Highway & City LED Billboards',
-  d4Cat: 'Outdoor Media & LED',
-  d4Desc: 'Monumental monopoles, curved architectural LED facades, and high-contrast tension vinyl structures engineered for high wind resistance and 24/7 reliability.',
   d4Specs: [
     { k: 'Pixel Pitch', v: 'P2.5 / P3.9 / P6.0 Outdoor High-Res' },
     { k: 'Luminance', v: '8,500+ Nits Auto-Dimming Photocell' },
@@ -93,8 +108,6 @@ export default {
   ],
 
   d5Title: 'Municipal Permits & Heavy Rigging',
-  d5Cat: 'Engineering Rigging',
-  d5Desc: 'Full turnkey authorization with Tbilisi City Hall Architecture Department, structural calculations, 60-meter boom crane installation, and 24/7 maintenance.',
   d5Specs: [
     { k: 'City Hall Permits', v: '100% Prepared, Filed & Municipal Compliant' },
     { k: 'Boom Cranes', v: 'High-Elevation Rigging up to 60m' },
@@ -631,8 +644,6 @@ export default {
 
   // UI/UX Enhancements
   skipToContent: 'Skip to main content',
-  disciplineTry3d: 'Try in 3D',
-  disciplineRequestQuote: 'Request Quote',
   optionalTag: 'optional',
   inquirySuccessTitle: 'Specification Received',
   inquirySuccessDesc: 'Thank you! Our engineering team will review your parameters and get back to you during business hours.',

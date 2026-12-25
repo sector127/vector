@@ -22,24 +22,6 @@
 }
 
 @media (max-width: 1150px) {
-  .disciplines-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .discipline-card-wide {
-    grid-column: span 1;
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-
-  .discipline-card-wide .discipline-svg-preview {
-    grid-column: 1;
-    grid-row: auto;
-    border-left: none;
-    border-bottom: 1px solid var(--ink-hairline);
-    height: 200px;
-  }
-
   .workbench-layout {
     grid-template-columns: 1fr;
   }
@@ -118,13 +100,11 @@
   }
 
   .segment-btn,
-  .discipline-card-header .tag-swiss,
   .mockup-stage-footer .stage-foot-item {
     white-space: normal;
   }
 
   .mockup-stage-header,
-  .discipline-card-header,
   .mockup-stage-footer,
   .canvas-header-bar,
   .canvas-header-actions {

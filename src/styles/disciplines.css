@@ -1,128 +1,195 @@
 /* ==========================================================================
-   DISCIPLINE SECTION (5 PRODUCTION SERVICES)
+   SERVICES: what we make, in pictures; the engineering data is one click away
    ========================================================================== */
-.disciplines-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 30px;
-}
-
-.discipline-card {
-  border: 1px solid var(--ink-hairline);
-  background: var(--bg-main);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all var(--trans-quick);
-  position: relative;
-}
-
-.discipline-card:hover {
-  border-color: var(--ink-primary);
-}
-
-.discipline-card-header {
-  padding: 28px;
-  border-bottom: 1px solid var(--ink-hairline);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-}
-
-.d-code {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-
-.d-title {
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  margin-top: 6px;
-  letter-spacing: -0.02em;
-}
-
-.discipline-svg-preview {
-  height: 200px;
-  background: var(--bg-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid var(--ink-hairline);
-  padding: 20px;
-  position: relative;
-  overflow: hidden;
-}
-
-.discipline-card-body {
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-}
-
-.d-desc {
-  font-size: 0.95rem;
-  color: var(--ink-secondary);
-  line-height: 1.6;
-  margin-bottom: 24px;
-}
-
-.d-specs-table {
-  width: 100%;
-  border-top: 1px solid var(--ink-hairline);
-  margin-top: auto;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.d-spec-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--ink-border-subtle);
-}
-
-.d-spec-row .k {
-  flex: 0 0 auto;
-  max-width: 42%;
-  color: var(--ink-muted);
-}
-
-.d-spec-row .v {
-  min-width: 0;
-  text-align: right;
-  font-weight: 700;
-}
-
-.discipline-card-wide {
-  grid-column: span 2;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-}
-
-/* The drawing fills the right half; header and body stack beside it */
-.discipline-card-wide .discipline-svg-preview {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  height: 100%;
-  border-bottom: none;
-  border-left: 1px solid var(--ink-hairline);
-}
-
-.discipline-svg {
-  width: 100%;
-  height: 100%;
-}
-
-.d-card-actions {
+.services-header {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-bottom: 36px;
+}
+
+.services-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.services-note {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+}
+
+/* Wide + narrow, twice: letters | lightbox, then billboard | print and installation */
+.services-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 56px 32px;
+  align-items: start;
+}
+
+.service-image {
+  display: block;
+  width: 100%;
+  height: clamp(300px, 30vw, 430px);
+  margin-bottom: 20px;
+  object-fit: cover;
+  background: #0b0e14;
+}
+
+.service-letters .service-image {
+  object-position: 50% 40%;
+}
+
+.service-billboard .service-image {
+  object-position: 100% 25%;
+}
+
+.service-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 20px;
+}
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.service-time {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.service-desc {
+  max-width: 38em;
+  margin-top: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 16px;
+}
+
+.service-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color var(--trans-quick), color var(--trans-quick);
+}
+
+.service-price:hover {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+}
+
+.service-link {
+  min-height: 44px;
+  font-size: 1rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-hairline);
+  text-underline-offset: 5px;
+}
+
+.service-link:hover {
+  text-decoration-color: var(--ink-primary);
+}
+
+.service-details {
+  margin-top: 8px;
+}
+
+.service-details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.service-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.service-details summary:hover {
+  color: var(--ink-primary);
+}
+
+.service-details summary:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 2px;
+}
+
+.service-details summary svg {
+  transition: transform var(--trans-quick);
+}
+
+.service-details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.service-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--ink-border-subtle);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.service-spec dt {
+  color: var(--ink-muted);
+}
+
+.services-text .service + .service {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink-hairline);
+}
+
+@media (max-width: 900px) {
+  .services-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+
+  .services-header {
+    margin-bottom: 24px;
+  }
+
+  .service-image {
+    height: auto;
+    aspect-ratio: 3 / 2;
+    max-height: 420px;
+    margin-bottom: 16px;
+  }
+
+  .services-text {
+    padding-top: 28px;
+    border-top: 1px solid var(--ink-hairline);
+  }
 }
