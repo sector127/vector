@@ -1,0 +1,74 @@
+/* ==========================================================================
+   FORM CONTROLS shared by the visualizer, the CAD page and the inquiry
+   ========================================================================== */
+.control-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.segmented-control {
+  display: grid;
+  grid-auto-flow: column;
+  /* equal parts, unless one word needs more */
+  grid-auto-columns: minmax(min-content, 1fr);
+  border: 1px solid var(--ink-hairline);
+  background: var(--bg-main);
+}
+
+.segment-btn {
+  min-height: 46px;
+  padding: 8px 10px;
+  border-right: 1px solid var(--ink-hairline);
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+  transition: background-color var(--trans-quick), color var(--trans-quick);
+}
+
+.segment-btn:last-child {
+  border-right: 0;
+}
+
+.segment-btn.active {
+  background: var(--ink-primary);
+  color: var(--ink-inverse);
+  font-weight: 600;
+}
+
+/* 16px also keeps iOS from zooming in on focus */
+.swiss-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--ink-primary);
+  background: var(--bg-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--ink-primary);
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .segment-btn {
+    padding: 8px 4px;
+  }
+}

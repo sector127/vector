@@ -5,6 +5,7 @@
 @import './styles/header.css';
 @import './styles/hero.css';
 @import './styles/disciplines.css';
+@import './styles/controls.css';
 @import './styles/workbench.css';
 @import './styles/samples.css';
 @import './styles/machinery.css';
@@ -14,5 +15,4 @@
 @import './styles/overlays.css';
 @import './styles/responsive.css';
 @import './styles/visualizer.css';
-@import './styles/workbench-bom.css';
 @import './styles/mobile-dock.css';

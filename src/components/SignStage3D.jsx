@@ -1,7 +1,7 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { Move } from 'lucide-react';
-import { loadSignFonts } from './sign3d/signShapes';
+import { loadSignFonts } from '../utils/signFonts';
 import { buildPlan, buildSignGroup, makeGlowTexture, signExtent, disposeObject, LED_COLORS } from './sign3d/signScene';
 
 // Sample facade: 1376×768, the granite panel above the door holds the sign (4.5 m wide)

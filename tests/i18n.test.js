@@ -14,9 +14,10 @@ describe('i18n locales parity and accessor', () => {
     }
   });
 
-  it('keeps identical nested sign3d and samples keys across locales', () => {
+  it('keeps identical nested sign3d, cad and samples keys across locales', () => {
     const kaSign3d = Object.keys(translations.ka.sign3d).sort();
     for (const loc of ['en', 'ru']) {
+      assert.deepEqual(Object.keys(translations[loc].cad), Object.keys(translations.ka.cad));
       assert.deepEqual(Object.keys(translations[loc].sign3d).sort(), kaSign3d);
       assert.deepEqual(Object.keys(translations[loc].samples).sort(), SIGN_SAMPLES.map((s) => s.id).sort());
       for (const { time } of SIGN_SAMPLES) assert.ok(translations[loc][time]);

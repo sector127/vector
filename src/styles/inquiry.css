@@ -33,11 +33,8 @@
   font-weight: 600;
 }
 
-/* 16px also keeps iOS from zooming in on focus */
 .inquiry-form .swiss-input {
   min-height: 52px;
-  font-family: var(--font-body);
-  font-size: 1rem;
 }
 
 .inquiry-form textarea.swiss-input {

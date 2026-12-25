@@ -1,10 +1,6 @@
 /* ==========================================================================
-   INTERACTIVE VECTOR WORKBENCH / ESTIMATOR ENGINE
+   CAD PAGE: the sign as a line drawing at real size, with the data for the workshop
    ========================================================================== */
-.workbench-section {
-  background: var(--bg-subtle);
-}
-
 /* Home page: the one-line way to the CAD page */
 .cad-strip {
   border-bottom: 1px solid var(--ink-hairline);
@@ -40,408 +36,171 @@
   text-decoration-color: var(--ink-primary);
 }
 
-.workbench-layout {
+.cad-layout {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.7fr) minmax(360px, 1fr);
+  grid-template-areas: "stage controls" "data controls";
+  grid-template-rows: auto 1fr;
+  gap: 32px 40px;
 }
 
-.workbench-stage-box {
-  border: 1px solid var(--ink-primary);
-  background: var(--bg-main);
-  padding: 28px;
-  display: flex;
-  flex-direction: column;
-  /* keep the drawing in view while the longer controls column scrolls */
-  position: sticky;
-  top: calc(var(--header-height) + 24px);
-  align-self: start;
-}
-
-.canvas-header-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.canvas-header-left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.canvas-header-title {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.canvas-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.canvas-footer-hud {
-  border-top: 1px solid var(--ink-hairline);
-  padding-top: 12px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 6px 20px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-secondary);
-  font-variant-numeric: tabular-nums;
-}
-
-.canvas-footer-hud strong {
-  color: var(--ink-primary);
-  font-weight: 500;
-}
-
-.cad-toolbar-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 10px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  border: 1px solid var(--ink-hairline);
-  background: var(--bg-subtle);
-  color: var(--ink-primary);
-  text-transform: uppercase;
-  transition: all var(--trans-quick);
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.cad-toolbar-btn:hover {
-  border-color: var(--ink-primary);
-  background: var(--bg-elevated);
-}
-
-.cad-toolbar-btn.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
-}
-
-.cad-toolbar-btn.export-btn:hover {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
-}
-
-.stage-cad-view {
-  aspect-ratio: 460 / 300;
-  background: var(--bg-elevated);
-  border: 1px dashed var(--ink-hairline);
-  margin: 24px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  transition: background-color var(--trans-medium), border-color var(--trans-medium);
-}
-
-.workbench-controls-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.control-block {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.control-title {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
-}
-
-.segmented-control {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  border: 1px solid var(--ink-primary);
-  background: var(--bg-main);
-}
-
-.segment-btn {
-  padding: 10px 12px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  border-right: 1px solid var(--ink-primary);
-  text-align: center;
-  transition: all var(--trans-quick);
-  white-space: nowrap;
-}
-
-.segment-btn:last-child {
-  border-right: none;
-}
-
-.segment-btn.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-}
-
-.swiss-input {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--ink-primary);
-  background: var(--bg-main);
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--ink-primary);
-}
-
-.swiss-slider {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 2px;
-  background: var(--ink-primary);
-  outline: none;
-  margin: 14px 0;
-}
-
-.swiss-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  background: var(--ink-primary);
-  border: 1px solid var(--ink-inverse);
-  cursor: ew-resize;
-}
-
-.estimate-display-card {
-  border: 1px solid var(--ink-primary);
-  background: var(--bg-main);
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.estimate-col {
-  display: flex;
-  flex-direction: column;
-}
-
-.est-currency-val {
-  font-family: var(--font-heading);
-  font-size: 2.2rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.estimate-display-card {
-  gap: 24px;
-}
-
-.est-currency-val.est-quote-val {
-  font-size: 1.6rem;
-  line-height: 1.15;
-  margin-top: 6px;
-}
-
-.est-quote-note {
-  font-size: 0.85rem;
-  color: var(--ink-secondary);
-  line-height: 1.5;
-  max-width: 34ch;
-  margin-top: 8px;
-}
-
-/* Grid items default to min-width:auto, so wide content (SVGs, nowrap labels)
-   pushes single-column mobile layouts past the viewport */
-.workbench-layout > *,
-.mockup-studio-layout > * {
-  min-width: 0;
-}
-
-/* CAD PDF Export Button & Spinner */
-.cad-toolbar-btn.export-pdf-btn {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
-}
-
-.cad-toolbar-btn.export-pdf-btn:hover:not(:disabled) {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
-
-.cad-toolbar-btn.export-pdf-btn:disabled {
-  opacity: 0.7;
-  cursor: wait;
-}
-
-.spin-icon {
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Mini Tag Badge */
-.badge-tag-mini {
-  font-size: 0.75rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  padding: 2px 6px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--ink-hairline);
-  color: var(--ink-primary);
-}
-
-/* SVG Vector Dropzone */
-.svg-dropzone {
-  border: 1.5px dashed var(--ink-primary);
-  background: var(--bg-elevated);
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  cursor: pointer;
-  transition: all var(--trans-quick);
-}
-
-.svg-dropzone:hover,
-.svg-dropzone.drag-over {
-  background: var(--bg-main);
-  border-color: var(--ink-primary);
-  box-shadow: 0 0 0 2px var(--ink-primary);
-}
-
-.dropzone-icon {
-  color: var(--ink-primary);
-  flex-shrink: 0;
-}
-
-.dropzone-text {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.dropzone-text strong {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--ink-primary);
-  word-break: break-all;
-}
-
-.dropzone-text span {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-/* Sample Vector Presets Row */
-.presets-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  flex-wrap: wrap;
-}
-
-.presets-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  font-weight: 600;
-}
-
-.presets-buttons {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.preset-btn {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 4px 8px;
+.cad-stage {
+  grid-area: stage;
+  height: clamp(300px, 52vh, 520px);
   border: 1px solid var(--ink-hairline);
   background: var(--bg-main);
-  color: var(--ink-secondary);
-  transition: all var(--trans-quick);
-  cursor: pointer;
 }
 
-.preset-btn:hover {
-  border-color: var(--ink-primary);
-  color: var(--ink-primary);
+.cad-drawing {
+  height: 100%;
 }
 
-.preset-btn.active {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border-color: var(--ink-primary);
-}
-
-.stage-svg {
+.cad-drawing svg {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-.control-input-gap {
-  margin-top: 10px;
+.cad-drawing path,
+.cad-drawing rect {
+  vector-effect: non-scaling-stroke;
 }
 
-.slider-pair {
+.cad-face {
+  stroke: var(--ink-primary);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+}
+
+.cad-back {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1;
+}
+
+.cad-dim path {
+  fill: none;
+  stroke: var(--ink-muted);
+}
+
+.cad-dim text {
+  fill: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+
+.cad-empty {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-.slider-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-}
-
-.control-value {
-  font-family: var(--font-mono);
-  color: var(--ink-primary);
-}
-
-.est-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  text-transform: uppercase;
-}
-
-.est-days {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  place-items: center;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
   color: var(--ink-secondary);
-  margin-top: 4px;
+}
+
+.cad-controls {
+  grid-area: controls;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.cad-controls .visualizer-submit {
+  margin-top: 0;
+}
+
+.cad-time {
+  margin-top: -12px;
+  color: var(--ink-secondary);
+}
+
+.cad-file-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cad-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+}
+
+.cad-presets [aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration-color: var(--ink-primary);
+}
+
+.cad-data {
+  grid-area: data;
+  min-width: 0;
+}
+
+.cad-data h2 {
+  margin-bottom: 12px;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cad-data dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin-bottom: 14px;
+}
+
+.cad-data dt {
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+}
+
+.cad-data dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cad-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+
+.cad-actions .service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cad-actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media (max-width: 1024px) {
+  .cad-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* The drawing stays in view while its controls scroll underneath */
+  .cad-stage {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 5;
+    height: clamp(200px, 27vh, 380px);
+  }
+}
+
+@media (max-width: 1024px) and (max-height: 560px) {
+  .cad-stage {
+    position: static;
+    height: 260px;
+  }
 }

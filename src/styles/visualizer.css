@@ -320,53 +320,6 @@
   min-width: 0;
 }
 
-.mockup-section .control-title {
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  font-feature-settings: normal;
-}
-
-.mockup-section .swiss-input {
-  min-height: 48px;
-  font-family: var(--font-body);
-  font-size: 1rem;
-}
-
-.mockup-section .segmented-control {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  border-color: var(--ink-hairline);
-}
-
-.mockup-section .segment-btn {
-  min-height: 46px;
-  padding: 8px 10px;
-  border: 0;
-  border-right: 1px solid var(--ink-hairline);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: 1.25;
-  text-transform: none;
-  font-feature-settings: normal;
-  white-space: normal;
-}
-
-.mockup-section .segment-btn:last-child {
-  border-right: 0;
-}
-
-.mockup-section .segment-btn.active {
-  font-weight: 600;
-}
-
 .sign-hint {
   font-size: 0.9375rem;
   line-height: 1.5;
@@ -570,6 +523,7 @@
 
 .sign-size-value {
   min-width: 84px;
+  padding: 0 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -930,10 +884,6 @@
 
   .stage-wall {
     flex-wrap: wrap;
-  }
-
-  .mockup-section .segment-btn {
-    padding: 8px 4px;
   }
 
   .sign3d-hint {

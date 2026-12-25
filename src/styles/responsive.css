@@ -1,16 +1,6 @@
 /* ==========================================================================
    COMPREHENSIVE RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1150px) {
-  .workbench-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .workbench-stage-box {
-    position: static;
-  }
-}
-
 @media (max-width: 768px) {
   :root {
     --header-height: 64px;
@@ -26,54 +16,9 @@
     padding-bottom: 60px;
   }
 
-  .section-header-editorial {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 32px;
-    padding-bottom: 16px;
-  }
-
-  .editorial-headline {
-    font-size: clamp(1.8rem, 6.5vw, 2.5rem);
-  }
-
   /* Long Georgian CTAs must wrap rather than clip */
   .btn-swiss {
     white-space: normal;
     text-align: center;
-  }
-
-  .segmented-control {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .segmented-control .segment-btn {
-    border-bottom: 1px solid var(--ink-primary);
-  }
-
-  /* Georgian labels run long — let them wrap instead of widening the page */
-  .segment-btn {
-    white-space: normal;
-  }
-
-  .canvas-header-bar,
-  .canvas-header-actions {
-    flex-wrap: wrap;
-    gap: 6px 16px;
-  }
-
-  .segmented-control .segment-btn:nth-child(2n) {
-    border-right: none;
-  }
-
-  .estimate-display-card {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 18px;
-    text-align: center;
-  }
-
-  .estimate-display-card .btn-swiss {
-    width: 100%;
   }
 }

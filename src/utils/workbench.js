@@ -1,10 +1,9 @@
-// Pure CAD / BOM engineering and export helpers for VectorWorkbench
+// Sizes, cutting length and weight for the CAD page
 
 const MATERIAL_DENSITIES = {
   brass: 8.5,
   stainless: 7.9,
   acrylic: 1.19,
-  carbon: 1.6,
 }; // g/cm³
 
 const SHEET_THICKNESS_M = 0.002; // 2mm sheet standard
@@ -27,77 +26,37 @@ const ASCII_TRANSLIT_MAP = {
   'Ч': 'CH', 'Ш': 'SH', 'Щ': 'SHCH', 'Ъ': '', 'Ы': 'Y', 'Ь': '', 'Э': 'E', 'Ю': 'YU', 'Я': 'YA',
 };
 
-export function escapeXml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
 export function toAsciiSafe(str) {
   if (!str) return '';
   return String(str).split('').map((c) => ASCII_TRANSLIT_MAP[c] ?? c).join('');
 }
 
-export function calculateBomMetrics({
-  width,
-  height,
-  depthMm,
-  material,
-  productType,
-  inputMode,
-  customSvg,
-  brandText = '',
-}) {
-  const areaNum = width * height;
-  const areaSqM = areaNum.toFixed(2);
+/**
+ * width × height: the space the sign takes, in metres. geometry: outlines from signGeometry.js.
+ * Letters fill that space as far as their proportions allow; on a lightbox or a billboard they take 80 % of it.
+ */
+export function calculateBomMetrics({ width, height, depthMm, material, productType, geometry }) {
+  const areaSqM = width * height;
+  if (!geometry) return { areaSqM };
 
-  let toolpathMm;
-  let contourCount;
-  let piercingPoints;
+  const isLetters = productType === 'letters';
+  const metresPerUnit = Math.min(width / geometry.vbWidth, height / geometry.vbHeight) * (isLetters ? 1 : 0.8);
+  const toolpathMm = Math.round(geometry.totalLengthPx * metresPerUnit * 1000);
 
-  if (inputMode === 'svg' && customSvg && customSvg.vbWidth > 0) {
-    const scaleFactor = (width * 1000) / customSvg.vbWidth;
-    toolpathMm = Math.round(customSvg.totalLengthPx * scaleFactor);
-    contourCount = customSvg.contourCount;
-    piercingPoints = customSvg.contourCount;
-  } else {
-    toolpathMm = Math.round(width * height * 1420 + (brandText.length * 380));
-    contourCount = Math.max(1, brandText.length);
-    piercingPoints = Math.max(1, Math.round(brandText.length * 1.3));
-  }
-
-  const returnAreaSqM = (toolpathMm * depthMm) / 1_000_000;
-  const totalMaterialAreaSqM = (parseFloat(areaSqM) + (productType === 'letters' ? returnAreaSqM : 0)).toFixed(2);
-  const estWeightKg = (parseFloat(totalMaterialAreaSqM) * SHEET_THICKNESS_M * (MATERIAL_DENSITIES[material] || 8.0) * 1000).toFixed(1);
-  const cutDurationMin = ((toolpathMm / 1400) + ((piercingPoints || 1) * 0.8 / 60)).toFixed(1);
-  const totalWatts = Math.round(parseFloat(areaSqM) * 35 + (toolpathMm / 1000) * 8);
-  const psuDriver = totalWatts <= 60 ? 'Mean Well LPV-60-24'
-    : (totalWatts <= 100 ? 'Mean Well LPV-100-24'
-    : (totalWatts <= 150 ? 'Mean Well HLG-150H-24' : 'Mean Well HLG-240H-24'));
-  const depthOffset = (depthMm / 12).toFixed(1);
+  // Letters: their faces and the side strip. Lightbox: its face and sides. A drawing without a known face counts as a full sheet
+  const lettersW = geometry.vbWidth * metresPerUnit;
+  const lettersH = geometry.vbHeight * metresPerUnit;
+  const faceSqM = !isLetters ? areaSqM : geometry.areaPx ? geometry.areaPx * metresPerUnit ** 2 : lettersW * lettersH;
+  const sideSqM = ((isLetters ? toolpathMm / 1000 : 2 * (width + height)) * depthMm) / 1000;
 
   return {
     areaSqM,
+    metresPerUnit,
+    lettersW,
+    lettersH,
     toolpathMm,
-    contourCount,
-    piercingPoints,
-    returnAreaSqM,
-    totalMaterialAreaSqM,
-    estWeightKg,
-    cutDurationMin,
-    totalWatts,
-    psuDriver,
-    depthOffset,
+    contourCount: geometry.contourCount,
+    estWeightKg: (faceSqM + sideSqM) * SHEET_THICKNESS_M * (MATERIAL_DENSITIES[material] || 8.0) * 1000,
+    totalWatts: Math.round(areaSqM * 35 + (toolpathMm / 1000) * 8),
   };
-}
-
-export function generateCadDocNumber() {
-  return `VH-EST-${new Date().getFullYear()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
-}
-
-export function getTodayIsoDateString() {
-  return new Date().toISOString().split('T')[0];
 }
