@@ -1,7 +1,14 @@
 /* ==========================================================================
    COMPREHENSIVE RESPONSIVE BREAKPOINTS
    ========================================================================== */
-@media (max-width: 1180px) {
+/* Small laptops: the menu, the phone and the button fit in one line only without the number */
+@media (min-width: 1221px) and (max-width: 1360px) {
+  .header-phone-link span {
+    display: none;
+  }
+}
+
+@media (max-width: 1220px) {
   .header-nav-single-line {
     display: none;
   }
@@ -32,11 +39,6 @@
 
   .archive-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .inquiry-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
   }
 
   .footer-main-row {
@@ -128,11 +130,6 @@
   }
 
   .archive-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-row-2,
-  .form-cta-row {
     grid-template-columns: 1fr;
   }
 

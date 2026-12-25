@@ -10,15 +10,6 @@
   margin-bottom: 36px;
 }
 
-.services-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
 .services-note {
   font-size: 0.9375rem;
   color: var(--ink-muted);

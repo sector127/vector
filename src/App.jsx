@@ -128,7 +128,6 @@ export default function App() {
 
   const handleTransferSpec = (spec) => {
     setTransferredSpec(spec);
-    showToast(t.toastSpecTransferred);
     const el = document.getElementById('inquiry');
     if (el) {
       el.scrollIntoView(); // smoothness comes from CSS scroll-behavior (off under reduced motion)

@@ -8,7 +8,7 @@ const SERVICES = [
   { id: 'lightbox', medium: 'lightbox', visualizer: 'rustaveli', image: ['lightbox', 997, 854], time: 'estDaysLightbox', specs: 'd2Specs' },
   { id: 'billboard', medium: 'billboard', visualizer: 'kakheti', image: ['billboard', 1518, 854], time: 'estDaysBillboard', specs: 'd4Specs' },
   { id: 'print', medium: 'print', time: 'estDaysPrint', specs: 'd3Specs' },
-  { id: 'install', medium: 'turnkey', specs: 'd5Specs' },
+  { id: 'install', medium: 'install', specs: 'd5Specs' },
 ];
 
 export default function Disciplines({ lang, onTryVisualizer, onRequestQuote }) {
@@ -69,7 +69,7 @@ export default function Disciplines({ lang, onTryVisualizer, onRequestQuote }) {
     <section className="section-block services" id="disciplines">
       <div className="container">
         <header className="services-header">
-          <h2 className="services-title">{t.servicesTitle}</h2>
+          <h2 className="section-title">{t.servicesTitle}</h2>
           <p className="services-note">{t.servicesNote}</p>
         </header>
 

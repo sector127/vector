@@ -599,6 +599,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
       // Must match an <option> value in SpecInquiry's medium select
       productType: { letters: 'letters', rustaveli: 'lightbox', vake: 'billboard', kakheti: 'billboard' }[selectedLoc] || 'turnkey',
       inputMode: 'visualizer_spec',
+      title: currentLoc.is3DLetters ? signTextSummary : inputMode === 'upload' ? currentLoc.name : headline, // shown to the client
       brandText: currentLoc.is3DLetters
         ? `${signTextSummary} (${currentLoc.name})`
         : inputMode === 'upload' ? 'Custom Uploaded Design' : `${headline} (${currentLoc.name})`,

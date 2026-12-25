@@ -96,7 +96,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
         {/* Right HUD Controls */}
         <div className="header-hud">
           {/* Direct Contact Phone */}
-          <a href={`tel:${PHONE_TEL}`} className="header-phone-link">
+          <a href={`tel:${PHONE_TEL}`} className="header-phone-link" aria-label={PHONE_DISPLAY}>
             <Phone size={13} />
             <span>{PHONE_DISPLAY}</span>
           </a>

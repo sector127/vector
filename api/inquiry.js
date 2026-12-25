@@ -18,6 +18,16 @@ const ALLOWED_FILE_EXTENSIONS = new Set([
 const TELEGRAM_MAX_TEXT = 4096;
 const TELEGRAM_FETCH_TIMEOUT_MS = 8000;
 
+// Must cover MEDIUMS in src/i18n/translations.js
+const MEDIUM_NAMES = {
+  letters: 'მოცულობითი ასოები',
+  lightbox: 'ლაითბოქსი',
+  billboard: 'ბილბორდი / LED ეკრანი',
+  print: 'ბეჭდვა',
+  install: 'ნებართვა და მონტაჟი',
+  turnkey: 'სრული სარეკლამო პაკეტი'
+};
+
 const FIELD_LIMITS = { name: 120, company: 160, email: 160, phone: 40, city: 160, medium: 40, notes: 3000, fileName: 200, previewName: 200 };
 
 // Best-effort flood guard. Serverless instances are short-lived and not shared,
@@ -145,9 +155,9 @@ export default async function handler(req, res) {
 🏢 <b>კომპანია:</b> ${escapeHtml(company || '—')}
 📞 <b>ტელეფონი:</b> <code>${escapeHtml(phone || '—')}</code>
 ✉️ <b>ელ-ფოსტა:</b> ${escapeHtml(email || '—')}
-📍 <b>ქალაქი/მისამართი:</b> ${escapeHtml(city || 'თბილისი')}
+📍 <b>ქალაქი/მისამართი:</b> ${escapeHtml(city || '—')}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━
-📐 <b>პროდუქციის ტიპი:</b> <b>${escapeHtml((medium || '3D ასოები').toUpperCase())}</b>
+📐 <b>პროდუქციის ტიპი:</b> <b>${escapeHtml(MEDIUM_NAMES[medium] || medium || 'ჯერ არ იცის')}</b>
 📝 <b>სპეციფიკაცია & შენიშვნები:</b>
 <pre>${escapeHtml(notesText || 'დეტალები არ არის მითითებული')}</pre>
 ${previewMatch ? '🖼 <b>3D ვიზუალიზაცია:</b> მიმაგრებულია ქვემოთ\n' : ''}${fileName ? `📎 <b>მიმაგრებული ფაილი:</b> <code>${escapeHtml(fileName)}</code>\n` : ''}━━━━━━━━━━━━━━━━━━━━━━━━━━
