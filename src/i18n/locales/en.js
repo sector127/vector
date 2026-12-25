@@ -6,7 +6,7 @@ export default {
   navStudio: 'CAD Generator',
   navMedia: 'Tbilisi Media',
   navMockup: 'Visualizer',
-  navArchive: 'Archive',
+  navSamples: 'Samples',
   navFacility: 'Facility',
   inquireBtn: 'Get a price',
   tbsClock: 'TBS',
@@ -432,115 +432,36 @@ export default {
     emerald: 'Emerald Mint'
   },
 
-  // Archive
-  archiveTag: 'Archive',
-  archiveTitle: 'Completed Engineering Projects',
-  archiveSub: 'A retrospective of architectural signage, digital billboards, and industrial print collateral fabricated and installed across Georgia.',
-  allFilter: 'All Projects',
-  inspectSpec: 'Inspect Blueprint →',
-  blueprintModalTitle: 'Project Engineering Card',
-  similarBuildBtn: 'Inquire Similar Build',
-  specDimensions: 'Physical Dimensions',
-  specMaterial: 'Material Specification',
-  specIllumination: 'Optical & Lighting Array',
-  specWindRating: 'Civil Engineering Safety',
-  specTurnaround: 'Production Turnaround SLA',
-  archiveClientLabel: 'Client:',
-  archiveLocationLabel: 'Location:',
-  archiveTechDataTitle: 'Technical & Structural Data',
-
-  archiveProjects: [
-    {
-      id: 'boutique-letters',
-      client: 'Jewelry boutique',
-      title: 'Jewelry Boutique Facade Lettering',
-      category: 'letters',
-      categoryName: '3D Brass Letters',
-      location: 'Vake, Tbilisi',
-      year: '2026',
-      summary: 'Flagship boutique facade dimensional lettering. Precision fabricated from 2.5mm solid brushed brass (CuZn37) with warm 3000K halo reverse illumination and Grade 316 stainless steel sub-structure.',
-      dimensions: '4.6m × 1.1m (Letter height: 680mm)',
-      material: 'Brushed Brass 2.5mm + Grade 316 Base',
-      illumination: 'Samsung SMD2835 3000K Warm Halo-Lit',
-      windRating: 'Calculated for site wind load',
-      turnaround: '6 Business Days'
+  // Samples
+  samplesTitle: 'Which sign suits you?',
+  samplesTime: { night: 'Night', dusk: 'Dusk' },
+  samplesTimeLabel: 'Time of day',
+  samplesSize: 'Size',
+  samplesMetre: 'm',
+  samplesMaterial: 'Material',
+  sampleLabel: 'Sample',
+  samples: {
+    front: {
+      name: 'Front-lit letters',
+      desc: 'The letter itself glows. The easiest to read from a distance at night.',
+      material: 'Acrylic face, metal sides'
     },
-    {
-      id: 'transit-megaboard',
-      client: 'Outdoor media operator',
-      title: 'Curved LED Megaboard at a Transit Interchange',
-      category: 'billboard',
-      categoryName: 'Digital Billboard',
-      location: 'Heroes Square, Tbilisi',
-      year: '2025',
-      summary: 'Monumental 120m² curved LED screen dominating one of the capital\'s highest-traffic transit intersections. Engineered with high-brightness 8,500 Nits P3.91 modules and automatic photocell ambient dimming.',
-      dimensions: '15.0m × 8.0m Curved Radius',
-      material: 'Aircraft Aluminum Cabinet + P3.9 LED',
-      illumination: 'High-Contrast P3.91mm Outdoor LED',
-      windRating: 'Calculated for site wind load',
-      turnaround: '14 Business Days Turnkey'
+    halo: {
+      name: 'Halo-lit letters',
+      desc: 'Light falls on the wall from behind the letters. A calmer, more premium look.',
+      material: 'Brushed brass'
     },
-    {
-      id: 'atelier-lightbox',
-      client: 'Fashion atelier',
-      title: 'Fashion Atelier Storefront SEG Lightbox',
-      category: 'lightbox',
-      categoryName: 'SEG Lightbox',
-      location: 'Rustaveli Ave, Tbilisi',
-      year: '2025',
-      summary: 'Architectural frameless silicone edge graphic (SEG) lightbox installed along Tbilisi\'s premier fashion promenade. Features Swiss anodized profiles and high-CRI 98+ true-color daylight illumination.',
-      dimensions: '3.2m × 2.4m Single Panel',
-      material: 'Anodized Champagne Aluminum + SEG Fabric',
-      illumination: 'High-CRI 98 5500K True-Daylight',
-      windRating: 'Indoor / Semi-Outdoor Shopfront',
-      turnaround: '4 Business Days'
+    box: {
+      name: 'Lightbox',
+      desc: 'Glowing letters in one housing. A good choice for an uneven wall.',
+      material: 'Metal housing, acrylic'
     },
-    {
-      id: 'rooftop-crest',
-      client: 'Business tower',
-      title: 'Rooftop Crest for a Business Tower',
-      category: 'letters',
-      categoryName: '3D Rooftop Signage',
-      location: 'Saburtalo High-Rise Tower',
-      year: '2024',
-      summary: '28th-floor rooftop corporate crest engineered for high-altitude wind loads. Built on a heavy structural steel truss with mirror-polished Grade 316 stainless steel returns.',
-      dimensions: '16.2m × 3.8m Structural Truss',
-      material: 'Structural Steel Truss + Mirror Stainless',
-      illumination: 'Dual-circuit 6500K Crisp High-Lumen',
-      windRating: 'Calculated for high-altitude wind load',
-      turnaround: '18 Business Days'
+    plain: {
+      name: 'Unlit letters',
+      desc: 'Crisp by day; at night only street light shows them.',
+      material: 'Brushed stainless steel'
     },
-    {
-      id: 'forum-print',
-      client: 'International business forum',
-      title: 'Premium Print Suite for an International Forum',
-      category: 'print',
-      categoryName: 'Flyers & Brand Collateral',
-      location: 'Tbilisi & International Dispatch',
-      year: '2026',
-      summary: 'High-volume 50,000-unit print run for an international business summit. Produced on heavy 450gsm Imperial Velvet Touch board with double-sided hot gold foil stamping and spot UV.',
-      dimensions: 'A5, A4, DL and Custom Die-Cut Sizes',
-      material: '450gsm Imperial Velvet Touch + Hot Gold Foil',
-      illumination: 'Reflective Metallic Lustre & Spot UV',
-      windRating: 'Indoor & Direct Campaign Collateral',
-      turnaround: '48-Hour Rapid Run'
-    },
-    {
-      id: 'highway-monopole',
-      client: 'Outdoor media operator',
-      title: 'Western Expressway Heavy Monopole',
-      category: 'billboard',
-      categoryName: 'Highway Monopole',
-      location: 'Tbilisi–Batumi Highway Corridor',
-      year: '2025',
-      summary: 'Double-sided 14m × 5m high-impact transit billboard along Georgia\'s primary transport artery. Anchored by a 1200mm hot-dip galvanized steel column with solar-assisted LED floodlighting.',
-      dimensions: '14.0m × 5.0m Double-Sided (140 m²)',
-      material: 'Hot-Dip Galvanized Steel HDG + Tension Vinyl',
-      illumination: 'MeanWell 400W High-Efficiency Floodlights',
-      windRating: 'Calculated for site wind load',
-      turnaround: '12 Business Days'
-    }
-  ],
+  },
 
   // Machinery
   machineryTag: 'Facility & Tooling',

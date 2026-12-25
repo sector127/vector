@@ -42,7 +42,7 @@ export default function Footer({ lang }) {
             <div className="footer-col-head">{t.footerNavTitle}</div>
             <div className="footer-list">
               <a href="/#mockup-studio" data-cursor-text="VISUALIZER">{t.navMockup}</a>
-              <a href="/#archive" data-cursor-text="ARCHIVE">{t.navArchive}</a>
+              <a href="/#samples" data-cursor-text="SAMPLES">{t.navSamples}</a>
               <a href="/#machinery" data-cursor-text="FACILITY">{t.navFacility}</a>
               <a href={CAD_PATH} data-cursor-text="STUDIO">{t.navStudio}</a>
               <a href="#inquiry" data-cursor-text="INQUIRE">{t.inquireBtn}</a>

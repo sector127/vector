@@ -51,12 +51,16 @@ const SPEC_COPY = {
 };
 
 /**
- * The sign set up on the site as text for the engineer: one line for a name typed in the hero,
- * the full list for a spec from the visualizer or the CAD generator
+ * The sign set up on the site as text for the engineer: one line for a name typed in the hero
+ * and for a chosen sample, the full list for a spec from the visualizer or the CAD generator
  */
 export function formatSpec(lang, spec) {
-  if (!spec?.brandText) return '';
-  if (!spec.dimensions) return `${getTranslation(lang).signTextLabel}: ${spec.brandText}`;
+  const t = getTranslation(lang);
+  const sampleName = t.samples[spec?.sample]?.name;
+  const sampleLine = sampleName && `${t.sampleLabel}: ${sampleName}`;
+  if (!spec?.dimensions) {
+    return [spec?.brandText && `${t.signTextLabel}: ${spec.brandText}`, sampleLine].filter(Boolean).join('\n');
+  }
   const c = SPEC_COPY[lang] || SPEC_COPY.ka;
   const lines = [
     [c.object, `"${spec.brandText}"${spec.inputMode === 'svg' ? ` (${c.svg})` : ''}`],
@@ -69,7 +73,7 @@ export function formatSpec(lang, spec) {
     [null, spec.structure],
     [c.time, spec.turnaround],
   ];
-  return [c.header, ...lines.filter(([, v]) => v).map(([k, v]) => `• ${k ? `${k}: ` : ''}${v}`)].join('\n');
+  return [c.header, ...lines.filter(([, v]) => v).map(([k, v]) => `• ${k ? `${k}: ` : ''}${v}`), sampleLine].filter(Boolean).join('\n');
 }
 
 /**

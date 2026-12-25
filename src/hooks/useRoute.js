@@ -27,7 +27,7 @@ function scrollToHash(hash, behavior) {
 }
 
 /**
- * Current page ('home' | 'cad'). Plain <a href="/cad"> and <a href="/#archive"> links switch
+ * Current page ('home' | 'cad'). Plain <a href="/cad"> and <a href="/#samples"> links switch
  * pages without a reload, so a half-filled form or a sign in progress is kept.
  */
 export default function useRoute() {

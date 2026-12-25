@@ -39,19 +39,6 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   const [signLayout, setSignLayout] = useState('ka_logo_en'); // see SIGN_LAYOUTS
   const [signTexts, setSignTexts] = useState(DEFAULT_SIGN_TEXTS);
   const [letterHeightCm, setLetterHeightCm] = useState(LETTER_HEIGHT.default); // physical letter height, cm
-  // A name typed in the hero opens here as a plain one-line sign, ready to restyle
-  const [appliedSign, setAppliedSign] = useState(null);
-  if (requestedSign !== appliedSign) {
-    setAppliedSign(requestedSign);
-    setSelectedLoc('letters');
-    if (requestedSign?.text) {
-      const slot = /[\u10A0-\u10FF]/.test(requestedSign.text) ? 'ka' : 'en';
-      setSignLayout(slot);
-      setSignTexts((prev) => ({ ...prev, [slot]: requestedSign.text }));
-      setNightMode(true); // same light as in the hero
-      if (requestedSign.letterHeightCm) setLetterHeightCm(requestedSign.letterHeightCm);
-    }
-  }
   const [boxSizeCm, setBoxSizeCm] = useState(null); // { w, h } set by hand; null = the lightbox fits the text
   const [boxRadiusCm, setBoxRadiusCm] = useState(BOX_RADIUS.default); // lightbox corner radius, cm
   const [customPhoto, setCustomPhoto] = useState(null); // { src, w, h, name } – the customer's own facade
@@ -65,6 +52,29 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   const [ledTemp, setLedTemp] = useState(3000); // 3000 | 6500
   const [colorOpen, setColorOpen] = useState(false);
   const [paintGloss, setPaintGloss] = useState('matte'); // RAL paint: 'matte' | 'gloss'
+  // A name typed in the hero opens here as a plain one-line sign, ready to restyle;
+  // a sample brings its build (look) and leaves the client's text alone
+  const [appliedSign, setAppliedSign] = useState(null);
+  if (requestedSign !== appliedSign) {
+    setAppliedSign(requestedSign);
+    setSelectedLoc('letters');
+    if (requestedSign?.text) {
+      const slot = /[\u10A0-\u10FF]/.test(requestedSign.text) ? 'ka' : 'en';
+      setSignLayout(slot);
+      setSignTexts((prev) => ({ ...prev, [slot]: requestedSign.text }));
+      setNightMode(true); // same light as in the hero
+    }
+    if (requestedSign?.letterHeightCm) setLetterHeightCm(requestedSign.letterHeightCm);
+    if (requestedSign?.look) {
+      const { signType: type, lighting, finish, night } = requestedSign.look;
+      setSignType(type);
+      setLightingType(lighting);
+      setFaceFinish(finish);
+      setSideFinish(finish);
+      setBoxSizeCm(null);
+      setNightMode(night);
+    }
+  }
   const [signStep, setSignStep] = useState(0);
   const [signMetrics, setSignMetrics] = useState(null); // visualised size in metres
   const signStageRef = useRef(null);

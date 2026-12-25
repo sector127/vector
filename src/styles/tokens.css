@@ -70,6 +70,7 @@
   --ink-border: #000000;
   --ink-border-subtle: #e9ecef;
   --ink-inverse: #ffffff;
+  --led: #ffc98a; /* 3000K LED, the same warm light as on the sign */
   --ink-error: #b42318;
 
   /* Accent Hairline & Vector Grid */

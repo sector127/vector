@@ -4,7 +4,7 @@ import { getTranslation } from '../i18n/translations';
 import { CAD_PATH } from '../utils/route';
 import { PHONE_DISPLAY, PHONE_TEL } from '../config/contact';
 
-const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'archive', 'machinery'];
+const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'samples', 'machinery'];
 
 export default function Header({ theme, toggleTheme, lang, toggleLang, route }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -55,7 +55,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
   const navItems = [
     { id: 'disciplines', num: '01', label: t.navDisciplines },
     { id: 'mockup-studio', num: '02', label: t.navMockup },
-    { id: 'archive', num: '03', label: t.navArchive },
+    { id: 'samples', num: '03', label: t.navSamples },
     { id: 'machinery', num: '04', label: t.navFacility },
     { id: 'cad', num: '05', label: t.navStudio, href: CAD_PATH },
   ].map((item) => ({

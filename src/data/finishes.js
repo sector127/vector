@@ -1,4 +1,4 @@
-import { RAL_CLASSIC } from './ralClassic';
+import { RAL_CLASSIC } from './ralClassic.js';
 
 // Fabrication finishes that are not paint: offered next to the RAL catalogue
 export const METAL_FINISHES = [

@@ -1,5 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { SIGN_SAMPLES } from '../src/data/signSamples.js';
 import { translations, getTranslation } from '../src/i18n/translations.js';
 
 describe('i18n locales parity and accessor', () => {
@@ -13,11 +14,12 @@ describe('i18n locales parity and accessor', () => {
     }
   });
 
-  it('keeps identical nested sign3d keys and archiveProjects count across locales', () => {
+  it('keeps identical nested sign3d and samples keys across locales', () => {
     const kaSign3d = Object.keys(translations.ka.sign3d).sort();
     for (const loc of ['en', 'ru']) {
       assert.deepEqual(Object.keys(translations[loc].sign3d).sort(), kaSign3d);
-      assert.equal(translations[loc].archiveProjects.length, translations.ka.archiveProjects.length);
+      assert.deepEqual(Object.keys(translations[loc].samples).sort(), SIGN_SAMPLES.map((s) => s.id).sort());
+      for (const { time } of SIGN_SAMPLES) assert.ok(translations[loc][time]);
     }
   });
 

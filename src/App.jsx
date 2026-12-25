@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Disciplines from './components/Disciplines';
-import Archive from './components/Archive';
+import SignSamples from './components/SignSamples';
 import Machinery from './components/Machinery';
 import SpecInquiry from './components/SpecInquiry';
 import MobileDock from './components/MobileDock';
@@ -149,6 +149,16 @@ export default function App() {
     document.getElementById('inquiry')?.scrollIntoView();
   };
 
+  const handleTrySample = (look) => {
+    setRequestedSign({ look, seq: Date.now() });
+    document.getElementById('mockup-studio')?.scrollIntoView();
+  };
+
+  const handleSamplePrice = ({ id, medium }) => {
+    setRequestedMedium({ medium, sample: id, seq: Date.now() });
+    document.getElementById('inquiry')?.scrollIntoView();
+  };
+
   const handleRequestQuote = (medium) => {
     setRequestedMedium({ medium, seq: Date.now() });
     document.getElementById('inquiry')?.scrollIntoView();
@@ -203,7 +213,7 @@ export default function App() {
               </div>
             </aside>
 
-            <Archive lang={lang} />
+            <SignSamples lang={lang} onTry={handleTrySample} onRequestPrice={handleSamplePrice} />
 
             <Machinery lang={lang} />
           </Activity>

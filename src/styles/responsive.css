@@ -37,10 +37,6 @@
     position: static;
   }
 
-  .archive-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .footer-main-row {
     grid-template-columns: repeat(2, 1fr);
     gap: 32px;
@@ -127,19 +123,6 @@
 
   .estimate-display-card .btn-swiss {
     width: 100%;
-  }
-
-  .archive-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .blueprint-modal-box {
-    padding: 24px 16px;
-    max-height: 94vh;
-  }
-
-  .bp-tech-grid {
-    grid-template-columns: 1fr;
   }
 
   .footer-main-row {

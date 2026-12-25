@@ -61,20 +61,21 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
   const successRef = useRef(null);
 
   const updateForm = (change) => setFormData((prev) => {
-    const updated = { ...prev, ...change };
+    const updated = { ...prev, ...(typeof change === 'function' ? change(prev) : change) };
     saveDraft(updated);
     return updated;
   });
   const setError = (key, message) => setErrors(({ [key]: _old, ...rest }) => (message ? { ...rest, [key]: message } : rest));
 
-  // "Get a price" on a service, or in the hero with the brand name typed there
+  // "Get a price" on a service, on a sample, or in the hero with the brand name typed there
   useEffect(() => {
     if (!requestedMedium?.medium) return undefined;
     const timer = setTimeout(() => {
-      const { medium, brand, preview } = requestedMedium;
+      const { medium, brand, preview, sample } = requestedMedium;
       setSubmitted(false);
       if (brand) setVisualPreview(preview ? { ...preview, name: 'vector-hub-sign.jpg' } : null);
-      updateForm(brand ? { medium, spec: { brandText: brand } } : { medium });
+      if (sample) updateForm((prev) => ({ medium, spec: { ...prev.spec, sample } })); // the sign already set up stays
+      else updateForm(brand ? { medium, spec: { brandText: brand } } : { medium });
     }, 0);
     return () => clearTimeout(timer);
   }, [requestedMedium]);
@@ -205,6 +206,7 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
     }
   };
 
+  const sampleName = t.samples[formData.spec?.sample]?.name;
   const waMessage = formatWaMessage(lang, { ...localizedForm, notes: fullNotes });
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMessage)}`;
 
@@ -267,7 +269,8 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   {visualPreview && <img src={visualPreview.dataUrl} alt="" />}
                   <div className="inquiry-sign-info">
                     <p className="inquiry-sign-label">{t.formSign}</p>
-                    <p className="inquiry-sign-name">{formData.spec.title || formData.spec.brandText}</p>
+                    <p className="inquiry-sign-name">{formData.spec.title || formData.spec.brandText || sampleName}</p>
+                    {formData.spec.brandText && sampleName && <p>{t.sampleLabel}: {sampleName}</p>}
                   </div>
                   <button type="button" className="form-icon-btn" onClick={removeSpec} aria-label={t.formSignRemove} title={t.formSignRemove}>
                     <X size={18} />

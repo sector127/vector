@@ -2,7 +2,6 @@
    HERO: the visitor's own sign, lit on a night facade
    ========================================================================== */
 .hero {
-  --led: #ffc98a; /* 3000K LED, the same warm light as on the sign */
   --hero-ground: #07090e;
   position: relative;
   display: flex;

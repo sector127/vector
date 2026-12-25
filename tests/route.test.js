@@ -12,7 +12,7 @@ describe('routes', () => {
 
   it('sends spec links shared before the move to the CAD page with their parameters', () => {
     assert.equal(legacyCadUrl({ pathname: '/', search: '?w=4&text=A%25', hash: '#workbench' }), '/cad?w=4&text=A%25');
-    assert.equal(legacyCadUrl({ pathname: '/', search: '?w=4', hash: '#archive' }), null);
+    assert.equal(legacyCadUrl({ pathname: '/', search: '?w=4', hash: '#samples' }), null);
     assert.equal(legacyCadUrl({ pathname: '/cad', search: '', hash: '#workbench' }), null);
   });
 });
