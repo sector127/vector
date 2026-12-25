@@ -23,21 +23,23 @@ export default function SignSamples({ lang, onTry, onRequestPrice }) {
 
         <div className="samples-layout">
           {/* Every picture shares one camera, so stacking them turns a choice into a direct comparison */}
-          <div className="samples-stage" role="img" aria-label={`${copy.name}, ${t.samplesTime[time]}`}>
-            {TIMES.flatMap((tm) => SIGN_SAMPLES.map(({ id }) => (
-              <img
-                key={`${id}-${tm}`}
-                className={id === selectedId && tm === time ? 'active' : ''}
-                src={`/assets/samples/${id}-${tm}.webp`}
-                srcSet={`/assets/samples/${id}-${tm}-768.webp 768w, /assets/samples/${id}-${tm}.webp 1518w`}
-                sizes="(max-width: 900px) 100vw, 860px"
-                width="1518"
-                height="854"
-                loading="lazy"
-                decoding="async"
-                alt=""
-              />
-            )))}
+          <div className="samples-stage">
+            <div role="img" aria-label={`${copy.name}, ${t.samplesTime[time]}`}>
+              {TIMES.flatMap((tm) => SIGN_SAMPLES.map(({ id }) => (
+                <img
+                  key={`${id}-${tm}`}
+                  className={id === selectedId && tm === time ? 'active' : ''}
+                  src={`/assets/samples/${id}-${tm}.webp`}
+                  srcSet={`/assets/samples/${id}-${tm}-768.webp 768w, /assets/samples/${id}-${tm}.webp 1518w`}
+                  sizes="(max-width: 900px) 100vw, 860px"
+                  width="1518"
+                  height="854"
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                />
+              )))}
+            </div>
             <div className="samples-time" role="group" aria-label={t.samplesTimeLabel}>
               {TIMES.map((tm) => (
                 <button key={tm} type="button" aria-pressed={time === tm} onClick={() => setTime(tm)}>

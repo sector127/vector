@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://vectorhub.ge/" />
     <meta property="og:title" content="VECTOR HUB | არქიტექტურული აბრები და გარე რეკლამა" />
     <meta property="og:description" content="გარე რეკლამისა და არქიტექტურული აბრების მწარმოებელი სააგენტო თბილისში. 3D ასოები, LED ბილბორდები, ლაითბოქსები და CAD ვექტორული წარმოება." />
-    <meta property="og:image" content="https://vectorhub.ge/assets/mockups/letters_facade.jpg" />
+    <meta property="og:image" content="https://vectorhub.ge/assets/og.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ka_GE" />
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="VECTOR HUB | Architectural Signage & Outdoor Advertising" />
     <meta name="twitter:description" content="High-precision architectural signage, 3D channel letters, LED billboards, and CAD vector fabrication in Tbilisi, Georgia." />
-    <meta name="twitter:image" content="https://vectorhub.ge/assets/mockups/letters_facade.jpg" />
+    <meta name="twitter:image" content="https://vectorhub.ge/assets/og.jpg" />
 
     <!-- Structured Data: Schema.org LocalBusiness -->
     <script type="application/ld+json">
@@ -33,7 +33,7 @@
       "@type": "LocalBusiness",
       "name": "Vector Hub Georgia",
       "legalName": "Vector Hub LLC",
-      "image": "https://vectorhub.ge/favicon.svg",
+      "image": "https://vectorhub.ge/assets/og.jpg",
       "description": "Architectural signage, 3D channel letters, frameless LED lightboxes, digital billboards, and high-volume offset print manufacturing in Tbilisi, Georgia.",
       "telephone": "+995 555 602360",
       "email": "desk@vectorhub.ge",
@@ -60,18 +60,29 @@
     }
     </script>
 
-    <!-- The hero facade is the largest thing on the first screen: fetch it before the scripts run -->
-    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/hero/sign-on-1100.webp 1100w, /assets/hero/sign-on-2064.webp 2064w" imagesizes="(max-width: 768px) 190vw, 140vw">
+    <!-- The hero facade is the largest thing on the first screen: fetch it before the scripts run. The CAD page has no hero -->
+    <script>
+      if (location.pathname !== '/cad') {
+        var hero = document.createElement('link');
+        hero.rel = 'preload';
+        hero.as = 'image';
+        hero.type = 'image/webp';
+        hero.setAttribute('fetchpriority', 'high');
+        hero.setAttribute('imagesrcset', '/assets/hero/sign-on-1100.webp 1100w, /assets/hero/sign-on-2064.webp 2064w');
+        hero.setAttribute('imagesizes', '(max-width: 768px) 190vw, 140vw');
+        document.head.appendChild(hero);
+      }
+    </script>
 
-    <!-- Latin, Cyrillic & Mono pairings: Oxanium + Exo 2 (display), Inter (body), JetBrains Mono (data).
+    <!-- Latin and Cyrillic pairings: Oxanium + Exo 2 (display), Inter (body).
          Georgian UI font (FiraGO) is bundled locally via @fontsource/firago.
-         Card-studio serif fonts are loaded on demand from BillboardMockup.jsx. -->
+         Card-studio fonts are loaded on demand from BillboardMockup.jsx. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Loaded without blocking first paint: text renders in the system fallback, then swaps (display=swap) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
   </head>
   <body>
     <div id="root"></div>

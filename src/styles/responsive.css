@@ -15,10 +15,4 @@
     padding-top: 60px;
     padding-bottom: 60px;
   }
-
-  /* Long Georgian CTAs must wrap rather than clip */
-  .btn-swiss {
-    white-space: normal;
-    text-align: center;
-  }
 }

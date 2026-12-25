@@ -11,7 +11,7 @@ import { SIGN_LAYOUTS, DEFAULT_SIGN_TEXTS, SIGN_FONTS, LETTER_HEIGHT, BOX_SIZE, 
 const CardStage3D = lazy(() => import('./CardStage3D'));
 // three.js only loads once the 3D letters scene is about to be on screen (see stageNear)
 const SignStage3D = lazy(() => import('./SignStage3D'));
-const CARD_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap';
+const CARD_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap';
 
 export default function BillboardMockup({ lang, requestedLoc, requestedSign, onBookBillboard, onShowToast }) {
   const t = getTranslation(lang);

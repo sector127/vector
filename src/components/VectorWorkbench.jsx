@@ -43,7 +43,7 @@ const SAMPLE_PRESETS = {
 
 const W = { min: 30, max: 1500 }; // cm
 const H = { min: 5, max: 500 }; // cm
-const DEPTH = { min: 30, max: 200, step: 10 }; // mm
+const DEPTH = { min: 30, max: 180, step: 10 }; // mm
 const MAX_FILE = 5 * 1024 * 1024;
 const LOCALES = { ka: 'ka-GE', en: 'en-GB', ru: 'ru-RU' };
 

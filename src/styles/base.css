@@ -27,6 +27,11 @@ body {
   cursor: default;
 }
 
+/* Tabbing to a control never leaves it under the fixed header or the phone bar */
+:is(a, button, summary, input, select, textarea) {
+  scroll-margin: calc(var(--header-height) + 16px) 0 88px;
+}
+
 /* Skip to main content (keyboard navigation) */
 .skip-link {
   position: fixed;
@@ -36,10 +41,8 @@ body {
   padding: 10px 16px;
   background: var(--ink-primary);
   color: var(--ink-inverse);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 600;
   border: 1px solid var(--ink-primary);
   transition: top var(--trans-quick);
 }
@@ -117,47 +120,6 @@ main:focus {
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-}
-
-/* Minimalist Button System */
-.btn-swiss {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 24px;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  border: 1px solid var(--ink-primary);
-  background: transparent;
-  color: var(--ink-primary);
-  transition: all var(--trans-quick);
-  position: relative;
-  white-space: nowrap;
-}
-
-.btn-swiss:hover {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-}
-
-.btn-swiss-solid {
-  background: var(--ink-primary);
-  color: var(--ink-inverse);
-  border: 1px solid var(--ink-primary);
-}
-
-.btn-swiss-solid:hover {
-  background: var(--bg-main);
-  color: var(--ink-primary);
-}
-
-.btn-swiss-sm {
-  padding: 6px 14px;
-  font-size: 0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

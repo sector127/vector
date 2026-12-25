@@ -20,7 +20,7 @@ export default function MobileDock({ lang }) {
   }, []);
 
   return (
-    <div className={`mobile-dock-wrapper ${atForm ? 'is-away' : ''}`} inert={atForm}>
+    <aside aria-label={t.footerDeskTitle} className={`mobile-dock-wrapper ${atForm ? 'is-away' : ''}`} inert={atForm}>
       <a href={`tel:${PHONE_TEL}`}>
         <Phone size={18} aria-hidden="true" />
         {t.dockCall}
@@ -30,6 +30,6 @@ export default function MobileDock({ lang }) {
         {t.dockWhatsApp}
       </a>
       <a href="#inquiry" className="dock-price">{t.inquireBtn}</a>
-    </div>
+    </aside>
   );
 }

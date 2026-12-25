@@ -10,6 +10,7 @@ export default {
   inquireBtn: 'Get a price',
   themeDark: 'Dark background',
   themeLight: 'Light background',
+  navLabel: 'Main menu',
   languageLabel: 'Language',
   menuOpen: 'Open the menu',
   menuClose: 'Close the menu',
@@ -29,8 +30,6 @@ export default {
     { v: 'Up to 60 m', l: 'Installation height' },
     { v: 'Up to 5 years', l: 'Warranty' },
   ],
-
-  // Hero Architectural Showcase HUD
 
   // Disciplines
   servicesTitle: 'What we make',
@@ -62,37 +61,36 @@ export default {
   },
 
   d1Specs: [
-    { k: 'Metals', v: 'Brass, Titanium Steel, Anodized Aluminum' },
-    { k: 'LED Module', v: 'Samsung IP67 Waterproof • 50,000 Hours' },
-    { k: 'Extrusion Depth', v: '30mm to 180mm Custom Return' },
-    { k: 'Mounting', v: 'Direct Standoff or Concealed Raceway' }
+    { k: 'Metals', v: 'Brass, stainless steel, anodized aluminium' },
+    { k: 'LED Module', v: 'Samsung, waterproof (IP67), 50,000 hours' },
+    { k: 'Depth', v: '30 – 180 mm, made to order' },
+    { k: 'Mounting', v: 'On standoffs or on a hidden metal frame' }
   ],
 
   d2Specs: [
-    { k: 'Profile Depth', v: 'Ultra-Slim 18mm to 80mm' },
-    { k: 'Graphic Substrate', v: 'UV Sublimated Stretch Fabric' },
-    { k: 'Luminance', v: 'Up to 3,500 Lux Uniform Illuminance' },
-    { k: 'Replacement', v: 'Tool-Free 60-Second SEG Swap' }
+    { k: 'Profile Depth', v: '18 – 80 mm' },
+    { k: 'Graphic Substrate', v: 'UV-printed stretch fabric' },
+    { k: 'Luminance', v: '3,500 lux, even across the whole face' },
+    { k: 'Replacement', v: 'The fabric changes in a minute' }
   ],
 
   d3Specs: [
-    { k: 'Paper Grammage', v: '150 gsm to 450 gsm Heavy Silk' },
-    { k: 'Finishing', v: 'Gold Foil, Embossing, Precision Die-Cut' },
-    { k: 'Run Capacity', v: '500 to 500,000+ Impress Runs' },
-    { k: 'Dispatch SLA', v: '24h – 48h Turnaround Across Georgia' }
+    { k: 'Paper Grammage', v: '150 – 450 gsm silk board' },
+    { k: 'Finishing', v: 'Foil, embossing, UV varnish' },
+    { k: 'Run Capacity', v: 'From 500 to 500,000 copies and more' },
+    { k: 'Production time', v: '24 – 48 hours' }
   ],
 
   d4Specs: [
-    { k: 'Pixel Pitch', v: 'P2.5 / P3.9 / P6.0 Outdoor High-Res' },
-    { k: 'Luminance', v: '8,500+ Nits Auto-Dimming Photocell' },
-    { k: 'Wind Load', v: 'Static calculation for every site' },
-    { k: 'Locations', v: 'Tbilisi, Batumi Corridor & Regional Arterials' }
+    { k: 'Pixel Pitch', v: 'P2.5, P3.9 or P6.0' },
+    { k: 'Luminance', v: '8,500 nits and more, dims itself after dark' },
+    { k: 'Wind Load', v: 'Static calculation for every site' }
   ],
 
   d5Specs: [
-    { k: 'Boom Cranes', v: 'High-Elevation Rigging up to 60m' },
+    { k: 'Aerial lift', v: 'Work at heights up to 60 m' },
     { k: 'Structural Calculation', v: 'Structural engineer on every site' },
-    { k: 'Service SLA', v: '4-Hour Emergency Response Protocol' }
+    { k: 'Service', v: 'We respond to a call within 4 hours' }
   ],
 
   // Vector Studio Workbench

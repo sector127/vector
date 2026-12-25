@@ -101,14 +101,9 @@
    Unicode U+1C90..U+1CBF, so uppercase Georgian elements use case=1 without
    CSS text-transform: uppercase (which would otherwise map to missing U+1C90). */
 :lang(ka) .hero-headline-title,
-:lang(ka) .section-title,
-:lang(ka) .btn-swiss {
+:lang(ka) .section-title {
   text-transform: none;
   font-feature-settings: "case" 1;
-}
-
-:lang(ka) .btn-swiss {
-  letter-spacing: 0.03em;
 }
 
 /* Inverted Dark Mode */

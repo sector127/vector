@@ -45,7 +45,7 @@ export default class ErrorBoundary extends React.Component {
           <p style={{ marginBottom: '1rem' }}>{copy.title}</p>
           <button
             type="button"
-            className="btn-swiss btn-swiss-sm"
+            className="service-price"
             onClick={this.handleRetry}
           >
             {copy.action}

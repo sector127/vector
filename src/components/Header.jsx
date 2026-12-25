@@ -81,7 +81,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
   const themeLabel = theme === 'dark' ? t.themeLight : t.themeDark;
   const themeIcon = theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />;
   const langButtons = (full) => LANGS.map(([code, short, name]) => (
-    <button key={code} type="button" lang={code} onClick={() => toggleLang(code)} aria-pressed={lang === code} aria-label={name}>
+    <button key={code} type="button" lang={code} onClick={() => toggleLang(code)} aria-pressed={lang === code} aria-label={full ? undefined : `${short}, ${name}`}>
       {full ? name : short}
     </button>
   ));
@@ -97,7 +97,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
           </span>
         </a>
 
-        <nav className="header-nav" aria-label={t.footerNavTitle}>
+        <nav className="header-nav" aria-label={t.navLabel}>
           {navItems.map((item) => (
             <a key={item.id} href={item.href} aria-current={item.current || undefined}>{item.label}</a>
           ))}
@@ -128,7 +128,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
       </div>
 
       <div id="mobile-nav-drawer" className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`} inert={!mobileMenuOpen}>
-        <nav aria-label={t.footerNavTitle}>
+        <nav aria-label={t.navLabel}>
           {navItems.map((item) => (
             <a key={item.id} href={item.href} aria-current={item.current || undefined} onClick={closeMenu}>{item.label}</a>
           ))}

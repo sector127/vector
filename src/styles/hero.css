@@ -199,6 +199,7 @@
   display: flex;
   flex-direction: row-reverse; /* value first on screen, term first for screen readers */
   align-items: baseline;
+  justify-content: flex-end; /* reversed row: this is the left side */
   gap: 10px;
 }
 
