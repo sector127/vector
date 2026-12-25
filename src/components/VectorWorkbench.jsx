@@ -619,7 +619,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
       doc.setFontSize(6.5);
       doc.setTextColor(100, 115, 130);
       doc.text('Automatically generated from the Vector Studio configurator. Dimensions and materials are indicative only.', 90, 184);
-      doc.text('Final pricing, structural calculations and municipal permits are confirmed by Vector Hub engineers after a site survey.', 90, 188);
+      doc.text('Final pricing and structural calculations are confirmed by Vector Hub engineers after a site survey.', 90, 188);
       doc.text(`© ${dateStr.slice(0, 4)} Vector Hub LLC. 15 Kindzmarauli Street, Tbilisi, Georgia.`, 90, 192);
 
       // Right: Signature Block

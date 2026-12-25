@@ -69,12 +69,11 @@ export default {
       desc: 'Flyers and promotional material from 500 copies. Foil, varnish and custom die-cutting.'
     },
     install: {
-      name: 'Permits and installation',
-      desc: 'We prepare the City Hall permit, calculate the structure and install at heights up to 60 metres.'
+      name: 'Installation',
+      desc: 'We calculate the structure and install at heights up to 60 metres.'
     },
   },
 
-  d1Title: '3D Channel Letters & Halo Neon',
   d1Specs: [
     { k: 'Metals', v: 'Brass, Titanium Steel, Anodized Aluminum' },
     { k: 'LED Module', v: 'Samsung IP67 Waterproof • 50,000 Hours' },
@@ -82,7 +81,6 @@ export default {
     { k: 'Mounting', v: 'Direct Standoff or Concealed Raceway' }
   ],
 
-  d2Title: 'Frameless LED Lightboxes',
   d2Specs: [
     { k: 'Profile Depth', v: 'Ultra-Slim 18mm to 80mm' },
     { k: 'Graphic Substrate', v: 'UV Sublimated Stretch Fabric' },
@@ -90,7 +88,6 @@ export default {
     { k: 'Replacement', v: 'Tool-Free 60-Second SEG Swap' }
   ],
 
-  d3Title: 'High-Volume Flyers & Brand Print',
   d3Specs: [
     { k: 'Paper Grammage', v: '150 gsm to 450 gsm Heavy Silk' },
     { k: 'Finishing', v: 'Gold Foil, Embossing, Precision Die-Cut' },
@@ -98,7 +95,6 @@ export default {
     { k: 'Dispatch SLA', v: '24h – 48h Turnaround Across Georgia' }
   ],
 
-  d4Title: 'Digital Highway & City LED Billboards',
   d4Specs: [
     { k: 'Pixel Pitch', v: 'P2.5 / P3.9 / P6.0 Outdoor High-Res' },
     { k: 'Luminance', v: '8,500+ Nits Auto-Dimming Photocell' },
@@ -106,9 +102,7 @@ export default {
     { k: 'Locations', v: 'Tbilisi, Batumi Corridor & Regional Arterials' }
   ],
 
-  d5Title: 'Municipal Permits & Heavy Rigging',
   d5Specs: [
-    { k: 'City Hall Permits', v: '100% Prepared, Filed & Municipal Compliant' },
     { k: 'Boom Cranes', v: 'High-Elevation Rigging up to 60m' },
     { k: 'Structural Calculation', v: 'Structural engineer on every site' },
     { k: 'Service SLA', v: '4-Hour Emergency Response Protocol' }
@@ -195,50 +189,16 @@ export default {
   dockStudio: '3D View',
   dockQuote: 'Price',
 
-  // Tbilisi Network
-  networkTag: '03 / Tbilisi Network',
-  networkTitle: 'Tbilisi & Regional Outdoor Media Grid',
-  networkSub: 'Strategic high-visibility arterial locations across the capital of Georgia and regional transit corridors. Engineered with full Tbilisi City Hall municipal permits.',
-  loc1Name: 'Vake — Ilia Chavchavadze Avenue',
-  loc1Dist: 'Vake District',
-  loc1Type: 'Flagship Retail Lightboxes & 3D Brass Letters',
-  loc1Traffic: '145,000 Daily Foot & Vehicle Impressions',
-  loc1Specs: 'Ultra-Slim 22mm SEG Lightboxes • 3000K Halo Letters',
 
-  loc2Name: 'Saburtalo — Pekini & Kazbegi Junction',
-  loc2Dist: 'Saburtalo Central',
-  loc2Type: 'High-Resolution Digital LED Screen & Citylights',
-  loc2Traffic: '220,000 Commuters Daily',
-  loc2Specs: 'P3.9 Outdoor LED • Double-Sided Citylights',
 
-  loc3Name: 'Rustaveli Avenue & Freedom Square',
-  loc3Dist: 'City Center Corridor',
-  loc3Type: 'Heritage Architectural Signage & Rooftop Displays',
-  loc3Traffic: '310,000 Daily Sightlines',
-  loc3Specs: 'Grade 316 Stainless Steel • Coordinated with City Hall',
 
-  loc4Name: 'Heroes Square Flyover Interchange',
-  loc4Dist: 'Heroes Square Hub',
-  loc4Type: 'Curved Flyover Megaboard (120 m²)',
-  loc4Traffic: '420,000 Daily Vehicular Traffic',
-  loc4Specs: '8,500 Nits P3.9 Seamless Curved Screen',
 
-  loc5Name: 'Kakheti Highway — Airport Expressway',
-  loc5Dist: 'East Point & Airport Corridor',
-  loc5Type: 'Double-Sided Highway Monopoles',
-  loc5Traffic: '190,000 Daily Vehicles',
-  loc5Specs: '14m × 5m Galvanized Steel Unipole Structures',
 
-  loc6Name: 'Western Expressway — Batumi Transit',
-  loc6Dist: 'Intercity Highway',
-  loc6Type: 'Intercity Monopole Network',
-  loc6Traffic: '160,000 Transit Contacts / Day',
-  loc6Specs: 'High-Tension Vinyl Face • Solar Powered LED Backlit',
 
   // Outdoor & Signage Fabrication Visualizer
   mockupTag: '3D Visualizer',
   mockupTitle: 'Architectural Signage & Billboard Visualizer',
-  mockupSub: 'Simulate your brand identity, dimensional letters, or large-scale billboard in photorealistic Tbilisi urban environments before fabrication. Full in-house CAD, steel fabrication, LED rigging, and permit clearance.',
+  mockupSub: 'Simulate your brand identity, dimensional letters, or large-scale billboard in photorealistic Tbilisi urban environments before fabrication. Full in-house CAD, steel fabrication and LED installation.',
   mockupLocLetters: 'Channel Letters & Lightbox',
   mockupLocVake: 'Facade Architectural Display',
   mockupLocKakheti: 'Highway Monopole Structure',
@@ -396,7 +356,7 @@ export default {
     rustaveli: {
       shortName: 'Citylight Lightbox',
       spec: 'Anodized Aluminum • 8mm Glass • 6500K',
-      standard: 'IP65 Weatherproof • City Hall Standard',
+      standard: 'IP65 Weatherproof',
       leadTime: '5 Work Days • Turnkey Setup'
     },
     heroes: {
@@ -464,36 +424,26 @@ export default {
   },
 
   // Machinery
-  machineryTag: 'Facility & Tooling',
-  machineryTitle: 'In-House Heavy CNC Machinery Plant',
-  machinerySub: 'No subcontractors. Our 2,500 m² facility in Tbilisi is equipped with the latest European and Japanese multi-axis CNC fabrication systems.',
-  machineryToolingLabel: 'TOOLING',
-
+  machineryTitle: 'How a sign is made',
+  machinerySub: 'We make all three parts in our own 2,500 m² plant in Tbilisi.',
+  machineryImageAlt: 'A lit letter taken apart: back plate with LED modules, metal sides and acrylic face',
+  machineryEnd: 'We install the finished sign at heights up to 60 metres. The warranty is up to 5 years.',
   machineryList: [
     {
-      num: '01',
-      name: '6kW Industrial Fiber Laser Cutter',
-      role: 'Heavy Metal & Brass Contouring',
-      specs: '0.02mm Tolerance • Cuts up to 25mm Stainless Steel & Solid Brass'
+      part: 'Metal back plate',
+      name: '6 kW fiber laser',
+      specs: 'Cuts stainless steel up to 25 mm thick.'
     },
     {
-      num: '02',
-      name: '5-Axis Heavy CNC Milling Center',
-      role: '3D Subtractive Sculpting & Acrylics',
-      specs: '3000mm × 2000mm Bed • High-Speed Optical Edge Polishing'
+      part: 'Metal sides',
+      name: 'AccuBend bender',
+      specs: 'Bends the metal strip along the outline of the letter automatically.'
     },
     {
-      num: '03',
-      name: 'Automatic AccuBend Channel Bender',
-      role: 'Precision 3D Letter Return Bending',
-      specs: 'Flange & Notch Vector Forming • Seamless 90° & Bezier Radii'
+      part: 'Acrylic face',
+      name: '5-axis CNC mill',
+      specs: 'Working bed of 3000 × 2000 mm.'
     },
-    {
-      num: '04',
-      name: 'Swiss UV Flatbed & Roll-to-Roll Printer',
-      role: 'Large Format & Direct Substrate Print',
-      specs: '1200 DPI High-Density White & Varnish Ink • 3.2m Width'
-    }
   ],
 
   // Spec Inquiry Form

@@ -262,7 +262,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
       shortName: t.mockupLocations?.rustaveli?.shortName || 'Citylight Lightbox',
       scale: '1.8m × 1.2m (2.16 მ²)',
       spec: t.mockupLocations?.rustaveli?.spec || 'Anodized Aluminum • 8mm Glass • 6500K LED',
-      standard: t.mockupLocations?.rustaveli?.standard || 'IP65 Weatherproof • City Hall Standard',
+      standard: t.mockupLocations?.rustaveli?.standard || 'IP65 Weatherproof',
       leadTime: t.mockupLocations?.rustaveli?.leadTime || '5 Work Days • Turnkey Setup',
       type: 'Double-Sided Citylight Lightbox',
       image: '/assets/mockups/rustaveli_citylight.webp',

@@ -29,11 +29,11 @@ export default function Footer({ lang }) {
           <div>
             <div className="footer-col-head">{t.navDisciplines}</div>
             <div className="footer-list">
-              <a href="/#disciplines" data-cursor-text="LETTERS">{t.d1Title}</a>
-              <a href="/#disciplines" data-cursor-text="LIGHTBOXES">{t.d2Title}</a>
-              <a href="/#disciplines" data-cursor-text="MEGABOARDS">{t.d4Title}</a>
-              <a href="/#disciplines" data-cursor-text="PRINT">{t.d3Title}</a>
-              <a href="/#disciplines" data-cursor-text="RIGGING">{t.d5Title}</a>
+              <a href="/#disciplines" data-cursor-text="LETTERS">{t.services.letters.name}</a>
+              <a href="/#disciplines" data-cursor-text="LIGHTBOXES">{t.services.lightbox.name}</a>
+              <a href="/#disciplines" data-cursor-text="MEGABOARDS">{t.services.billboard.name}</a>
+              <a href="/#disciplines" data-cursor-text="PRINT">{t.services.print.name}</a>
+              <a href="/#disciplines" data-cursor-text="RIGGING">{t.services.install.name}</a>
             </div>
           </div>
 

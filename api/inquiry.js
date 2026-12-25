@@ -24,7 +24,7 @@ const MEDIUM_NAMES = {
   lightbox: 'ლაითბოქსი',
   billboard: 'ბილბორდი / LED ეკრანი',
   print: 'ბეჭდვა',
-  install: 'ნებართვა და მონტაჟი',
+  install: 'მონტაჟი',
   turnkey: 'სრული სარეკლამო პაკეტი'
 };
 
