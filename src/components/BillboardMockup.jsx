@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useMemo, lazy, Suspense } from 'react';
-import { Download, Sun, Moon, Upload, ArrowRight, Sparkles, Image as ImageIcon, ShieldCheck, Wrench, Layers, Loader2, RotateCw, Quote, ZoomIn, ZoomOut, ChevronDown, X, Minus, Plus } from 'lucide-react';
+import { Download, Sun, Moon, Upload, Sparkles, Loader2, RotateCw, Quote, ZoomIn, ZoomOut, ChevronDown, X, Minus, Plus } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { CARD_STUDIO_ENABLED } from '../config/features';
 import RalColorPicker from './RalColorPicker';
@@ -28,7 +28,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
 
   // Custom Designer State
   const [headline, setHeadline] = useState('ვექტორ ჰაბი');
-  const [subtext, setSubtext] = useState('ARCHITECTURAL SIGNAGE STUDIO');
+  const [subtext, setSubtext] = useState(t.mockupSampleTagline);
   const [activeTheme, setActiveTheme] = useState('gold'); // 'gold', 'white', 'cyan', 'emerald'
   const [activePreset, setActivePreset] = useState('vector');
   const [letterDepth, setLetterDepth] = useState(60); // 30, 60, 100 mm physical extrusion
@@ -76,6 +76,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     }
   }
   const [signStep, setSignStep] = useState(0);
+  const stepsRef = useRef(null);
   const [signMetrics, setSignMetrics] = useState(null); // visualised size in metres
   const signStageRef = useRef(null);
   const [logoFile, setLogoFile] = useState(null); // { kind: 'svg' | 'image', svgText?, imageSrc?, name }
@@ -234,37 +235,19 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     return () => io.disconnect();
   }, [stageNear]);
 
-  // Photorealistic Locations & Fabrication Specs (Trilingual: KA / RU / EN)
+  // Scenes: size is width × height in metres; the material comes from the locale
   const LOCATIONS = {
     letters: {
       id: 'letters',
-      name: t.mockupLocLetters || '3D თითბერის ასოები & Halo',
-      shortName: t.mockupLocations?.letters?.shortName || '3D Brass Letters',
-      scale: '4.5m × 0.8m',
-      spec: t.mockupLocations?.letters?.spec || 'Brushed Brass CuZn37 • 3000K Halo • AISI 316',
-      standard: t.mockupLocations?.letters?.standard || 'IP67 Waterproof • AISI 316',
-      leadTime: t.mockupLocations?.letters?.leadTime || '7 Work Days • Up to 5-Yr Warranty',
-      type: '3D Dimensional Facade Lettering',
+      name: t.mockupLocLetters,
       image: '/assets/mockups/letters_facade.webp',
-      is3DLetters: true,
-      screenBox: {
-        top: '36.2%',
-        left: '33.8%',
-        width: '32.4%',
-        height: '9.6%',
-        transform: 'none',
-        borderRadius: '0px'
-      }
+      is3DLetters: true
     },
     rustaveli: {
       id: 'rustaveli',
-      name: t.mockupLocRustaveli || 'სითილაითის ლაითბოქსი',
-      shortName: t.mockupLocations?.rustaveli?.shortName || 'Citylight Lightbox',
-      scale: '1.8m × 1.2m (2.16 მ²)',
-      spec: t.mockupLocations?.rustaveli?.spec || 'Anodized Aluminum • 8mm Glass • 6500K LED',
-      standard: t.mockupLocations?.rustaveli?.standard || 'IP65 Weatherproof',
-      leadTime: t.mockupLocations?.rustaveli?.leadTime || '5 Work Days • Turnkey Setup',
-      type: 'Double-Sided Citylight Lightbox',
+      name: t.mockupLocRustaveli,
+      size: '1.2 × 1.8',
+      ...t.mockupLocations.rustaveli,
       image: '/assets/mockups/rustaveli_citylight.webp',
       screenBox: {
         top: '26.2%',
@@ -277,13 +260,9 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     vake: {
       id: 'vake',
-      name: t.mockupLocVake || 'ფასადის არქიტექტურული ეკრანი',
-      shortName: t.mockupLocations?.vake?.shortName || 'Facade LED Display',
-      scale: '9.0m × 5.0m (45 მ²)',
-      spec: t.mockupLocations?.vake?.spec || 'Basalt Rigging • P2.5 Ultra-Black • AISI 316',
-      standard: t.mockupLocations?.vake?.standard || 'IP65 Frontal Seal • 4,500 Nits',
-      leadTime: t.mockupLocations?.vake?.leadTime || '10 Work Days • Up to 5-Yr Warranty',
-      type: 'Architectural Facade Display & Signage',
+      name: t.mockupLocVake,
+      size: '9 × 5',
+      ...t.mockupLocations.vake,
       image: '/assets/mockups/vake_facade.webp',
       screenBox: {
         top: '18%',
@@ -296,13 +275,9 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     kakheti: {
       id: 'kakheti',
-      name: t.mockupLocKakheti || 'მაგისტრალური მონოპოლური ბილბორდი',
-      shortName: t.mockupLocations?.kakheti?.shortName || 'Highway Monopole',
-      scale: '14.0m × 5.0m (70 მ²)',
-      spec: t.mockupLocations?.kakheti?.spec || 'Ø 1200mm Steel Column • HDG',
-      standard: t.mockupLocations?.kakheti?.standard || 'Site Static Calculation • HDG Anti-Corrosion',
-      leadTime: t.mockupLocations?.kakheti?.leadTime || '12 Work Days • Full Engineering',
-      type: 'Highway Monopole Steel Structure',
+      name: t.mockupLocKakheti,
+      size: '14 × 5',
+      ...t.mockupLocations.kakheti,
       image: '/assets/mockups/highway_unipole.webp',
       screenBox: {
         top: '8.8%',
@@ -315,13 +290,9 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     card: {
       id: 'card',
-      name: t.mockupLocCard || 'Executive Business Card (3D)',
-      shortName: t.mockupLocations?.card?.shortName || 'Executive Card (3D)',
-      scale: '90×50mm',
-      spec: t.mockupLocations?.card?.spec || '450 GSM Cotton Stock • Silian Rail Deboss',
-      standard: t.mockupLocations?.card?.standard || 'Heidelberg Offset • Multi-Layer Duplex',
-      leadTime: t.mockupLocations?.card?.leadTime || '2-3 Work Days • Luxury Packaging',
-      type: 'Executive Business Card Studio (American Psycho)',
+      name: t.mockupLocCard,
+      size: '0.09 × 0.05',
+      ...t.mockupLocations.card,
       isCardStudio: true
     }
   };
@@ -331,7 +302,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   const THEMES = {
     gold: {
       id: 'gold',
-      name: t.mockupThemes?.gold || 'Brushed Brass 3000K',
+      name: t.mockupThemes.gold,
       bg: '#0c0a06',
       primary: '#ffdf78',
       sub: '#fcd34d',
@@ -344,7 +315,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     white: {
       id: 'white',
-      name: t.mockupThemes?.white || 'Titanium White 6500K',
+      name: t.mockupThemes.white,
       bg: '#080c14',
       primary: '#ffffff',
       sub: '#e2e8f0',
@@ -357,7 +328,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     cyan: {
       id: 'cyan',
-      name: t.mockupThemes?.cyber || 'Cyber Cyan',
+      name: t.mockupThemes.cyber,
       bg: '#04111f',
       primary: '#00f0ff',
       sub: '#67e8f9',
@@ -370,7 +341,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     },
     emerald: {
       id: 'emerald',
-      name: t.mockupThemes?.emerald || 'Emerald Mint',
+      name: t.mockupThemes.emerald,
       bg: '#03140c',
       primary: '#00ff9d',
       sub: '#6ee7b7',
@@ -383,35 +354,15 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     }
   };
 
-  // Curated Sample Presets
   const PRESETS = [
-    {
-      id: 'vector',
-      name: 'Vector Hub',
-      headline: 'ვექტორ ჰაბი',
-      subtext: 'ARCHITECTURAL SIGNAGE STUDIO',
-      theme: 'gold',
-      loc: 'letters'
-    },
-    {
-      id: 'watch',
-      name: 'AURA Watch',
-      headline: 'AURA TIMEPIECES',
-      subtext: 'SWISS TOURBILLON PRECISION',
-      theme: 'gold',
-      loc: 'rustaveli'
-    },
-    {
-      id: 'fintech',
-      name: 'Nexus Bank',
-      headline: 'NEXUS CAPITAL',
-      subtext: 'WEALTH & CARDS INFRASTRUCTURE',
-      theme: 'cyan',
-      loc: 'vake'
-    }
+    { id: 'vector', name: 'Vector Hub', headline: 'ვექტორ ჰაბი', subtext: t.mockupSampleTagline, theme: 'gold' },
+    { id: 'watch', name: 'Aura', headline: 'AURA TIMEPIECES', subtext: 'SWISS TOURBILLON PRECISION', theme: 'white' },
+    { id: 'fintech', name: 'Nexus', headline: 'NEXUS CAPITAL', subtext: 'WEALTH & CARDS INFRASTRUCTURE', theme: 'cyan' }
   ];
 
-  const ts = t.sign3d || {};
+  const ts = t.sign3d;
+  const finishName = (f) => (f.metal ? ts.metalNames[f.id] : finishLabel(f));
+  const shortFinish = (f) => (f.metal ? finishName(f) : `RAL ${f.code}`);
 
   // Lines on the sign: Georgian, Georgian + English underneath, or English only
   // Memoised so the 3D stage only rebuilds geometry when the design really changes
@@ -443,7 +394,10 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
       URL.revokeObjectURL(url);
       setCustomPhoto({ src: c.toDataURL('image/jpeg', 0.9), w: c.width, h: c.height, name: file.name });
     };
-    img.onerror = () => URL.revokeObjectURL(url);
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      onShowToast?.(ts.photoError);
+    };
     img.src = url;
   };
   const lightingLabel = { front: ts.lightFront, back: ts.lightBack, off: ts.lightOff }[lightingType];
@@ -453,17 +407,18 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   // A radius can't exceed half the short side, so a smaller box shows the radius it really has
   const boxRadiusMax = boxShown ? Math.floor(Math.min(boxShown.w, boxShown.h) / 2) : 0;
   const boxRadiusShown = Math.min(boxRadiusCm, boxRadiusMax);
+  // The box is 60 mm deep behind its letters
+  const shownDepth = (mm) => (signType === 'box' ? mm + 60 : mm);
   const signSpecLine = [
     signType === 'box' ? ts.typeBox : ts.typeLetters,
     ...(layoutHasKa ? [`${ts.fontShort}: ${SIGN_FONTS.find((f) => f.id === georgianFont)?.full} (Mtavruli)`] : []),
-    `${ts.letterHeight} ${letterHeightCm} cm`,
+    `${ts.letterHeight}: ${letterHeightCm} ${ts.cm}`,
     ...(customPhoto ? [`${ts.facadeOwn}: ${customPhoto.name}`] : []),
-    `${ts.face}: ${finishLabel(faceFinish)}`,
-    `${ts.sides}: ${finishLabel(sideFinish)}`,
-    ...(signType === 'box' ? [`${ts.box}: ${finishLabel(boxFinish)}`, `${ts.boxRadius} ${boxRadiusShown} cm`] : []),
+    `${ts.face}: ${finishName(faceFinish)}`,
+    `${ts.sides}: ${finishName(sideFinish)}`,
+    ...(signType === 'box' ? [`${ts.box}: ${finishName(boxFinish)}`, `${ts.boxRadius}: ${boxRadiusShown} ${ts.cm}`] : []),
     ...(usesPaint ? [paintGloss === 'gloss' ? ts.gloss : ts.matte] : []),
-    `${letterDepth}mm`,
-    lightingType === 'off' ? lightingLabel : `${lightingLabel} ${ledTemp}K`,
+    `${signType === 'box' ? ts.boxDepthTitle : t.depthTitle}: ${shownDepth(letterDepth)} ${ts.mm}`,
   ].join(' • ');
 
   const handleLogoUpload = (file) => {
@@ -480,7 +435,17 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
 
   const colorValue = { face: faceFinish, side: sideFinish, box: boxFinish }[colorTarget] || faceFinish;
   const boxSizeIsExact = signType === 'box' && boxSizeCm;
-  const signSizeLabel = signMetrics ? `${boxSizeIsExact ? '' : '≈ '}${signMetrics.w.toFixed(2)} × ${signMetrics.h.toFixed(2)} m` : '—';
+  const signSizeLabel = signMetrics ? `${boxSizeIsExact ? '' : '≈ '}${signMetrics.w.toFixed(2)} × ${signMetrics.h.toFixed(2)} ${ts.m}` : '—';
+  const sizeLabel = LOCATIONS[selectedLoc]?.size ? `${LOCATIONS[selectedLoc].size} ${ts.m}` : signSizeLabel;
+
+  // The next step starts at its top, not where the button was
+  const openStep = (i) => {
+    setSignStep(i);
+    const el = stepsRef.current;
+    if (!el) return;
+    el.children[i].focus({ preventScroll: true });
+    if (el.getBoundingClientRect().top < 0 || window.innerWidth <= 1024) el.scrollIntoView({ block: 'start' });
+  };
   const setBoxSide = (side, v) => setBoxSizeCm({ ...boxShown, [side]: v });
   const setColorValue = (f) => {
     if (colorTarget === 'face') {
@@ -506,6 +471,11 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     document.head.appendChild(link);
   }, [currentLoc.isCardStudio]);
   const currentTheme = THEMES[activeTheme] || THEMES.gold;
+  const isLightbox = currentLoc.is3DLetters && signType === 'box';
+  // The same times as in the services section
+  const buildTime = isLightbox ? t.estDaysLightbox
+    : t[{ letters: 'estDaysLetters', rustaveli: 'estDaysLightbox', card: 'estDaysPrint' }[selectedLoc] || 'estDaysBillboard'];
+  const lightSwitchLabel = !nightMode ? ts.night : currentLoc.is3DLetters ? ts.dusk : t.mockupDay;
 
   // Handle Preset Select
   const handleSelectPreset = (preset) => {
@@ -513,9 +483,6 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
     setHeadline(preset.headline);
     setSubtext(preset.subtext);
     setActiveTheme(preset.theme);
-    if (preset.loc && LOCATIONS[preset.loc]) {
-      setSelectedLoc(preset.loc);
-    }
     setInputMode('designer');
   };
 
@@ -596,8 +563,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
         dimensions: cardFormat === 'flyer' ? '148mm × 210mm (A5)' : '90mm × 50mm (Executive)',
         material: `${cardGsm} GSM ${cardStock.toUpperCase()} • ${cardFinish.toUpperCase().replace('_', ' ')} • Watermark: ${cardWatermark ? 'Active' : 'None'}`,
         lighting: 'Executive Studio Illumination',
-        structure: `Discipline 03 / Heidelberg Offset: ${cardHolder} (${cardGsm} GSM)`,
-        turnaround: currentLoc.leadTime
+        turnaround: buildTime
       };
       if (onBookBillboard) {
         onBookBillboard(spec);
@@ -607,17 +573,16 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
 
     const spec = {
       // Must match an <option> value in SpecInquiry's medium select
-      productType: { letters: 'letters', rustaveli: 'lightbox', vake: 'billboard', kakheti: 'billboard' }[selectedLoc] || 'turnkey',
+      productType: isLightbox ? 'lightbox' : { letters: 'letters', rustaveli: 'lightbox', vake: 'billboard', kakheti: 'billboard' }[selectedLoc] || 'turnkey',
       inputMode: 'visualizer_spec',
-      title: currentLoc.is3DLetters ? signTextSummary : inputMode === 'upload' ? currentLoc.name : headline, // shown to the client
+      title: currentLoc.is3DLetters ? signItems.map((i) => i.text).filter(Boolean).join(' ') : inputMode === 'upload' ? currentLoc.name : headline, // shown to the client
       brandText: currentLoc.is3DLetters
         ? `${signTextSummary} (${currentLoc.name})`
         : inputMode === 'upload' ? 'Custom Uploaded Design' : `${headline} (${currentLoc.name})`,
-      dimensions: currentLoc.is3DLetters ? signSizeLabel : currentLoc.scale,
-      material: currentLoc.is3DLetters ? signSpecLine : currentLoc.spec,
-      lighting: currentLoc.is3DLetters ? (lightingType === 'off' ? lightingLabel : `${lightingLabel} ${ledTemp}K`) : 'front6500',
-      structure: t('structureEstimate', { name: currentLoc.name, standard: currentLoc.standard }),
-      turnaround: currentLoc.leadTime
+      dimensions: sizeLabel,
+      material: currentLoc.is3DLetters ? signSpecLine : currentLoc.material,
+      lighting: currentLoc.is3DLetters ? (lightingType === 'off' ? lightingLabel : `${lightingLabel}, ${ledTemp}K`) : null,
+      turnaround: buildTime
     };
     if (currentLoc.is3DLetters && signStageRef.current) {
       // The rendered sign on the facade travels with the spec and reaches Telegram as a photo
@@ -636,85 +601,42 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   return (
     <section className="section-block mockup-section" id="mockup-studio">
       <div className="container">
-        {/* Section Editorial Header */}
-        <div className="section-header-editorial">
-          <div className="editorial-tag">{t.mockupTag}</div>
-          <div>
-            <h2 className="editorial-headline">
-              {t.mockupTitle}
-            </h2>
-            <p className="editorial-sub">
-              {t.mockupSub}
-            </p>
-          </div>
-        </div>
+        <header className="services-header">
+          <h2 className="section-title">{t.mockupTitle}</h2>
+          <p className="services-note">{t.mockupSub}</p>
+        </header>
 
-        {/* Clean Segmented Location Bar with Full Text Visibility */}
-        <div className="visualizer-tabs-bar">
+        <div className="visualizer-tabs" role="group" aria-label={t.mockupTitle}>
           {Object.values(LOCATIONS).map((loc) => (
             <button
               key={loc.id}
-              className={`visualizer-tab-btn ${selectedLoc === loc.id ? 'active' : ''}`}
+              className="visualizer-tab"
+              aria-pressed={selectedLoc === loc.id}
               onClick={() => setSelectedLoc(loc.id)}
               type="button"
-              data-cursor-text={loc.id.toUpperCase()}
             >
-              <span className="tab-status-dot"></span>
-              <span className="tab-loc-title">{loc.shortName || loc.name}</span>
-              <span className="tab-loc-dimension">({loc.is3DLetters ? '3D' : loc.scale.split(' ')[0]})</span>
+              {loc.name}
             </button>
           ))}
         </div>
 
-        {/* Studio Workspace Layout */}
         <div className="mockup-studio-layout">
-          {/* Left: Photorealistic Architectural Stage */}
-          <div className={`mockup-stage-box ${nightMode ? 'night-env' : 'day-env'}`}>
-            {/* Top Toolbar */}
-            <div className="mockup-stage-header">
-              <div className="stage-header-info">
-                <span className="live-badge">● LIVE CAD VIEW</span>
-                <span className="tag-swiss">{currentLoc.name}</span>
-              </div>
-              <div className="stage-header-actions">
+          <div className="mockup-stage-box">
+            {/* PHOTOREALISTIC PHOTO VIEWPORT WITH LIVE PROJECTION / 3D CARD STUDIO */}
+            <div className={`mockup-photo-stage ${currentLoc.isCardStudio ? 'card-studio-mode' : ''}`} ref={stageContainerRef}>
+              {/* On the photo itself, so on a phone they stay in view with it */}
+              <div className="stage-tools" data-html2canvas-ignore="true">
                 {currentLoc.is3DLetters && (
-                  <button
-                    className={`cad-toolbar-btn ${signZoom ? 'active' : ''}`}
-                    onClick={() => setSignZoom(!signZoom)}
-                    title={signZoom ? ts.zoomOut : ts.zoomIn}
-                    data-cursor-text={signZoom ? 'FACADE' : 'CLOSE-UP'}
-                    type="button"
-                  >
-                    {signZoom ? <ZoomOut size={13} /> : <ZoomIn size={13} />}
+                  <button type="button" onClick={() => setSignZoom(!signZoom)} aria-label={signZoom ? ts.zoomOut : ts.zoomIn}>
+                    {signZoom ? <ZoomOut size={18} /> : <ZoomIn size={18} />}
                     <span>{signZoom ? ts.zoomOut : ts.zoomIn}</span>
                   </button>
                 )}
-                <button
-                  className={`cad-toolbar-btn ${nightMode ? 'active' : ''}`}
-                  onClick={() => setNightMode(!nightMode)}
-                  title={nightMode ? (currentLoc.is3DLetters ? ts.dusk : t.mockupDay) : (currentLoc.is3DLetters ? ts.night : t.mockupNight)}
-                  data-cursor-text={nightMode ? 'DAYLIGHT' : 'NIGHT LUX'}
-                  type="button"
-                >
-                  {nightMode ? <Sun size={13} /> : <Moon size={13} />}
-                  <span>{nightMode ? (currentLoc.is3DLetters ? ts.dusk : t.mockupDay) : (currentLoc.is3DLetters ? ts.night : t.mockupNight)}</span>
-                </button>
-                <button
-                  className="cad-toolbar-btn export-btn"
-                  onClick={handleDownloadMockup}
-                  disabled={isExporting}
-                  title={t.mockupDownloadBtn}
-                  data-cursor-text="HD MOCKUP"
-                  type="button"
-                >
-                  {isExporting ? <Loader2 size={13} className="spin-icon" /> : <Download size={13} />}
-                  <span>{isExporting ? 'EXPORTING...' : 'HD PNG'}</span>
+                <button type="button" onClick={() => setNightMode(!nightMode)} aria-label={lightSwitchLabel}>
+                  {nightMode ? <Sun size={18} /> : <Moon size={18} />}
+                  <span>{lightSwitchLabel}</span>
                 </button>
               </div>
-            </div>
-
-            {/* PHOTOREALISTIC PHOTO VIEWPORT WITH LIVE PROJECTION / 3D CARD STUDIO */}
-            <div className={`mockup-photo-stage ${currentLoc.isCardStudio ? 'card-studio-mode' : ''}`} ref={stageContainerRef}>
               {currentLoc.isCardStudio ? (
                 <Suspense fallback={null}>
                 <CardStage3D
@@ -747,7 +669,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                   {!currentLoc.is3DLetters && <img
                     src={currentLoc.image}
                     srcSet={`${currentLoc.image.replace('.webp', '-768.webp')} 768w, ${currentLoc.image} 1376w`}
-                    sizes="(max-width: 1024px) 100vw, 720px"
+                    sizes="(max-width: 1024px) 100vw, 840px"
                     width="1376"
                     height="768"
                     loading="lazy"
@@ -799,6 +721,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                       height: currentLoc.screenBox.height,
                       transform: currentLoc.screenBox.transform,
                       borderRadius: currentLoc.screenBox.borderRadius,
+                      '--glow': currentTheme.glowColor,
                       clipPath: currentLoc.screenBox.clipPath,
                       WebkitClipPath: currentLoc.screenBox.WebkitClipPath
                     }}
@@ -841,7 +764,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                           className="screen-subtext-text"
                           style={{ color: currentTheme.sub }}
                         >
-                          {subtext || 'OUTDOOR PRECISION'}
+                          {subtext}
                         </div>
                       </div>
                     )}
@@ -857,11 +780,47 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
               )}
             </div>
 
-            {/* Streamlined Stage Footer Metrics */}
-            <div className="mockup-stage-footer">
-              <div className="stage-foot-item"><ShieldCheck size={12} className="foot-icon" /><span><strong>{t.footStandard}:</strong> {currentLoc.standard}</span></div>
-              <div className="stage-foot-item"><Layers size={12} className="foot-icon" /><span><strong>{t.footScale}:</strong> {(currentLoc.is3DLetters ? signSizeLabel : currentLoc.scale).replace(/ /g, '\u00A0')}</span></div>
-              <div className="stage-foot-item"><Wrench size={12} className="foot-icon" /><span><strong>{t.footMaterial}:</strong> {currentLoc.is3DLetters ? `${finishLabel(faceFinish)} • ${lightingLabel}` : currentLoc.spec}</span></div>
+            {/* What belongs to the picture: whose facade it is, and saving it */}
+            <div className="stage-bar">
+              {currentLoc.is3DLetters && (
+                <>
+                  <button type="button" className="service-price" onClick={() => facadeInputRef.current?.click()}>
+                    <Upload size={17} aria-hidden="true" />
+                    {customPhoto ? ts.facadeChange : ts.facadeUpload}
+                  </button>
+                  <input
+                    type="file"
+                    ref={facadeInputRef}
+                    hidden
+                    accept="image/jpeg,image/png,image/webp,image/heic"
+                    onChange={(e) => { handleFacadeUpload(e.target.files?.[0]); e.target.value = ''; }}
+                  />
+                  {customPhoto && (
+                    <button type="button" className="service-link" onClick={() => setCustomPhoto(null)}>{ts.facadeReset}</button>
+                  )}
+                </>
+              )}
+              <button type="button" className="service-link stage-download" onClick={handleDownloadMockup} disabled={isExporting}>
+                {isExporting ? <Loader2 size={17} className="spin-icon" /> : <Download size={17} />}
+                {isExporting ? t.mockupExporting : t.mockupDownloadBtn}
+              </button>
+              {currentLoc.is3DLetters && customPhoto && (
+                <label className="stage-wall">
+                  <span>{ts.wallWidth}</span>
+                  <input
+                    type="number"
+                    inputMode="decimal"
+                    className="swiss-input"
+                    min={2}
+                    max={80}
+                    step={0.5}
+                    value={wallWidthM}
+                    onChange={(e) => e.target.value && setWallWidthM(Math.min(80, Math.max(2, Number(e.target.value))))}
+                  />
+                  <span>{ts.m}</span>
+                </label>
+              )}
+              {currentLoc.is3DLetters && <p className="sign-hint">{customPhoto ? ts.wallWidthHint : ts.facadeHint}</p>}
             </div>
           </div>
 
@@ -976,16 +935,9 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
             ) : currentLoc.is3DLetters ? (
               /* ================= 3D SIGN STUDIO: three steps ================= */
               <>
-                <div className="sign-steps" role="tablist">
+                <div className="sign-steps" ref={stepsRef}>
                   {[ts.step1, ts.step2, ts.step3].map((label, i) => (
-                    <button
-                      key={label}
-                      type="button"
-                      role="tab"
-                      aria-selected={signStep === i}
-                      className={`sign-step-btn ${signStep === i ? 'active' : ''}`}
-                      onClick={() => setSignStep(i)}
-                    >
+                    <button key={label} type="button" aria-current={signStep === i ? 'step' : undefined} onClick={() => setSignStep(i)}>
                       <span className="sign-step-num">{i + 1}</span>
                       <span>{label}</span>
                     </button>
@@ -994,73 +946,6 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
 
                 {signStep === 0 && (
                   <>
-                    {/* Backdrop: sample facade or the customer's own photo */}
-                    <div className="control-block">
-                      <div className="control-title"><span>{ts.facadeTitle}</span></div>
-                      <Segmented
-                        value={customPhoto ? 'own' : 'stock'}
-                        onChange={(v) => (v === 'stock' ? setCustomPhoto(null) : facadeInputRef.current?.click())}
-                        options={[{ val: 'stock', label: ts.facadeStock }, { val: 'own', label: ts.facadeOwn }]}
-                      />
-                      <input
-                        type="file"
-                        ref={facadeInputRef}
-                        hidden
-                        accept="image/jpeg,image/png,image/webp,image/heic"
-                        onChange={(e) => { handleFacadeUpload(e.target.files?.[0]); e.target.value = ''; }}
-                      />
-                      {customPhoto ? (
-                        <>
-                          <div className="sign-wall-row">
-                            <button type="button" className="sign-logo-upload" onClick={() => facadeInputRef.current?.click()}>
-                              <Upload size={13} />
-                              <span>{customPhoto.name}</span>
-                            </button>
-                            <label className="sign-wall-width" title={ts.wallWidth}>
-                              <span>{ts.wallWidthShort}</span>
-                              <input
-                                type="number"
-                                inputMode="decimal"
-                                min={2}
-                                max={80}
-                                step={0.5}
-                                value={wallWidthM}
-                                onChange={(e) => e.target.value && setWallWidthM(Math.min(80, Math.max(2, Number(e.target.value))))}
-                                aria-label={ts.wallWidth}
-                              />
-                              <span>{ts.m}</span>
-                            </label>
-                          </div>
-                          <span className="sign-hint">{ts.wallWidthHint}</span>
-                        </>
-                      ) : (
-                        <span className="sign-hint">{ts.facadeHint}</span>
-                      )}
-                    </div>
-
-                    {/* Composition: one row, left to right */}
-                    <div className="control-block">
-                      <div className="control-title"><span>{ts.layoutTitle}</span></div>
-                      <div className="sign-layouts" role="radiogroup" aria-label={ts.layoutTitle}>
-                        {SIGN_LAYOUTS.map((l) => (
-                          <button
-                            key={l.id}
-                            type="button"
-                            role="radio"
-                            aria-checked={signLayout === l.id}
-                            className={`sign-layout-btn ${signLayout === l.id ? 'active' : ''}`}
-                            onClick={() => setSignLayout(l.id)}
-                          >
-                            {l.slots.map((sl, i) => (
-                              <span key={i} className={`sign-layout-token is-${slotLang(sl)}`}>
-                                {sl === 'logo' ? '' : slotLang(sl) === 'ka' ? 'ქართ' : 'EN'}
-                              </span>
-                            ))}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
                     {/* One field per text slot, in sign order */}
                     <div className="control-block">
                       <div className="control-title"><span>{t.mockupBrandInput}</span></div>
@@ -1087,17 +972,39 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                       {/* Font, right under the text */}
                       {layoutHasKa && (
                         <>
-                          <div className="sign-type-row">
-                            <label className="sign-font-select">
-                              <select value={georgianFont} onChange={(e) => setGeorgianFont(e.target.value)} aria-label={ts.fontShort}>
-                                {SIGN_FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
-                              </select>
-                              <ChevronDown size={13} aria-hidden="true" />
-                            </label>
-                          </div>
+                          <Segmented
+                            value={georgianFont}
+                            onChange={setGeorgianFont}
+                            options={SIGN_FONTS.map((f) => ({ val: f.id, label: ts.fontNames[f.id] }))}
+                            label={ts.fontShort}
+                          />
                           <span className="sign-hint">{ts.fontHint}</span>
                         </>
                       )}
+                    </div>
+
+                    {/* Composition: one row, left to right */}
+                    <div className="control-block">
+                      <div className="control-title"><span>{ts.layoutTitle}</span></div>
+                      <div className="sign-layouts" role="radiogroup" aria-label={ts.layoutTitle}>
+                        {SIGN_LAYOUTS.map((l) => (
+                          <button
+                            key={l.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={signLayout === l.id}
+                            aria-label={l.slots.map((sl) => ({ logo: ts.logo, ka: ts.langKa, en: ts.langEn })[slotLang(sl)]).join(', ')}
+                            className="sign-layout-btn"
+                            onClick={() => setSignLayout(l.id)}
+                          >
+                            {l.slots.map((sl, i) => (
+                              <span key={i} className={`sign-layout-token is-${slotLang(sl)}`}>
+                                {sl === 'logo' ? '' : slotLang(sl) === 'ka' ? 'ქა' : 'EN'}
+                              </span>
+                            ))}
+                          </button>
+                        ))}
+                      </div>
                     </div>
 
                     {layoutHasLogo && (
@@ -1105,7 +1012,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                         <div className="control-title"><span>{ts.logo}</span></div>
                         <div className="sign-logo-row">
                           <button type="button" className="sign-logo-upload" onClick={() => logoInputRef.current?.click()}>
-                            <Upload size={13} />
+                            <Upload size={17} />
                             <span>{logoFile ? logoFile.name : ts.logoUpload}</span>
                           </button>
                           {logoFile && (
@@ -1204,7 +1111,7 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                               <span className={`ral-current-chip ${o.f.metal ? 'is-metal' : ''}`} style={{ '--swatch': o.f.hex }} />
                               <span className="sign-color-target-text">
                                 <strong>{o.label}</strong>
-                                <span>{o.f.type === 'ral' ? `RAL ${o.f.code}` : o.f.name}</span>
+                                <span>{shortFinish(o.f)}</span>
                               </span>
                               <ChevronDown size={13} className={`sign-color-caret ${isOpen ? 'open' : ''}`} />
                             </button>
@@ -1215,7 +1122,8 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                         <RalColorPicker
                           value={colorValue}
                           onChange={setColorValue}
-                          labels={{ metals: ts.metals, metal: ts.metal, popular: ts.popular, search: ts.search, noMatch: ts.noMatch }}
+                          labels={{ metals: ts.metals, popular: ts.popular, all: ts.allColors, search: ts.search, noMatch: ts.noMatch }}
+                          finishName={finishName}
                         />
                       )}
                     </div>
@@ -1233,14 +1141,11 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
 
                     {/* Depth */}
                     <div className="control-block">
-                      <div className="control-title">
-                        <span>{signType === 'box' ? ts.boxDepthTitle : t.depthTitle}</span>
-                        <span className="badge-tag-mini">{signType === 'box' ? letterDepth + 60 : letterDepth} MM</span>
-                      </div>
+                      <div className="control-title"><span>{signType === 'box' ? ts.boxDepthTitle : t.depthTitle}</span></div>
                       <Segmented
                         value={letterDepth}
                         onChange={setLetterDepth}
-                        options={[{ val: 30, label: t.depth30 }, { val: 60, label: t.depth60 }, { val: 100, label: t.depth100 }]}
+                        options={[30, 60, 100].map((v) => ({ val: v, label: `${shownDepth(v)} ${ts.mm}` }))}
                       />
                     </div>
                   </>
@@ -1267,109 +1172,55 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                         />
                       </div>
                     )}
-                    <div className="control-block">
-                      <div className="control-title"><span>{ts.timeTitle}</span></div>
-                      <Segmented
-                        value={nightMode ? 'night' : 'dusk'}
-                        onChange={(v) => setNightMode(v === 'night')}
-                        options={[{ val: 'dusk', label: ts.dusk }, { val: 'night', label: ts.night }]}
-                      />
-                    </div>
                   </>
                 )}
 
-                <div className="sign-step-nav">
-                  {signStep > 0 ? (
-                    <button type="button" className="sign-step-nav-btn" onClick={() => setSignStep(signStep - 1)}>← {ts.back}</button>
-                  ) : <span />}
-                  {signStep < 2 && (
-                    <button type="button" className="sign-step-nav-btn is-next" onClick={() => setSignStep(signStep + 1)}>{ts.next} →</button>
-                  )}
-                </div>
+                {signStep < 2 && (
+                  <button type="button" className="service-price sign-next" onClick={() => openStep(signStep + 1)}>
+                    {ts.next}: {[ts.step2, ts.step3][signStep]}
+                  </button>
+                )}
               </>
             ) : (
               /* ================= EXISTING OUTDOOR BILLBOARD CONTROLS ================= */
               <>
-                {/* Input Mode Selector */}
-                <div className="control-block">
-                  <div className="control-title">
-                    <span>{t.designModeStep}</span>
-                    <span className="badge-tag-mini">{inputMode === 'upload' ? 'LOGO UPLOAD' : 'LIVE DESIGNER'}</span>
-                  </div>
-                  <div className="segmented-control mode-selector-bar">
-                    <button
-                      className={`segment-btn ${inputMode === 'designer' ? 'active' : ''}`}
-                      onClick={() => setInputMode('designer')}
-                      data-cursor-text="DESIGNER"
-                      type="button"
-                    >
-                      <Sparkles size={13} className="icon-inline" />
-                      {t.mockupModeDesigner}
-                    </button>
-                    <button
-                      className={`segment-btn ${inputMode === 'upload' ? 'active' : ''}`}
-                      onClick={() => setInputMode('upload')}
-                      data-cursor-text="UPLOAD"
-                      type="button"
-                    >
-                      <Upload size={13} className="icon-inline" />
-                      {t.mockupModeUpload}
-                    </button>
-                  </div>
-                </div>
+                <Segmented
+                  value={inputMode}
+                  onChange={setInputMode}
+                  options={[{ val: 'designer', label: t.mockupModeDesigner }, { val: 'upload', label: t.mockupModeUpload }]}
+                />
 
-                {/* If Upload Mode: Dropzone */}
                 {inputMode === 'upload' ? (
-                  <div className="control-block">
-                    <div
-                      className={`svg-dropzone ${isDragOver ? 'drag-over' : ''}`}
+                  <>
+                    <button
+                      type="button"
+                      className={`visualizer-drop ${isDragOver ? 'drag-over' : ''}`}
                       onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
                       onDragLeave={() => setIsDragOver(false)}
                       onDrop={handleDrop}
                       onClick={() => fileInputRef.current?.click()}
                     >
-                      <input
-                        type="file"
-                        ref={fileInputRef}
-                        hidden
-                        accept="image/*,.svg"
-                        onChange={(e) => e.target.files && handleImageUpload(e.target.files[0])}
-                      />
-                      <ImageIcon size={20} className="dropzone-icon" />
-                      <div className="dropzone-text">
-                        <strong>{uploadedImage ? t.fileLoadedChange : t.mockupUploadPrompt}</strong>
-                        <span>{t.autoProjectionSub}</span>
-                      </div>
-                    </div>
-                  </div>
+                      <Upload size={20} aria-hidden="true" />
+                      <span>{uploadedImage ? t.fileLoadedChange : t.mockupUploadPrompt}</span>
+                    </button>
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      hidden
+                      accept="image/*,.svg"
+                      onChange={(e) => e.target.files && handleImageUpload(e.target.files[0])}
+                    />
+                  </>
                 ) : (
-                  /* If Designer Mode: Live Text & Themes */
                   <>
-                    {/* Brand Headline */}
-                    <div className="control-block">
-                      <div className="control-title">{t.mockupBrandInput}</div>
-                      <input
-                        type="text"
-                        className="swiss-input"
-                        value={headline}
-                        onChange={(e) => setHeadline(e.target.value)}
-                        placeholder="BRAND OR SIGNAGE TEXT..."
-                        maxLength={30}
-                      />
-                    </div>
-
-                    {/* Subtext */}
-                    <div className="control-block">
-                      <div className="control-title">{t.mockupTaglineInput}</div>
-                      <input
-                        type="text"
-                        className="swiss-input"
-                        value={subtext}
-                        onChange={(e) => setSubtext(e.target.value)}
-                        placeholder="SUBTITLE OR TAGLINE..."
-                        maxLength={40}
-                      />
-                    </div>
+                    <label className="control-block">
+                      <span className="control-title">{t.mockupBrandInput}</span>
+                      <input type="text" className="swiss-input" value={headline} onChange={(e) => setHeadline(e.target.value)} maxLength={30} />
+                    </label>
+                    <label className="control-block">
+                      <span className="control-title">{t.mockupTaglineInput}</span>
+                      <input type="text" className="swiss-input" value={subtext} onChange={(e) => setSubtext(e.target.value)} maxLength={40} />
+                    </label>
 
                     {/* Curated Material / Color Styles */}
                     <div className="control-block">
@@ -1378,64 +1229,47 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
                         {Object.values(THEMES).map((th) => (
                           <button
                             key={th.id}
-                            className={`theme-chip-btn ${activeTheme === th.id ? 'active' : ''}`}
+                            className="theme-chip-btn"
+                            aria-pressed={activeTheme === th.id}
                             onClick={() => setActiveTheme(th.id)}
                             type="button"
                           >
-                            <span className="theme-color-swatch" style={{ background: th.primary, borderColor: th.border }}></span>
+                            <span className="theme-color-swatch" style={{ background: th.primary }}></span>
                             <span>{th.name}</span>
                           </button>
                         ))}
                       </div>
                     </div>
 
-                    {/* Sample Presets */}
-                    <div className="control-block">
-                      <div className="presets-row">
-                        <span className="presets-label">{t.mockupPresetLabel}</span>
-                        <div className="presets-buttons">
-                          {PRESETS.map((p) => (
-                            <button
-                              key={p.id}
-                              className={`preset-btn ${activePreset === p.id ? 'active' : ''}`}
-                              onClick={() => handleSelectPreset(p)}
-                              type="button"
-                            >
-                              {p.name}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
+                    <div className="visualizer-presets">
+                      <span>{t.mockupPresetLabel}</span>
+                      {PRESETS.map((p) => (
+                        <button key={p.id} type="button" className="service-link" aria-pressed={activePreset === p.id} onClick={() => handleSelectPreset(p)}>
+                          {p.name}
+                        </button>
+                      ))}
                     </div>
                   </>
                 )}
               </>
             )}
 
-            {/* Direct Fabrication Spec Inquiry Handoff */}
-            <div className="visualizer-cta-container">
-              <div className="visualizer-cta-meta">
-                <div className="cta-structure-badge">
-                  <span className="cta-dot"></span>
-                  <span>{currentLoc.name}</span>
-                </div>
-                <div className="cta-spec-line">
-                  🛠️ {currentLoc.is3DLetters ? signSpecLine : currentLoc.spec} • {currentLoc.leadTime}
-                </div>
-              </div>
-
-              <button
-                className="btn-swiss btn-swiss-solid visualizer-submit-btn"
-                onClick={handleBookBillboard}
-                data-cursor-text={selectedLoc === 'card' ? 'PRINT RUN' : 'INQUIRE BUILD'}
-                type="button"
-              >
-                <span>
-                  {selectedLoc === 'card'
-                    ? (t.cardBookBtn || 'Order Print Run on Heidelberg →')
-                    : (t.mockupBookBtn || 'კონსტრუქციის დამზადება & მონტაჟი →')}
-                </span>
-                <ArrowRight size={15} />
+            <div className="visualizer-result">
+              <dl>
+                <div><dt>{t.footScale}</dt><dd>{sizeLabel}</dd></div>
+                {currentLoc.is3DLetters ? (
+                  <>
+                    <div><dt>{ts.typeTitle}</dt><dd>{signType === 'box' ? ts.typeBox : ts.typeLetters}</dd></div>
+                    <div><dt>{ts.colorTitle}</dt><dd>{shortFinish(faceFinish)}</dd></div>
+                    <div><dt>{ts.step3}</dt><dd>{lightingType === 'off' ? lightingLabel : `${lightingLabel}, ${(ledTemp === 3000 ? ts.led3000 : ts.led6500).toLowerCase()}`}</dd></div>
+                  </>
+                ) : (
+                  <div><dt>{t.footMaterial}</dt><dd>{currentLoc.material}</dd></div>
+                )}
+                <div><dt>{t.serviceTime}</dt><dd>{buildTime}</dd></div>
+              </dl>
+              <button className="visualizer-submit" onClick={handleBookBillboard} type="button">
+                {selectedLoc === 'card' ? t.cardBookBtn : t.mockupBookBtn}
               </button>
             </div>
           </div>
@@ -1445,9 +1279,9 @@ export default function BillboardMockup({ lang, requestedLoc, requestedSign, onB
   );
 }
 
-function Segmented({ value, onChange, options }) {
+function Segmented({ value, onChange, options, label }) {
   return (
-    <div className="segmented-control">
+    <div className="segmented-control" role="group" aria-label={label}>
       {options.map((o) => (
         <button
           key={o.val}
@@ -1474,7 +1308,7 @@ function SizeStepper({ label, value, min, max, step, onChange, ts }) {
       <span className="sign-size-label">{label}</span>
       <div className="sign-size-stepper" role="group" aria-label={label}>
         <button type="button" onClick={() => onChange(clamp(value - step))} disabled={value <= min} aria-label={`${label}: ${ts.smaller}`}>
-          <Minus size={13} />
+          <Minus size={17} />
         </button>
         <label className="sign-size-value" title={label}>
           <input
@@ -1499,7 +1333,7 @@ function SizeStepper({ label, value, min, max, step, onChange, ts }) {
           <span>{ts.cm}</span>
         </label>
         <button type="button" onClick={() => onChange(clamp(value + step))} disabled={value >= max} aria-label={`${label}: ${ts.bigger}`}>
-          <Plus size={13} />
+          <Plus size={17} />
         </button>
       </div>
     </div>

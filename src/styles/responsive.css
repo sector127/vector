@@ -88,22 +88,10 @@
   }
 
   /* Georgian labels run long — let them wrap instead of widening the page */
-  .mockup-stage-header .stage-header-info {
-    flex-wrap: wrap;
-    gap: 6px 10px;
-  }
-
-  .mockup-stage-header .live-badge {
-    white-space: nowrap;
-  }
-
-  .segment-btn,
-  .mockup-stage-footer .stage-foot-item {
+  .segment-btn {
     white-space: normal;
   }
 
-  .mockup-stage-header,
-  .mockup-stage-footer,
   .canvas-header-bar,
   .canvas-header-actions {
     flex-wrap: wrap;
