@@ -1,6 +1,6 @@
 import React from 'react';
 import { getTranslation } from '../i18n/translations';
-import { PHONE_DISPLAY, PHONE_TEL, EMAIL } from '../config/contact';
+import { PHONE_DISPLAY, PHONE_TEL, EMAIL, MAPS_URL } from '../config/contact';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -55,7 +55,7 @@ export default function Footer({ lang }) {
               <a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=15+Kindzmarauli+Street,+Tbilisi,+Georgia"
+                href={MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >

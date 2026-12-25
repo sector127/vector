@@ -8,11 +8,11 @@ import { SIGN_LAYOUTS, DEFAULT_SIGN_TEXTS, SIGN_FONTS, LETTER_HEIGHT, BOX_SIZE, 
 
 // Loaded on demand so the card studio costs nothing while it is switched off
 const CardStage3D = lazy(() => import('./CardStage3D'));
-// three.js only loads once the 3D letters scene is on screen
+// three.js only loads once the 3D letters scene is about to be on screen (see stageNear)
 const SignStage3D = lazy(() => import('./SignStage3D'));
 const CARD_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap';
 
-export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, onShowToast }) {
+export default function BillboardMockup({ lang, requestedLoc, requestedSign, onBookBillboard, onShowToast }) {
   const t = getTranslation(lang);
 
   // Selected Location: 'letters', 'rustaveli', 'vake', 'kakheti', 'card'
@@ -39,6 +39,19 @@ export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, o
   const [signLayout, setSignLayout] = useState('ka_logo_en'); // see SIGN_LAYOUTS
   const [signTexts, setSignTexts] = useState(DEFAULT_SIGN_TEXTS);
   const [letterHeightCm, setLetterHeightCm] = useState(LETTER_HEIGHT.default); // physical letter height, cm
+  // A name typed in the hero opens here as a plain one-line sign, ready to restyle
+  const [appliedSign, setAppliedSign] = useState(null);
+  if (requestedSign !== appliedSign) {
+    setAppliedSign(requestedSign);
+    setSelectedLoc('letters');
+    if (requestedSign?.text) {
+      const slot = /[\u10A0-\u10FF]/.test(requestedSign.text) ? 'ka' : 'en';
+      setSignLayout(slot);
+      setSignTexts((prev) => ({ ...prev, [slot]: requestedSign.text }));
+      setNightMode(true); // same light as in the hero
+      if (requestedSign.letterHeightCm) setLetterHeightCm(requestedSign.letterHeightCm);
+    }
+  }
   const [boxSizeCm, setBoxSizeCm] = useState(null); // { w, h } set by hand; null = the lightbox fits the text
   const [boxRadiusCm, setBoxRadiusCm] = useState(BOX_RADIUS.default); // lightbox corner radius, cm
   const [customPhoto, setCustomPhoto] = useState(null); // { src, w, h, name } – the customer's own facade
@@ -198,6 +211,18 @@ export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, o
   const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef(null);
   const stageContainerRef = useRef(null);
+
+  // three.js (~210 KB) waits until the visitor scrolls near the studio, so it never competes with the hero
+  const [stageNear, setStageNear] = useState(() => typeof IntersectionObserver === 'undefined');
+  useEffect(() => {
+    const el = stageContainerRef.current;
+    if (stageNear || !el) return undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setStageNear(true);
+    }, { rootMargin: '900px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [stageNear]);
 
   // Photorealistic Locations & Fabrication Specs (Trilingual: KA / RU / EN)
   const LOCATIONS = {
@@ -724,7 +749,8 @@ export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, o
                   {nightMode && !currentLoc.is3DLetters && <div className="photo-night-ambience-overlay"></div>}
 
                   {/* REAL-TIME 3D CHANNEL LETTERS / LIGHTBOX (three.js) */}
-                  {currentLoc.is3DLetters && (
+                  {currentLoc.is3DLetters && !stageNear && <div className="sign3d-status">{ts.loading}</div>}
+                  {currentLoc.is3DLetters && stageNear && (
                     <Suspense fallback={<div className="sign3d-status">{ts.loading}</div>}>
                       <SignStage3D
                         ref={signStageRef}
@@ -823,7 +849,7 @@ export default function BillboardMockup({ lang, requestedLoc, onBookBillboard, o
             {/* Streamlined Stage Footer Metrics */}
             <div className="mockup-stage-footer">
               <div className="stage-foot-item"><ShieldCheck size={12} className="foot-icon" /><span><strong>{t.footStandard}:</strong> {currentLoc.standard}</span></div>
-              <div className="stage-foot-item"><Layers size={12} className="foot-icon" /><span><strong>{t.footScale}:</strong> {currentLoc.is3DLetters ? signSizeLabel : currentLoc.scale}</span></div>
+              <div className="stage-foot-item"><Layers size={12} className="foot-icon" /><span><strong>{t.footScale}:</strong> {(currentLoc.is3DLetters ? signSizeLabel : currentLoc.scale).replace(/ /g, '\u00A0')}</span></div>
               <div className="stage-foot-item"><Wrench size={12} className="foot-icon" /><span><strong>{t.footMaterial}:</strong> {currentLoc.is3DLetters ? `${finishLabel(faceFinish)} • ${lightingLabel}` : currentLoc.spec}</span></div>
             </div>
           </div>

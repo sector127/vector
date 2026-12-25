@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, MessageSquare, Cpu, ArrowUpRight } from 'lucide-react';
+import { Phone, MessageSquare, Box, ArrowUpRight } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { PHONE_TEL, WHATSAPP_NUMBER } from '../config/contact';
 
@@ -36,7 +36,7 @@ export default function MobileDock({ lang }) {
           href="#mockup-studio" 
           className="mobile-dock-item"
         >
-          <Cpu size={15} />
+          <Box size={15} />
           <span>{t.dockStudio}</span>
         </a>
 

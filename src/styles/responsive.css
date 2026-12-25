@@ -29,10 +29,13 @@
   .discipline-card-wide {
     grid-column: span 1;
     grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
 
   .discipline-card-wide .discipline-svg-preview {
-    border-right: none;
+    grid-column: 1;
+    grid-row: auto;
+    border-left: none;
     border-bottom: 1px solid var(--ink-hairline);
     height: 200px;
   }
@@ -84,10 +87,6 @@
 
   .editorial-headline {
     font-size: clamp(1.8rem, 6.5vw, 2.5rem);
-  }
-
-  .hero-buttons-row .btn-swiss {
-    width: 100%;
   }
 
   /* Long Georgian CTAs must wrap rather than clip */
@@ -194,6 +193,13 @@
 
   /* Brand + lang + theme + menu already fill a 360–390px header */
   .header-grid-toggle {
+    display: none;
+  }
+}
+
+/* The narrowest phones can't fit the language switch beside the menu button; the menu has its own */
+@media (max-width: 380px) {
+  .header-hud .lang-segment {
     display: none;
   }
 }

@@ -2,15 +2,23 @@ import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Phone, MessageSquare, Mail, MapPin, Send, X, CheckCircle2, ExternalLink } from 'lucide-react';
 import { translations, getTranslation, formatTransferredNotes, formatWaMessage } from '../i18n/translations';
 import { sendInquiryNotification } from '../services/telegram';
-import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, EMAIL } from '../config/contact';
-
-const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=15+Kindzmarauli+Street,+Tbilisi,+Georgia';
+import { PHONE_DISPLAY, PHONE_TEL, WHATSAPP_NUMBER, EMAIL, MAPS_URL } from '../config/contact';
 
 // An untouched city field holds some language's default — show it in the current language instead
 const DEFAULT_CITIES = Object.values(translations).map(l => l.defaultCity);
 
 // File + visualizer preview together must stay under Vercel's 4.5 MB request body cap
 const MAX_ATTACHMENTS_BASE64_LENGTH = 4_400_000;
+
+// Returns the first problem per field as a translation key; an empty object means the form can go out
+function validateInquiry({ name, phone, email, city }) {
+  const errors = {};
+  if (!name?.trim()) errors.name = 'errName';
+  if ((phone || '').replace(/\D/g, '').length < 6) errors.phone = 'errPhone';
+  if (email?.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errors.email = 'errEmail';
+  if (!city?.trim()) errors.city = 'errCity';
+  return errors;
+}
 
 export default function SpecInquiry({ lang, transferredSpec, requestedMedium, onShowToast }) {
   const t = getTranslation(lang);
@@ -47,14 +55,22 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
   const [visualPreview, setVisualPreview] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState({}); // field name → translation key
 
   // Sync state when a Discipline card requests a quote for a specific medium
   useEffect(() => {
     if (!requestedMedium?.medium) return;
     const timer = setTimeout(() => {
       setSubmitted(false);
+      if (requestedMedium.preview) setVisualPreview({ ...requestedMedium.preview, name: 'vector-hub-sign.jpg' });
       setFormData((prev) => {
         const updated = { ...prev, medium: requestedMedium.medium };
+        if (requestedMedium.brand) {
+          // One sign-text line on top of whatever the client already wrote; a new name replaces the old line
+          const labels = Object.values(translations).map((l) => `${l.signTextLabel}: `);
+          const rest = (prev.notes || '').split('\n').filter((line) => !labels.some((l) => line.startsWith(l)));
+          updated.notes = [`${translations[langRef.current].signTextLabel}: ${requestedMedium.brand}`, ...rest].join('\n').trimEnd();
+        }
         try {
           localStorage.setItem('vector_hub_inquiry_draft', JSON.stringify(updated));
         } catch {
@@ -100,8 +116,10 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
   }, [formData.notes]);
 
   const handleChange = (e) => {
-    const updated = { ...formData, [e.target.name]: e.target.value };
+    const { name } = e.target;
+    const updated = { ...formData, [name]: e.target.value };
     setFormData(updated);
+    if (errors[name]) setErrors(({ [name]: _fixed, ...rest }) => rest);
     try {
       localStorage.setItem('vector_hub_inquiry_draft', JSON.stringify(updated));
     } catch {
@@ -162,6 +180,13 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const found = validateInquiry(localizedForm);
+    setErrors(found);
+    const firstInvalid = ['name', 'email', 'phone', 'city'].find((f) => found[f]);
+    if (firstInvalid) {
+      document.getElementById(`inquiry-${firstInvalid}`)?.focus();
+      return;
+    }
     setIsSubmitting(true);
 
     try {
@@ -225,6 +250,14 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
     onShowToast(t.toastWaOpened);
   };
 
+  // Messages follow the site's language, unlike the browser's own validation bubbles
+  const errorProps = (field) => (errors[field]
+    ? { 'aria-invalid': true, 'aria-describedby': `inquiry-${field}-error` }
+    : {});
+  const errorText = (field) => errors[field] && (
+    <p className="form-error" id={`inquiry-${field}-error`}>{t[errors[field]]}</p>
+  );
+
   return (
     <section className="section-block" id="inquiry">
       <div className="container">
@@ -258,7 +291,7 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
               </button>
             </div>
           ) : (
-          <form className="inquiry-form" onSubmit={handleSubmit}>
+          <form className="inquiry-form" onSubmit={handleSubmit} noValidate>
             {/* Honeypot — invisible to people, bots fill it and the API discards the request */}
             <input
               type="text"
@@ -280,9 +313,12 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   className="swiss-input"
                   required
                   placeholder={t.placeholderName}
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
+                  {...errorProps('name')}
                 />
+                {errorText('name')}
               </div>
               <div className="form-group-block">
                 <label className="form-label-mono" htmlFor="inquiry-company">
@@ -294,6 +330,7 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   name="company"
                   className="swiss-input"
                   placeholder={t.placeholderCompany}
+                  autoComplete="organization"
                   value={formData.company}
                   onChange={handleChange}
                 />
@@ -311,9 +348,12 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   name="email"
                   className="swiss-input"
                   placeholder="info@company.ge"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
+                  {...errorProps('email')}
                 />
+                {errorText('email')}
               </div>
               <div className="form-group-block">
                 <label className="form-label-mono" htmlFor="inquiry-phone">{t.formPhone}</label>
@@ -324,9 +364,12 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   className="swiss-input"
                   required
                   placeholder="+995 599 00 00 00"
+                  autoComplete="tel"
                   value={formData.phone}
                   onChange={handleChange}
+                  {...errorProps('phone')}
                 />
+                {errorText('phone')}
               </div>
             </div>
 
@@ -359,7 +402,9 @@ export default function SpecInquiry({ lang, transferredSpec, requestedMedium, on
                   placeholder={t.placeholderCity}
                   value={localizedForm.city}
                   onChange={handleChange}
+                  {...errorProps('city')}
                 />
+                {errorText('city')}
               </div>
             </div>
 

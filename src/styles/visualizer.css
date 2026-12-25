@@ -345,7 +345,7 @@
 /* Stage Footer Clean Strip */
 .mockup-stage-footer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   padding: 10px 16px;
   background: var(--bg-main);
@@ -361,14 +361,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  white-space: nowrap;
   min-width: 0;
   max-width: 100%;
-}
-
-.stage-foot-item span {
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .stage-foot-item strong {
@@ -1047,6 +1041,48 @@
 @media (max-width: 1024px) {
   .mockup-studio-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Stacked layout: the picture alone stays pinned under the header, so every change is
+   seen while the controls scroll. The stage box dissolves so its photo can stick within
+   the whole studio. Short (landscape) screens are left alone: the photo would fill them. */
+@media (max-width: 1024px) and (min-height: 600px) {
+  .mockup-studio-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .mockup-stage-box {
+    display: contents;
+  }
+
+  .mockup-stage-header,
+  .mockup-photo-stage,
+  .mockup-stage-footer {
+    border-left: 1px solid var(--ink-primary);
+    border-right: 1px solid var(--ink-primary);
+  }
+
+  .mockup-stage-header {
+    border-top: 1px solid var(--ink-primary);
+  }
+
+  .mockup-stage-footer {
+    border-bottom: 1px solid var(--ink-primary);
+  }
+
+  .mockup-photo-stage:not(.card-studio-mode) {
+    position: sticky;
+    top: var(--header-height);
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .mockup-controls-panel {
+    margin-top: 20px;
   }
 }
 

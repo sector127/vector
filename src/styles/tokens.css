@@ -6,10 +6,12 @@
    GEORGIAN FONT: FIRAGO (400–800)
    Scoped to Georgian unicode-range so Latin, Cyrillic & digits stay on their
    paired faces (Oxanium / Exo 2 / Inter / JetBrains Mono).
+   The files are Georgian-only subsets (~11 KB each) of @fontsource/firago, whose
+   full files are ~250 KB each; every layout feature, including "case", is kept.
    ========================================================================== */
 @font-face {
   font-family: 'FiraGO Georgian';
-  src: url('@fontsource/firago/files/firago-latin-400-normal.woff2') format('woff2');
+  src: url('../assets/fonts/firago-georgian-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -18,7 +20,7 @@
 
 @font-face {
   font-family: 'FiraGO Georgian';
-  src: url('@fontsource/firago/files/firago-latin-500-normal.woff2') format('woff2');
+  src: url('../assets/fonts/firago-georgian-500.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -27,7 +29,7 @@
 
 @font-face {
   font-family: 'FiraGO Georgian';
-  src: url('@fontsource/firago/files/firago-latin-600-normal.woff2') format('woff2');
+  src: url('../assets/fonts/firago-georgian-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -36,7 +38,7 @@
 
 @font-face {
   font-family: 'FiraGO Georgian';
-  src: url('@fontsource/firago/files/firago-latin-700-normal.woff2') format('woff2');
+  src: url('../assets/fonts/firago-georgian-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -45,7 +47,7 @@
 
 @font-face {
   font-family: 'FiraGO Georgian';
-  src: url('@fontsource/firago/files/firago-latin-800-normal.woff2') format('woff2');
+  src: url('../assets/fonts/firago-georgian-800.woff2') format('woff2');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -68,6 +70,7 @@
   --ink-border: #000000;
   --ink-border-subtle: #e9ecef;
   --ink-inverse: #ffffff;
+  --ink-error: #b42318;
 
   /* Accent Hairline & Vector Grid */
   --grid-line: rgba(0, 0, 0, 0.05);
@@ -109,8 +112,6 @@
 :lang(ka) .form-label-mono,
 :lang(ka) .tag-swiss,
 :lang(ka) .footer-col-head,
-:lang(ka) .pillar-lbl,
-:lang(ka) .telemetry-badge,
 :lang(ka) .mobile-nav-link,
 :lang(ka) .desk-title,
 :lang(ka) .inquiry-success-title,
@@ -155,6 +156,7 @@
   --ink-border: #ffffff;
   --ink-border-subtle: #212529;
   --ink-inverse: #000000;
+  --ink-error: #ff8a7a;
 
   --grid-line: rgba(255, 255, 255, 0.04);
   --vector-active: #ffffff;

@@ -11,12 +11,14 @@ const PHOTO_BLEED = 1.6; // the wall extends past the photo (edge pixels stretch
 
 /**
  * Normalised description of the backdrop photo.
- * photo: { src, w?, h?, widthM?, custom? } – a custom photo gets the user's wall width and a centred sign.
+ * photo: { src, w?, h?, widthM?, custom?, fit?, zoom? } – a custom photo gets the user's wall width and a centred sign.
+ * fit: { x, y } (0–1) crops exactly like CSS `object-position: x y` plus `scale(zoom)` from that same point,
+ * so a pre-rendered still can sit under the canvas and line up with it.
  */
 function photoSpec(photo) {
   const base = photo.custom
     ? { w: photo.w, h: photo.h, signU: 0.5, signV: 0.42, widthM: photo.widthM || 10, eyeV: 0.75, frameV: 0.5, zoom: 1 }
-    : STOCK;
+    : { ...STOCK, zoom: photo.zoom || STOCK.zoom, fit: photo.fit || null };
   const heightM = base.widthM * (base.h / base.w);
   return { ...base, heightM, dist: heightM / 2 / Math.tan(THREE.MathUtils.degToRad(21)) };
 }
@@ -65,12 +67,17 @@ const NIGHT_GRADE = /* glsl */ `
 /**
  * Real-time 3D channel letters / lightbox on the facade photo.
  * The photo is a textured wall in the scene, so the whole facade can be seen from the side.
+ * fitWidthM caps the sign's width: longer names get smaller letters instead of running off the panel.
+ * onReady fires once, after the first frame that shows both the photo and the sign.
  * ref exposes exportPng(scale) → PNG data URL and exportPreview() → compact JPEG for the inquiry.
  */
 export default function SignStage3D({
   ref, photo, items, logo, letterHeightCm = 20, boxSizeCm = null, boxRadiusCm = 4, signType, depthMm, face, side, boxFinish, gloss = 'matte',
   lighting, ledTemp, night, zoomed, georgianFont = 'sans', dragMode = 'orbit', labels, onMetrics,
+  fitWidthM = null, interactive = true, onReady, onError,
 }) {
+  const onReadyRef = useRef(onReady);
+  useEffect(() => { onReadyRef.current = onReady; }, [onReady]);
   const hostRef = useRef(null);
   const ctxRef = useRef(null);
   const [fonts, setFonts] = useState(null);
@@ -158,7 +165,7 @@ export default function SignStage3D({
       sign: null, glow: [], size: { w: 1, h: 1 }, target: 'overview', dragMode: 'orbit',
       orbit: { yaw: 0, pitch: 0 }, orbitGoal: { yaw: 0, pitch: 0 },
       turn: { yaw: 0, pitch: 0 }, turnGoal: { yaw: 0, pitch: 0 }, dragging: false, signHalf: { w: 0, h: 0 },
-      view: null, raf: 0,
+      view: null, raf: 0, ready: false,
     };
 
     const frame = () => {
@@ -167,6 +174,10 @@ export default function SignStage3D({
       const animating = stepView(ctx);
       layout(ctx);
       renderer.render(scene, camera);
+      if (!ctx.ready && ctx.photoMat.map && ctx.sign) {
+        ctx.ready = true;
+        onReadyRef.current?.();
+      }
       if (animating) ctx.render();
     };
     ctx.render = () => { if (!ctx.raf) ctx.raf = requestAnimationFrame(frame); };
@@ -294,7 +305,7 @@ export default function SignStage3D({
   }, []);
 
   // ---- backdrop photo: wall size, texture and default sign spot ----
-  const photoKey = `${photo.src}|${photo.widthM || ''}`;
+  const photoKey = `${photo.src}|${photo.widthM || ''}|${photo.fit ? `${photo.fit.x},${photo.fit.y},${photo.zoom}` : ''}`;
   useEffect(() => {
     const ctx = ctxRef.current;
     if (!ctx) return;
@@ -326,7 +337,7 @@ export default function SignStage3D({
     ctx.shadowWall.geometry.dispose();
     ctx.shadowWall.geometry = geo.clone();
     placeBuilding(ctx);
-    if (srcChanged) ctx.view = { ...targetView(ctx) }; // jump, don't animate, to a new photo
+    if (srcChanged || spec.fit) ctx.view = { ...targetView(ctx) }; // jump, don't animate, to a new photo or crop
     ctx.render();
     // photo is described completely by photoKey
     // oxlint-disable-next-line react-hooks/exhaustive-deps
@@ -364,7 +375,8 @@ export default function SignStage3D({
     if (!plan) { ctx.render(); return; }
 
     // Physical scale from the letter height the customer orders
-    const s = (letterHeightCm / 100) / plan.capH;
+    let s = (letterHeightCm / 100) / plan.capH;
+    if (fitWidthM) s = Math.min(s, fitWidthM / signExtent(plan, signType).x);
     if (boxSizeCm) plan.boxSize = new THREE.Vector2(boxSizeCm.w / 100 / s, boxSizeCm.h / 100 / s);
     plan.boxRadius = boxRadiusCm / 100 / s;
     const ext = signExtent(plan, signType);
@@ -438,7 +450,7 @@ export default function SignStage3D({
     ctx.photoNight.value = night ? 1 : 0;
 
     ctx.render();
-  }, [fonts, items, logo, letterHeightCm, boxSizeCm, boxRadiusCm, logoImage, signType, depthMm, face, side, boxFinish, gloss, lighting, ledTemp, night, onMetrics, zoomed]);
+  }, [fonts, items, logo, letterHeightCm, fitWidthM, boxSizeCm, boxRadiusCm, logoImage, signType, depthMm, face, side, boxFinish, gloss, lighting, ledTemp, night, onMetrics, zoomed]);
 
   // ---- export: one WebGL frame (photo, sign and light are all in the scene) ----
   useImperativeHandle(ref, () => {
@@ -461,7 +473,7 @@ export default function SignStage3D({
       ctx.renderer.setSize(w, h, false);
       ctx.render();
 
-      if (night) {
+      if (night && interactive) {
         // Same vignette as .sign3d-host .photo-night-ambience-overlay on screen
         const W = out.width, H = out.height;
         // Ellipse centred at (50%, 40%) reaching the far corners: draw a circle in y-squashed space
@@ -504,16 +516,19 @@ export default function SignStage3D({
         return null;
       },
     };
-  }, [night]);
+  }, [night, interactive]);
+
+  const failed = fontError || webglError;
+  useEffect(() => { if (failed) onError?.(); }, [failed, onError]);
 
   return (
     <div ref={hostRef} className={`sign3d-host ${zoomed ? 'is-close' : ''}`} aria-label={photo.alt} role="img">
       {/* WebGL canvas is inserted first */}
       {webglError && <img src={photo.src} alt={photo.alt} className="mockup-city-photo" />}
-      {night && <div className="photo-night-ambience-overlay" />}
-      {!webglError && !fonts && !fontError && <div className="sign3d-status">{labels?.loading}</div>}
-      {(fontError || webglError) && <div className="sign3d-status">{labels?.error}</div>}
-      {!webglError && fonts && (
+      {night && interactive && <div className="photo-night-ambience-overlay" />}
+      {interactive && !webglError && !fonts && !fontError && <div className="sign3d-status">{labels?.loading}</div>}
+      {interactive && failed && <div className="sign3d-status">{labels?.error}</div>}
+      {interactive && !webglError && fonts && (
         <div className="sign3d-hint" title={labels?.dragHint}>
           <Move size={12} />
           <span>{labels?.dragShort}</span>
@@ -565,6 +580,8 @@ function visibleRect(ctx) {
   const imgAspect = ctx.spec.w / ctx.spec.h;
   const wN = (aspect > imgAspect ? 1 : aspect / imgAspect) / ctx.view.zoom;
   const hN = (aspect > imgAspect ? imgAspect / aspect : 1) / ctx.view.zoom;
+  const { fit } = ctx.spec;
+  if (fit) return { u0: fit.x * (1 - wN), v0: fit.y * (1 - hN), wN, hN };
   const cu = THREE.MathUtils.clamp(ctx.view.cu, wN / 2, 1 - wN / 2);
   const cv = THREE.MathUtils.clamp(ctx.view.cv, hN / 2, 1 - hN / 2);
   return { u0: cu - wN / 2, v0: cv - hN / 2, wN, hN };

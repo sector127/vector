@@ -122,7 +122,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang }) {
           </button>
 
           {/* Direct CTA (Desktop only) */}
-          <a href="#inquiry" className="btn-swiss btn-swiss-sm header-cta-desktop">
+          <a href="#inquiry" className="btn-swiss btn-swiss-sm btn-swiss-solid header-cta-desktop">
             <span>{t.inquireBtn}</span>
             <ArrowUpRight size={13} />
           </a>

@@ -43,6 +43,11 @@
         "addressLocality": "Tbilisi",
         "addressCountry": "GE"
       },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.666256487426004,
+        "longitude": 44.907710541906
+      },
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -55,15 +60,18 @@
     }
     </script>
 
+    <!-- The hero facade is the largest thing on the first screen: fetch it before the scripts run -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="/assets/hero/sign-on-1100.webp 1100w, /assets/hero/sign-on-2064.webp 2064w" imagesizes="(max-width: 768px) 190vw, 140vw">
+
     <!-- Latin, Cyrillic & Mono pairings: Oxanium + Exo 2 (display), Inter (body), JetBrains Mono (data).
          Georgian UI font (FiraGO) is bundled locally via @fontsource/firago.
          Card-studio serif fonts are loaded on demand from BillboardMockup.jsx. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Loaded without blocking first paint: text renders in the system fallback, then swaps (display=swap) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600&family=Exo+2:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&family=Exo+2:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
   </head>
   <body>
     <div id="root"></div>

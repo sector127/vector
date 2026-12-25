@@ -82,15 +82,20 @@
 .d-spec-row {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   padding: 8px 0;
   border-bottom: 1px solid var(--ink-border-subtle);
 }
 
 .d-spec-row .k {
+  flex: 0 0 auto;
+  max-width: 42%;
   color: var(--ink-muted);
 }
 
 .d-spec-row .v {
+  min-width: 0;
+  text-align: right;
   font-weight: 700;
 }
 
@@ -98,12 +103,16 @@
   grid-column: span 2;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
 }
 
+/* The drawing fills the right half; header and body stack beside it */
 .discipline-card-wide .discipline-svg-preview {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   height: 100%;
   border-bottom: none;
-  border-right: 1px solid var(--ink-hairline);
+  border-left: 1px solid var(--ink-hairline);
 }
 
 .discipline-svg {

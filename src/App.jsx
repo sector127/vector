@@ -9,7 +9,6 @@ import MobileDock from './components/MobileDock';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
 import { getTranslation } from './i18n/translations';
-import { useSectionWheelScroll } from './hooks/useSectionWheelScroll';
 
 // The two interactive studios are the heaviest components and sit below the fold;
 // splitting them out lets the hero paint before their code has downloaded.
@@ -24,8 +23,6 @@ function SectionPlaceholder({ id }) {
 }
 
 export default function App() {
-  useSectionWheelScroll();
-
   // A deep link (#mockup-studio, #archive, …) is resolved by the browser before the lazy
   // studios exist, so re-apply it once their real heights are in the layout
   useEffect(() => {
@@ -63,6 +60,7 @@ export default function App() {
 
   const [transferredSpec, setTransferredSpec] = useState(null);
   const [requestedLoc, setRequestedLoc] = useState(null);
+  const [requestedSign, setRequestedSign] = useState(null); // brand name typed in the hero
   const [requestedMedium, setRequestedMedium] = useState(null);
   const [toastMessage, setToastMessage] = useState(null);
   const toastTimeoutRef = useRef(null);
@@ -144,6 +142,16 @@ export default function App() {
     document.getElementById('mockup-studio')?.scrollIntoView();
   };
 
+  const handleHeroCustomize = (sign) => {
+    setRequestedSign({ ...sign, seq: Date.now() });
+    document.getElementById('mockup-studio')?.scrollIntoView();
+  };
+
+  const handleHeroPrice = ({ brand, preview }) => {
+    setRequestedMedium({ medium: 'letters', brand, preview, seq: Date.now() });
+    document.getElementById('inquiry')?.scrollIntoView();
+  };
+
   const handleRequestQuote = (medium) => {
     setRequestedMedium({ medium, seq: Date.now() });
     document.getElementById('inquiry')?.scrollIntoView();
@@ -165,7 +173,7 @@ export default function App() {
 
       {/* Main Content Sections */}
       <main id="main-content">
-        <Hero lang={lang} />
+        <Hero lang={lang} onCustomize={handleHeroCustomize} onRequestPrice={handleHeroPrice} />
 
         <Disciplines
           lang={lang}
@@ -178,6 +186,7 @@ export default function App() {
             <BillboardMockup
               lang={lang}
               requestedLoc={requestedLoc}
+              requestedSign={requestedSign}
               onBookBillboard={handleTransferSpec}
               onShowToast={showToast}
             />
