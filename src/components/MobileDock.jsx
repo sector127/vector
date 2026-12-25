@@ -33,7 +33,7 @@ export default function MobileDock({ lang }) {
 
         {/* Jump to 3D Visualizer */}
         <a 
-          href="#mockup-studio" 
+          href="/#mockup-studio" 
           className="mobile-dock-item"
         >
           <Box size={15} />

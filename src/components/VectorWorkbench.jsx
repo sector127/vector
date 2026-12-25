@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { ArrowRight, Download, Upload, FileCode, RefreshCw, Share2, ChevronDown, ChevronUp, Cpu, Zap, ShieldCheck, Scale, Layers } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
+import { CAD_PATH } from '../utils/route';
 import {
   escapeXml,
   toAsciiSafe,
@@ -248,7 +249,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
   // Share CAD deep-link handler
   const handleShareSpec = () => {
     try {
-      const url = new URL(window.location.href);
+      const url = new URL(CAD_PATH, window.location.origin);
       url.searchParams.set('product', productType);
       url.searchParams.set('mat', material);
       url.searchParams.set('w', width);
@@ -258,8 +259,7 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
       if (inputMode === 'text') {
         url.searchParams.set('text', brandText);
       }
-      url.hash = 'workbench';
-      
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url.toString());
         if (onShowToast) onShowToast(t.toastLinkCopied);
@@ -648,9 +648,9 @@ export default function VectorWorkbench({ lang, onTransferSpec, onShowToast }) {
         <div className="section-header-editorial">
           <div className="editorial-tag">{t.workbenchTag}</div>
           <div>
-            <h2 className="editorial-headline">
+            <h1 className="editorial-headline">
               {t.workbenchTitle}
-            </h2>
+            </h1>
             <p className="editorial-sub">
               {t.workbenchSub}
             </p>

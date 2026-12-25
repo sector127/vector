@@ -105,6 +105,11 @@ button {
   scroll-margin-top: var(--header-height);
 }
 
+/* Takes focus on a page change; it is not a control, so no ring */
+main:focus {
+  outline: none;
+}
+
 .section-header-editorial {
   display: grid;
   grid-template-columns: 240px 1fr;

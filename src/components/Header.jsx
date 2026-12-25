@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Sun, Moon, ArrowUpRight, Menu, X, Phone } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
+import { CAD_PATH } from '../utils/route';
 import { PHONE_DISPLAY, PHONE_TEL } from '../config/contact';
 
-const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'workbench', 'archive', 'machinery'];
+const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'archive', 'machinery'];
 
-export default function Header({ theme, toggleTheme, lang, toggleLang }) {
+export default function Header({ theme, toggleTheme, lang, toggleLang, route }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
   const t = getTranslation(lang);
@@ -13,7 +14,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang }) {
   const closeMenu = () => setMobileMenuOpen(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return undefined;
+    if (route !== 'home' || !('IntersectionObserver' in window)) return undefined;
 
     const observed = new Map();
     const observer = new IntersectionObserver(
@@ -49,21 +50,26 @@ export default function Header({ theme, toggleTheme, lang, toggleLang }) {
       clearTimeout(retry);
       observer.disconnect();
     };
-  }, []);
+  }, [route]);
 
   const navItems = [
     { id: 'disciplines', num: '01', label: t.navDisciplines },
     { id: 'mockup-studio', num: '02', label: t.navMockup },
-    { id: 'workbench', num: '03', label: t.navStudio },
-    { id: 'archive', num: '04', label: t.navArchive },
-    { id: 'machinery', num: '05', label: t.navFacility },
-  ];
+    { id: 'archive', num: '03', label: t.navArchive },
+    { id: 'machinery', num: '04', label: t.navFacility },
+    { id: 'cad', num: '05', label: t.navStudio, href: CAD_PATH },
+  ].map((item) => ({
+    ...item,
+    href: item.href || `/#${item.id}`,
+    // on the home page the section in view, on the CAD page its own link
+    current: route === 'cad' ? (item.id === 'cad' && 'page') : (activeSection === item.id && 'location'),
+  }));
 
   return (
     <header className="swiss-header">
       <div className="container header-inner">
         {/* Brand Name & Studio */}
-        <a href="#hero" className="brand-vector" onClick={closeMenu}>
+        <a href="/" className="brand-vector" onClick={closeMenu}>
           <div className="brand-glyph-box">
             <span>V</span>
           </div>
@@ -78,9 +84,9 @@ export default function Header({ theme, toggleTheme, lang, toggleLang }) {
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
-              className={`header-nav-item ${activeSection === item.id ? 'active' : ''}`}
-              aria-current={activeSection === item.id ? 'location' : undefined}
+              href={item.href}
+              className={`header-nav-item ${item.current ? 'active' : ''}`}
+              aria-current={item.current || undefined}
             >
               {item.label}
             </a>
@@ -152,8 +158,9 @@ export default function Header({ theme, toggleTheme, lang, toggleLang }) {
           {navItems.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
-              className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+              href={item.href}
+              className={`mobile-nav-link ${item.current ? 'active' : ''}`}
+              aria-current={item.current || undefined}
               onClick={closeMenu}
             >
               <span>{item.num}</span>

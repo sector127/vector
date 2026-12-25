@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { Activity, useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { ArrowRight } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Disciplines from './components/Disciplines';
@@ -8,9 +9,11 @@ import SpecInquiry from './components/SpecInquiry';
 import MobileDock from './components/MobileDock';
 import Footer from './components/Footer';
 import ErrorBoundary from './components/ErrorBoundary';
+import useRoute from './hooks/useRoute';
+import { CAD_PATH } from './utils/route';
 import { getTranslation } from './i18n/translations';
 
-// The two interactive studios are the heaviest components and sit below the fold;
+// The two interactive studios are the heaviest components;
 // splitting them out lets the hero paint before their code has downloaded.
 const loadWorkbench = () => import('./components/VectorWorkbench');
 const loadMockup = () => import('./components/BillboardMockup');
@@ -22,22 +25,13 @@ function SectionPlaceholder({ id }) {
   return <section id={id} className="section-block section-placeholder" aria-busy="true" />;
 }
 
+const HOME_TITLE = document.title; // from index.html
+
 export default function App() {
-  // A deep link (#mockup-studio, #archive, …) is resolved by the browser before the lazy
-  // studios exist, so re-apply it once their real heights are in the layout
-  useEffect(() => {
-    const { hash } = window.location;
-    if (!hash || hash.length < 2) return;
-    let tries = 0;
-    const timer = setInterval(() => {
-      tries += 1;
-      if (!document.querySelector('.section-placeholder') || tries > 50) {
-        clearInterval(timer);
-        document.getElementById(hash.slice(1))?.scrollIntoView();
-      }
-    }, 100);
-    return () => clearInterval(timer);
-  }, []);
+  const route = useRoute();
+  // Each page mounts on its first visit and then stays, hidden, so going back finds the work as it was left
+  const [visited, setVisited] = useState({ [route]: true });
+  if (!visited[route]) setVisited({ ...visited, [route]: true });
 
   const [theme, setTheme] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -88,6 +82,10 @@ export default function App() {
       localStorage.setItem('vector_hub_lang', lang);
     } catch { }
   }, [lang]);
+
+  useEffect(() => {
+    document.title = route === 'cad' ? `${t.workbenchTitle} | VECTOR HUB` : HOME_TITLE;
+  }, [route, t]);
 
   useEffect(() => {
     return () => {
@@ -169,44 +167,64 @@ export default function App() {
         toggleTheme={toggleTheme}
         lang={lang}
         toggleLang={toggleLang}
+        route={route}
       />
 
       {/* Main Content Sections */}
-      <main id="main-content">
-        <Hero lang={lang} onCustomize={handleHeroCustomize} onRequestPrice={handleHeroPrice} />
+      <main id="main-content" tabIndex={-1}>
+        {visited.home && (
+          <Activity mode={route === 'home' ? 'visible' : 'hidden'}>
+            <Hero lang={lang} onCustomize={handleHeroCustomize} onRequestPrice={handleHeroPrice} />
 
-        <Disciplines
-          lang={lang}
-          onTryVisualizer={handleTryVisualizer}
-          onRequestQuote={handleRequestQuote}
-        />
-
-        <ErrorBoundary id="mockup-studio" lang={lang}>
-          <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
-            <BillboardMockup
+            <Disciplines
               lang={lang}
-              requestedLoc={requestedLoc}
-              requestedSign={requestedSign}
-              onBookBillboard={handleTransferSpec}
-              onShowToast={showToast}
+              onTryVisualizer={handleTryVisualizer}
+              onRequestQuote={handleRequestQuote}
             />
-          </Suspense>
-        </ErrorBoundary>
 
-        <ErrorBoundary id="workbench" lang={lang}>
-          <Suspense fallback={<SectionPlaceholder id="workbench" />}>
-            <VectorWorkbench
-              lang={lang}
-              onTransferSpec={handleTransferSpec}
-              onShowToast={showToast}
-            />
-          </Suspense>
-        </ErrorBoundary>
+            <ErrorBoundary id="mockup-studio" lang={lang}>
+              <Suspense fallback={<SectionPlaceholder id="mockup-studio" />}>
+                <BillboardMockup
+                  lang={lang}
+                  requestedLoc={requestedLoc}
+                  requestedSign={requestedSign}
+                  onBookBillboard={handleTransferSpec}
+                  onShowToast={showToast}
+                />
+              </Suspense>
+            </ErrorBoundary>
 
-        <Archive lang={lang} />
+            <aside className="cad-strip">
+              <div className="container cad-strip-inner">
+                <p>{t.cadStripText}</p>
+                <a href={CAD_PATH}>
+                  <span>{t.cadStripLink}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </aside>
 
-        <Machinery lang={lang} />
+            <Archive lang={lang} />
 
+            <Machinery lang={lang} />
+          </Activity>
+        )}
+
+        {visited.cad && (
+          <Activity mode={route === 'cad' ? 'visible' : 'hidden'}>
+            <ErrorBoundary id="workbench" lang={lang}>
+              <Suspense fallback={<SectionPlaceholder id="workbench" />}>
+                <VectorWorkbench
+                  lang={lang}
+                  onTransferSpec={handleTransferSpec}
+                  onShowToast={showToast}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          </Activity>
+        )}
+
+        {/* One form for both pages: what the client typed survives switching between them */}
         <SpecInquiry
           lang={lang}
           transferredSpec={transferredSpec}

@@ -5,6 +5,41 @@
   background: var(--bg-subtle);
 }
 
+/* Home page: the one-line way to the CAD page */
+.cad-strip {
+  border-bottom: 1px solid var(--ink-hairline);
+}
+
+.cad-strip-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 1.0625rem;
+}
+
+.cad-strip p {
+  color: var(--ink-secondary);
+}
+
+.cad-strip a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-hairline);
+  text-underline-offset: 5px;
+}
+
+.cad-strip a:hover {
+  text-decoration-color: var(--ink-primary);
+}
+
 .workbench-layout {
   display: grid;
   grid-template-columns: 1fr 1.15fr;

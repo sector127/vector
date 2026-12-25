@@ -3,7 +3,7 @@ export default {
   // Header
   brandTagline: 'Production Studio',
   navDisciplines: 'Disciplines',
-  navStudio: 'Vector Studio',
+  navStudio: 'CAD Generator',
   navMedia: 'Tbilisi Media',
   navMockup: 'Visualizer',
   navArchive: 'Archive',
@@ -116,7 +116,9 @@ export default {
   ],
 
   // Vector Studio Workbench
-  workbenchTag: '03 / CAD Specification',
+  cadStripText: 'Have a vector file ready, or need technical cutting data?',
+  cadStripLink: 'Open the CAD generator',
+  workbenchTag: 'CAD Specification',
   workbenchTitle: 'Technical CAD & BOM Generator',
   workbenchSub: 'Calculate toolpath lengths, material area and weight. An engineer prices the final build and gets back to you.',
   step2Title: '01. Production Medium',
@@ -235,7 +237,7 @@ export default {
   loc6Specs: 'High-Tension Vinyl Face • Solar Powered LED Backlit',
 
   // Outdoor & Signage Fabrication Visualizer
-  mockupTag: '02 / 3D Visualizer',
+  mockupTag: '3D Visualizer',
   mockupTitle: 'Architectural Signage & Billboard Visualizer',
   mockupSub: 'Simulate your brand identity, dimensional letters, or large-scale billboard in photorealistic Tbilisi urban environments before fabrication. Full in-house CAD, steel fabrication, LED rigging, and permit clearance.',
   mockupLocLetters: 'Channel Letters & Lightbox',
@@ -432,7 +434,7 @@ export default {
   },
 
   // Archive
-  archiveTag: '04 / Archive',
+  archiveTag: 'Archive',
   archiveTitle: 'Completed Engineering Projects',
   archiveSub: 'A retrospective of architectural signage, digital billboards, and industrial print collateral fabricated and installed across Georgia.',
   allFilter: 'All Projects',
@@ -542,7 +544,7 @@ export default {
   ],
 
   // Machinery
-  machineryTag: '05 / Facility & Tooling',
+  machineryTag: 'Facility & Tooling',
   machineryTitle: 'In-House Heavy CNC Machinery Plant',
   machinerySub: 'No subcontractors. Our 2,500 m² facility in Tbilisi is equipped with the latest European and Japanese multi-axis CNC fabrication systems.',
   machineryToolingLabel: 'TOOLING',
@@ -575,7 +577,7 @@ export default {
   ],
 
   // Spec Inquiry Form
-  inquiryTag: '06 / Inquire',
+  inquiryTag: 'Inquire',
   inquiryTitle: 'Submit Project Spec for Engineering Quotation',
   inquirySub: 'Transmit your vector logo, blueprint, or architectural brief. Our CAD engineering team in Tbilisi returns a verified quotation and production timeline within 2 business hours.',
   formName: '01. Primary Contact',
