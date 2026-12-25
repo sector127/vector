@@ -2,23 +2,17 @@
 export default {
   // Header
   brandTagline: 'Рекламная студия',
-  navDisciplines: 'Направления',
+  navDisciplines: 'Услуги',
   navStudio: 'CAD-генератор',
-  navMedia: 'Медиа Тбилиси',
   navMockup: 'Визуализатор',
   navSamples: 'Образцы',
   navFacility: 'Производство',
   inquireBtn: 'Узнать цену',
-  tbsClock: 'ТБИЛИСИ',
-  switchLangTooltip: 'გადართვა ქართულ ენაზე',
-  switchLangCursor: 'ქართული',
-
-  // Global Toasts & Switches
-  toastThemeDark: 'Тема изменена: ТЕМНАЯ',
-  toastThemeLight: 'Тема изменена: СВЕТЛАЯ',
-  toastLangSwitched: 'Язык переключен: РУССКИЙ',
-  toastGridEnabled: 'Векторная сетка: ВКЛЮЧЕНА',
-  toastGridDisabled: 'Векторная сетка: ВЫКЛЮЧЕНА',
+  themeDark: 'Тёмный фон',
+  themeLight: 'Светлый фон',
+  languageLabel: 'Язык',
+  menuOpen: 'Открыть меню',
+  menuClose: 'Закрыть меню',
 
   // Hero
   heroTitle: 'Увидьте свою вывеску до изготовления',
@@ -186,8 +180,6 @@ export default {
   bomIngressVal: 'IP67 герметичный / Компоненты CE & RoHS',
   dockCall: 'Позвонить',
   dockWhatsApp: 'WhatsApp',
-  dockStudio: '3D-вид',
-  dockQuote: 'Цена',
 
 
 
@@ -440,14 +432,12 @@ export default {
   hoursVal: 'Пн – Сб, 09:00 – 19:00',
 
   // Footer
-  footerDesc: 'Производство архитектурных вывесок, цифровых билбордов, лайтбоксов и офсетной полиграфии в Тбилиси, Грузия.',
-  footerNavTitle: 'Навигация',
-  footerDeskTitle: 'Офис в Тбилиси',
+  footerDesc: 'Вывески, лайтбоксы, билборды и печать. Изготавливаем и монтируем в Тбилиси и регионах.',
+  footerNavTitle: 'На сайте',
+  footerDeskTitle: 'Контакты',
   addressValShort: 'ул. Киндзмараули 15, Тбилиси',
-  backToTop: '↑ В начало страницы',
-  companyLegal: 'ООО «ВЕКТОР ХАБ»',
-  companyCity: 'ТБИЛИСИ, ГРУЗИЯ',
-  rights: 'ВСЕ ПРАВА ЗАЩИЩЕНЫ.',
+  backToTop: 'В начало страницы',
+  companyLegal: 'ООО «Вектор Хаб»',
 
   // UI/UX Enhancements
   skipToContent: 'Перейти к основному контенту',

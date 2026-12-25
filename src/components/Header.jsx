@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Sun, Moon, ArrowUpRight, Menu, X, Phone } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Sun, Moon, Menu, X, Phone } from 'lucide-react';
 import { getTranslation } from '../i18n/translations';
 import { CAD_PATH } from '../utils/route';
 import { PHONE_DISPLAY, PHONE_TEL } from '../config/contact';
 
+const LANGS = [['ka', 'ქა', 'ქართული'], ['en', 'EN', 'English'], ['ru', 'RU', 'Русский']];
 const NAV_SECTIONS = ['disciplines', 'mockup-studio', 'samples', 'machinery'];
 
 export default function Header({ theme, toggleTheme, lang, toggleLang, route }) {
@@ -11,7 +12,19 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
   const [activeSection, setActiveSection] = useState('');
   const t = getTranslation(lang);
 
+  const menuButtonRef = useRef(null);
   const closeMenu = () => setMobileMenuOpen(false);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      setMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     if (route !== 'home' || !('IntersectionObserver' in window)) return undefined;
@@ -31,7 +44,7 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
             bestId = id;
           }
         }
-        if (bestId) setActiveSection(bestId);
+        setActiveSection(bestId); // none at the form and the footer
       },
       { rootMargin: '-20% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] }
     );
@@ -53,11 +66,11 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
   }, [route]);
 
   const navItems = [
-    { id: 'disciplines', num: '01', label: t.navDisciplines },
-    { id: 'mockup-studio', num: '02', label: t.navMockup },
-    { id: 'samples', num: '03', label: t.navSamples },
-    { id: 'machinery', num: '04', label: t.navFacility },
-    { id: 'cad', num: '05', label: t.navStudio, href: CAD_PATH },
+    { id: 'disciplines', label: t.navDisciplines },
+    { id: 'mockup-studio', label: t.navMockup },
+    { id: 'samples', label: t.navSamples },
+    { id: 'machinery', label: t.navFacility },
+    { id: 'cad', label: t.navStudio, href: CAD_PATH },
   ].map((item) => ({
     ...item,
     href: item.href || `/#${item.id}`,
@@ -65,134 +78,72 @@ export default function Header({ theme, toggleTheme, lang, toggleLang, route }) 
     current: route === 'cad' ? (item.id === 'cad' && 'page') : (activeSection === item.id && 'location'),
   }));
 
+  const themeLabel = theme === 'dark' ? t.themeLight : t.themeDark;
+  const themeIcon = theme === 'dark' ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />;
+  const langButtons = (full) => LANGS.map(([code, short, name]) => (
+    <button key={code} type="button" lang={code} onClick={() => toggleLang(code)} aria-pressed={lang === code} aria-label={name}>
+      {full ? name : short}
+    </button>
+  ));
+
   return (
     <header className="swiss-header">
       <div className="container header-inner">
-        {/* Brand Name & Studio */}
         <a href="/" className="brand-vector" onClick={closeMenu}>
-          <div className="brand-glyph-box">
-            <span>V</span>
-          </div>
-          <div className="brand-info-col">
+          <span className="brand-glyph-box" aria-hidden="true">V</span>
+          <span className="brand-info-col">
             <span className="brand-title">VECTOR HUB</span>
             <span className="brand-location">{t.brandTagline}</span>
-          </div>
+          </span>
         </a>
 
-        {/* Desktop Nav - One Single Clean Line */}
-        <nav className="header-nav-single-line" aria-label="Primary">
+        <nav className="header-nav" aria-label={t.footerNavTitle}>
           {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className={`header-nav-item ${item.current ? 'active' : ''}`}
-              aria-current={item.current || undefined}
-            >
-              {item.label}
-            </a>
+            <a key={item.id} href={item.href} aria-current={item.current || undefined}>{item.label}</a>
           ))}
         </nav>
 
-        {/* Right HUD Controls */}
         <div className="header-hud">
-          {/* Direct Contact Phone */}
           <a href={`tel:${PHONE_TEL}`} className="header-phone-link" aria-label={PHONE_DISPLAY}>
-            <Phone size={13} />
+            <Phone size={18} aria-hidden="true" />
             <span>{PHONE_DISPLAY}</span>
           </a>
-
-          {/* Direct Language Switcher (KA / EN / RU) */}
-          <div className="lang-segment" role="group" aria-label="Language">
-            {['ka', 'en', 'ru'].map((l) => (
-              <button
-                key={l}
-                type="button"
-                className={`lang-segment-btn ${lang === l ? 'active' : ''}`}
-                onClick={() => lang !== l && toggleLang(l)}
-                aria-pressed={lang === l}
-              >
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
-
-          {/* Theme Inversion */}
-          <button
-            type="button"
-            className="theme-toggle-btn"
-            onClick={toggleTheme}
-            title={theme === 'dark' ? t.toastThemeLight : t.toastThemeDark}
-            aria-label={theme === 'dark' ? t.toastThemeLight : t.toastThemeDark}
-          >
-            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+          <div className="lang-switch" role="group" aria-label={t.languageLabel}>{langButtons(false)}</div>
+          <button type="button" className="header-icon-btn header-theme" onClick={toggleTheme} title={themeLabel} aria-label={themeLabel}>
+            {themeIcon}
           </button>
-
-          {/* Direct CTA (Desktop only) */}
-          <a href="#inquiry" className="btn-swiss btn-swiss-sm btn-swiss-solid header-cta-desktop">
-            <span>{t.inquireBtn}</span>
-            <ArrowUpRight size={13} />
-          </a>
-
-          {/* Mobile Menu Toggle Button */}
+          <a href="#inquiry" className="header-cta">{t.inquireBtn}</a>
           <button
             type="button"
-            className="mobile-menu-btn"
+            ref={menuButtonRef}
+            className="header-icon-btn mobile-menu-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={mobileMenuOpen ? t.menuClose : t.menuOpen}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
           >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Mobile Drawer Menu */}
-      <div
-        id="mobile-nav-drawer"
-        className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}
-        aria-hidden={!mobileMenuOpen}
-        inert={!mobileMenuOpen}
-      >
-        <div className="mobile-nav-links">
+      <div id="mobile-nav-drawer" className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`} inert={!mobileMenuOpen}>
+        <nav aria-label={t.footerNavTitle}>
           {navItems.map((item) => (
-            <a
-              key={item.id}
-              href={item.href}
-              className={`mobile-nav-link ${item.current ? 'active' : ''}`}
-              aria-current={item.current || undefined}
-              onClick={closeMenu}
-            >
-              <span>{item.num}</span>
-              <span>{item.label}</span>
-            </a>
+            <a key={item.id} href={item.href} aria-current={item.current || undefined} onClick={closeMenu}>{item.label}</a>
           ))}
-          <a href="#inquiry" className="mobile-nav-link cta" onClick={closeMenu}>
-            <span>06</span>
-            <span>{t.inquireBtn} →</span>
-          </a>
-        </div>
-
-        <div className="mobile-drawer-footer">
-          <a href={`tel:${PHONE_TEL}`} className="btn-swiss btn-swiss-sm mobile-phone-btn" onClick={closeMenu}>
-            <Phone size={14} />
-            <span>{PHONE_DISPLAY}</span>
-          </a>
-
-          {/* Mobile Direct Language Selector */}
-          <div className="mobile-lang-row">
-            {['ka', 'en', 'ru'].map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => { toggleLang(l); closeMenu(); }}
-                className={`btn-swiss btn-swiss-sm mobile-lang-btn ${lang === l ? 'btn-swiss-solid' : ''}`}
-                aria-pressed={lang === l}
-              >
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
+        </nav>
+        <a href="#inquiry" className="header-cta" onClick={closeMenu}>{t.inquireBtn}</a>
+        <a href={`tel:${PHONE_TEL}`} className="drawer-phone" onClick={closeMenu}>
+          <Phone size={20} aria-hidden="true" />
+          {PHONE_DISPLAY}
+        </a>
+        <div className="drawer-settings">
+          <div className="lang-switch" role="group" aria-label={t.languageLabel}>{langButtons(true)}</div>
+          <button type="button" className="drawer-theme" onClick={toggleTheme}>
+            {themeIcon}
+            {themeLabel}
+          </button>
         </div>
       </div>
     </header>

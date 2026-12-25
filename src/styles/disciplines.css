@@ -23,6 +23,10 @@
   align-items: start;
 }
 
+[id^="service-"] {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
 .service-image {
   display: block;
   width: 100%;

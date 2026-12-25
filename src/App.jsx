@@ -95,25 +95,7 @@ export default function App() {
     };
   }, []);
 
-  const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    showToast(nextTheme === 'dark' ? t.toastThemeDark : t.toastThemeLight);
-  };
-
-  const toggleLang = (targetLang) => {
-    let nextLang;
-    if (typeof targetLang === 'string') {
-      nextLang = targetLang;
-    } else {
-      if (lang === 'ka') nextLang = 'en';
-      else if (lang === 'en') nextLang = 'ru';
-      else nextLang = 'ka';
-    }
-    setLang(nextLang);
-    const nextT = getTranslation(nextLang);
-    showToast(nextT.toastLangSwitched);
-  };
+  const toggleTheme = () => setTheme(theme === 'light' ? 'dark' : 'light');
 
   const showToast = (msg) => {
     if (toastTimeoutRef.current) {
@@ -175,7 +157,7 @@ export default function App() {
         theme={theme}
         toggleTheme={toggleTheme}
         lang={lang}
-        toggleLang={toggleLang}
+        toggleLang={setLang}
         route={route}
       />
 

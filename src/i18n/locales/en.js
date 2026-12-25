@@ -1,24 +1,18 @@
 // English strings — missing keys fall back to ka (see getTranslation)
 export default {
   // Header
-  brandTagline: 'Production Studio',
-  navDisciplines: 'Disciplines',
-  navStudio: 'CAD Generator',
-  navMedia: 'Tbilisi Media',
+  brandTagline: 'Signs and advertising',
+  navDisciplines: 'Services',
+  navStudio: 'CAD generator',
   navMockup: 'Visualizer',
   navSamples: 'Samples',
-  navFacility: 'Facility',
+  navFacility: 'Our plant',
   inquireBtn: 'Get a price',
-  tbsClock: 'TBS',
-  switchLangTooltip: 'Переключить на русский',
-  switchLangCursor: 'РУССКИЙ',
-
-  // Global Toasts & Switches
-  toastThemeDark: 'Theme switched to DARK',
-  toastThemeLight: 'Theme switched to LIGHT',
-  toastLangSwitched: 'Language switched to: ENGLISH',
-  toastGridEnabled: 'Vector grid ENABLED',
-  toastGridDisabled: 'Vector grid DISABLED',
+  themeDark: 'Dark background',
+  themeLight: 'Light background',
+  languageLabel: 'Language',
+  menuOpen: 'Open the menu',
+  menuClose: 'Close the menu',
 
   // Hero
   heroTitle: 'See your sign before it’s built',
@@ -186,8 +180,6 @@ export default {
   bomIngressVal: 'IP67 Waterproof / CE & RoHS Components',
   dockCall: 'Call',
   dockWhatsApp: 'WhatsApp',
-  dockStudio: '3D View',
-  dockQuote: 'Price',
 
 
 
@@ -440,14 +432,12 @@ export default {
   hoursVal: 'Mon – Sat, 09:00 – 19:00',
 
   // Footer
-  footerDesc: 'Heavy-gauge architectural signage, high-definition digital billboards, and industrial print fabrication in Tbilisi, Georgia.',
-  footerNavTitle: 'Navigation',
-  footerDeskTitle: 'Tbilisi Desk',
+  footerDesc: 'Signs, lightboxes, billboards and print. We make and install in Tbilisi and across Georgia.',
+  footerNavTitle: 'On this site',
+  footerDeskTitle: 'Contact',
   addressValShort: 'Kindzmarauli St 15, Tbilisi',
-  backToTop: '↑ Top of Page',
-  companyLegal: 'VECTOR HUB LLC',
-  companyCity: 'TBILISI, GEORGIA',
-  rights: 'ALL RIGHTS RESERVED.',
+  backToTop: 'Top of the page',
+  companyLegal: 'Vector Hub LLC',
 
   // UI/UX Enhancements
   skipToContent: 'Skip to main content',

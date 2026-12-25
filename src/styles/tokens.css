@@ -104,33 +104,24 @@
 :lang(ka) .editorial-headline,
 :lang(ka) .editorial-tag,
 :lang(ka) .section-title,
-:lang(ka) .footer-huge-title,
-:lang(ka) .header-nav-item,
-:lang(ka) .brand-location,
 :lang(ka) .btn-swiss,
 :lang(ka) .control-title,
 :lang(ka) .segment-btn,
 :lang(ka) .tag-swiss,
-:lang(ka) .footer-col-head,
-:lang(ka) .mobile-nav-link,
-:lang(ka) .mobile-dock-item,
 :lang(ka) .cad-toolbar-btn {
   text-transform: none;
   font-feature-settings: "case" 1;
 }
 
-:lang(ka) .editorial-headline,
-:lang(ka) .footer-huge-title {
+:lang(ka) .editorial-headline {
   letter-spacing: -0.01em;
 }
 
-:lang(ka) .header-nav-item,
 :lang(ka) .btn-swiss,
 :lang(ka) .editorial-tag,
 :lang(ka) .control-title,
 :lang(ka) .segment-btn,
-:lang(ka) .tag-swiss,
-:lang(ka) .footer-col-head {
+:lang(ka) .tag-swiss {
   letter-spacing: 0.03em;
 }
 

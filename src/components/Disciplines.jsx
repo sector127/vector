@@ -17,7 +17,7 @@ export default function Disciplines({ lang, onTryVisualizer, onRequestQuote }) {
   const renderService = ({ id, medium, visualizer, image, time, specs }) => {
     const { name, desc } = t.services[id];
     return (
-      <article key={id} className={`service service-${id}`}>
+      <article key={id} id={`service-${id}`} className={`service service-${id}`}>
         {image && (
           <img
             className="service-image"

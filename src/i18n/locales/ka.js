@@ -2,23 +2,17 @@
 export default {
   // Header
   brandTagline: 'სარეკლამო სტუდია',
-  navDisciplines: 'მიმართულებები',
+  navDisciplines: 'მომსახურება',
   navStudio: 'CAD გენერატორი',
-  navMedia: 'თბილისის მედია',
   navMockup: 'ვიზუალიზატორი',
   navSamples: 'ნიმუშები',
   navFacility: 'საწარმო',
   inquireBtn: 'მიიღეთ ფასი',
-  tbsClock: 'თბილისი',
-  switchLangTooltip: 'Switch to English',
-  switchLangCursor: 'ENGLISH',
-
-  // Global Toasts & Switches
-  toastThemeDark: 'თემა შეიცვალა: მუქი',
-  toastThemeLight: 'თემა შეიცვალა: ნათელი',
-  toastLangSwitched: 'ენა გადაირთო: ქართული',
-  toastGridEnabled: 'ვექტორული ბადე: ჩართულია',
-  toastGridDisabled: 'ვექტორული ბადე: გამორთულია',
+  themeDark: 'მუქი ფონი',
+  themeLight: 'ღია ფონი',
+  languageLabel: 'ენა',
+  menuOpen: 'მენიუს გახსნა',
+  menuClose: 'მენიუს დახურვა',
 
   // Hero
   heroTitle: 'ნახეთ თქვენი აბრა დამზადებამდე',
@@ -186,8 +180,6 @@ export default {
   bomIngressVal: 'IP67 ჰერმეტული / CE & RoHS კომპონენტები',
   dockCall: 'დარეკვა',
   dockWhatsApp: 'WhatsApp',
-  dockStudio: '3D ხედი',
-  dockQuote: 'ფასი',
 
 
 
@@ -440,14 +432,12 @@ export default {
   hoursVal: 'ორშ – შაბ, 09:00 – 19:00',
 
   // Footer
-  footerDesc: 'არქიტექტურული აბრების, ციფრული ბილბორდების, ლაითბოქსებისა და პოლიგრაფიის მწარმოებელი სააგენტო თბილისში.',
-  footerNavTitle: 'ნავიგაცია',
-  footerDeskTitle: 'თბილისის ოფისი',
+  footerDesc: 'აბრები, ლაითბოქსები, ბილბორდები და ბეჭდვა. ვამზადებთ და ვამონტაჟებთ თბილისსა და რეგიონებში.',
+  footerNavTitle: 'საიტზე',
+  footerDeskTitle: 'კონტაქტი',
   addressValShort: 'ქინძმარაულის ქ. 15, თბილისი',
-  backToTop: '↑ გვერდის დასაწყისი',
-  companyLegal: 'შ.პ.ს „ვექტორ ჰაბი“',
-  companyCity: 'თბილისი, საქართველო',
-  rights: 'ყველა უფლება დაცულია.',
+  backToTop: 'გვერდის დასაწყისი',
+  companyLegal: 'შპს „ვექტორ ჰაბი“',
 
   // UI/UX Enhancements
   skipToContent: 'მთავარ კონტენტზე გადასვლა',

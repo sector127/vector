@@ -1,33 +1,6 @@
 /* ==========================================================================
    COMPREHENSIVE RESPONSIVE BREAKPOINTS
    ========================================================================== */
-/* Small laptops: the menu, the phone and the button fit in one line only without the number */
-@media (min-width: 1221px) and (max-width: 1360px) {
-  .header-phone-link span {
-    display: none;
-  }
-}
-
-@media (max-width: 1220px) {
-  .header-nav-single-line {
-    display: none;
-  }
-
-  .header-cta-desktop {
-    display: none;
-  }
-
-  .mobile-menu-btn {
-    display: flex;
-  }
-}
-
-@media (max-width: 640px) {
-  .header-phone-link {
-    display: none;
-  }
-}
-
 @media (max-width: 1150px) {
   .workbench-layout {
     grid-template-columns: 1fr;
@@ -35,11 +8,6 @@
 
   .workbench-stage-box {
     position: static;
-  }
-
-  .footer-main-row {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px;
   }
 }
 
@@ -75,10 +43,6 @@
     text-align: center;
   }
 
-  .header-time-desktop {
-    display: none;
-  }
-
   .segmented-control {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -111,43 +75,5 @@
 
   .estimate-display-card .btn-swiss {
     width: 100%;
-  }
-
-  .footer-main-row {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    margin-bottom: 40px;
-  }
-
-  .footer-bottom-line {
-    flex-direction: column;
-    gap: 12px;
-    text-align: left;
-  }
-}
-
-@media (max-width: 480px) {
-  .brand-location {
-    display: none;
-  }
-
-  .brand-title {
-    font-size: 1rem;
-  }
-
-  .header-hud {
-    gap: 8px;
-  }
-
-  /* Brand + lang + theme + menu already fill a 360–390px header */
-  .header-grid-toggle {
-    display: none;
-  }
-}
-
-/* The narrowest phones can't fit the language switch beside the menu button; the menu has its own */
-@media (max-width: 380px) {
-  .header-hud .lang-segment {
-    display: none;
   }
 }
